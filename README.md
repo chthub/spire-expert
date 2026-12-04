@@ -16,7 +16,7 @@ The question behind it: a small RL network already plays this game well. How muc
 
 ![Share of runs won at each difficulty](docs/figures/win_rates.png)
 
-Fine-tuning closes most of the gap to the RL network, then stalls: more data of the same kind stopped helping after round 2, and the remaining losses are concentrated in the first act. The full write-up is in [docs/REPORT.md](docs/REPORT.md). It includes the parts that did not go well.
+Fine-tuning closes most of the gap to the RL network. What remains is concentrated in the first act, and part of it comes from our own setup, in which the model picks its route once per act and cannot change it. The full write-up is in [docs/REPORT.md](docs/REPORT.md). It includes the parts that did not go well.
 
 > This is an unofficial fan project, not affiliated with or endorsed by Mega Crit. No game files are distributed here. You need to own the game.
 

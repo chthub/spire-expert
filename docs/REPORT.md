@@ -10,7 +10,7 @@ What transfers is everything outside of combat: route planning, card rewards, sh
 
 A model does not pick this up just by being capable. Hand the same pages and tools to an untrained GPT and it wins about 80% of runs at Ascension 0 but 1 of 50 at Ascension 10. Changing the prompt, the conversation style and the model gets it to 6 of 50 at best. Our model wins 24 of those same 50. All of these runs, the teacher's too, are played without hidden information and without reloading: one attempt per seed.
 
-The transfer stalls partway. Going from 75M to 320M tokens of data was the biggest step. Another 500M tokens, including a kind of correction data collected for the purpose, moved nothing. We found where it is stuck: three quarters of the runs the model loses and the teacher does not are lost in the first act. Past act 1 it does as well as the teacher.
+The transfer is not finished, and we know where the rest is. Going from 75M to 320M tokens of data was the biggest step. A third round with correction data looks like a tie on our 600 whole-run seeds, but a larger test that plays only the first act shows it helped: at Ascension 10, 81.6% of round 2's runs survive act 1, 86.9% of round 3's, and 94.1% of the teacher's. Three quarters of the runs the model loses and the teacher does not are lost in that first act. Part of that gap is our own doing: in our setup the model commits to a route once per act and cannot change it, while the teacher decides again at every fork.
 
 Two things did not transfer. One is combat: when the model plays its own fights it almost never wins at Ascension 10 (3%). The other is reasons. It chooses about as well as the teacher, but ask why and you get memorized boilerplate. The skill went into the model and not into what it can say.
 
@@ -55,11 +55,9 @@ Why round 1 was so much worse turned out to be a problem of our own making. It h
 
 So would no filter at all be even better? We trained one more version without any filtering, the 2.5 row above. It scored 453 against 474, which is not better, and the difference isn't significant either (p = 0.08). The big jump should be credited to data volume.
 
-Round 3 continues from round 2 with a batch of correction data added (the section on details explains where it comes from). It scored 473 against 474. Seed by seed, round 2 alone wins 55 and round 3 alone wins 54, so nothing changed. Round 3 does agree with the teacher more often on held-out demonstrations, 74.6% against 71.3%, but that did not turn into wins. It also got worse on general questions unrelated to the game, 86.9% down from 94.0%, and we come back to that under Limitations. We keep round 2 as the final model.
+Round 3 continues from round 2 with a batch of correction data added (the section on details explains where it comes from). On the 600 whole-run seeds it scored 473 against 474; seed by seed, round 2 alone wins 55 and round 3 alone wins 54. It agrees with the teacher more often on held-out demonstrations, 74.6% against 71.3%, and it got worse on general questions unrelated to the game, 86.9% down from 94.0% (see Limitations).
 
-A round that changes nothing is worth understanding, so we took it apart. First we had someone who was not told the result re-check the run: the training really read the correction data, each sample once, with the loss on the tool calls; the evaluation really loaded the round 3 weights; seeds, prompts, tools and the fighting network were identical between the two rounds. The result is real.
-
-Then we looked at where the runs are lost, and that turned out to be the interesting part.
+That whole-run comparison turned out to be too blunt to settle anything. Running the same weights twice over the 600 seeds flips the outcome of about 29 of them, because batching in the inference server makes a temperature-zero model slightly non-deterministic and one different choice changes the rest of a run. A real gain of ten runs would not show. So we first looked at where runs are lost.
 
 | Lost in | Round 2 | Round 3 | Teacher |
 |---|---|---|---|
@@ -70,13 +68,26 @@ Then we looked at where the runs are lost, and that turned out to be the interes
 | Act 3 | 54 | 58 | 49 |
 | Total losses out of 600 | 126 | 127 | 73 |
 
-The model loses about 53 more runs than the teacher, and roughly 40 of them are in the first act. Once it is through act 1 it does about as well as the teacher. It is not that it fights elites it should avoid: on the 475 maps where a route with no elite exists, the teacher still fights one in 466 and the model in 468. What differs is the state it arrives in. The model walks into a first-act elite below 40% health 67 to 83 times, the teacher 28 times. And at equal health it still loses more: entering at 40 to 60% health, round 2 wins 266 of 276 elite fights and the teacher 209 of 210. The same network plays those fights for both, so the difference has to be the deck, relics and potions built over the first seven or eight floors.
+The model loses about 53 more runs than the teacher, and roughly 40 of them are in the first act. Once it is through act 1 it does about as well as the teacher. It is not that it fights elites it should avoid: on the 475 maps where a route with no elite exists, the teacher still fights one in 466 and the model in 468. What differs is the state it arrives in. The model walks into a first-act elite below 40% health 67 to 83 times, the teacher 28 times.
 
-That explains why the correction data did not help. It was collected evenly over every decision of every run, so most of it covers the parts of the game where the model was already as good as the teacher. In 69% of the 102,363 correction samples the teacher's answer was exactly what the model had done anyway. The samples where they differ are mostly route choices and shops, and those are also where agreement with the teacher stayed lowest after training (48% and 52%).
+Then we built a test aimed at exactly that: 2,000 new Ascension 10 seeds, 400 per character, played only to the end of the first act.
 
-We also learned how blunt our measurement is. Running the same weights twice over the 600 seeds flips the outcome of about 29 of them, because batching in the inference server makes a temperature-zero model slightly non-deterministic and one different choice changes the rest of a run. A real gain of five or ten runs would not be visible.
+| Survive act 1, Ascension 10 | Runs out of 2,000 |
+|---|---|
+| Round 2 | 1,631 |
+| Round 2, same weights again | 1,630 |
+| Round 3 | 1,737 |
+| Teacher | 1,882 |
 
-We tried one more thing in the same spirit. At 300 card-reward and rest-site decisions we forked the game, tried every option, and let the teacher finish each fork up to 32 times, to see whether trying things out finds choices better than the teacher's. Choosing the best-looking option on half the rollouts and scoring it on the other half gives no gain, and at these decisions the model's own choice is within 0.5 points of the teacher's. A single card or a single rest is rarely what decides a run. The next step is to point the same tool at the first act.
+This test is steady: the two round 2 passes differ by one run in total, and by 35 runs seed by seed across the 2,500 seeds played (the 2,000 above plus 500 at Ascension 5). On it, round 3 is clearly better than round 2. Over those 2,500 seeds round 3 alone survives 229 and round 2 alone 116, and all five characters improve. Round 3 closes about four tenths of round 2's distance to the teacher. So the correction data works. Its effect is modest because it was collected evenly over every decision of every run, and in 69% of the 102,363 samples the teacher's answer was exactly what the model had done anyway; the samples where they differ are mostly route choices and shops.
+
+We have not yet settled which round to call final. Round 3 plays the first act better and lost general ability. Unless stated otherwise, the numbers in the rest of this report are round 2's.
+
+Looking for why act 1 goes wrong, we found a cause that is ours and not the model's. In our setup the model declares its route for the whole act at the start, and the driver then walks that route without asking again. The teacher decides again at every fork. Across 2,000 logged runs the model changed its route mid-act zero times, and at every one of the 1,649 points where it went a different way from the teacher it was following its opening plan. A route chosen at full health is still followed at 3 HP, into an elite if that is what the plan said. Forking the game shows what this costs. On 60 runs the model lost in act 1, we replayed every out-of-combat decision of the act with each option, 32 times each, the teacher playing on. Swapping in the teacher's choice at a route decision raises the chance of surviving the act by 2.4 points (standard error 0.4, 720 decisions), and at a shop by 4.5 (1.5, 66 decisions). At card rewards it is 0.4. Routes and shops are also where agreement with the teacher stayed lowest after training, 48% and 52%.
+
+So the gap to the teacher reported here is partly a handicap we imposed. Comparisons between our own rounds, and with GPT, used the same setup and are not affected. We are changing the setup so the model chooses at every fork, and retraining.
+
+We also asked whether trying things out can find choices better than the teacher's. At 600 decisions, covering card rewards, campfires, shops and routes, half of them taken from runs the teacher itself lost, we forked the game, tried every option and let the teacher finish each fork 32 to 64 times. Choosing the best-looking option on half the rollouts and scoring it on the other half gives no gain: minus 2.0 points on one set of 300 and minus 0.3 on the other. If you change one step and let the teacher play on, there is nothing left to fix. For catching up with it, copying its choices is enough.
 
 Other things about round 2: its actions match the teacher's on held-out runs 71% of the time, up from 17%. We wrote two kinds of reading tests. On questions about the page format it scores 98%; on questions about the compact map notation we invented it scores 92%, up from 24% before training. Single-fight skill was unaffected: 255 wins out of 300, same as before. One thing did get worse. On a set of general-ability questions it dropped from 97% to 94%.
 
@@ -152,6 +163,8 @@ A word on data checks, which we only took seriously after getting burned. There 
 
 Round 3 cost general ability. On our set of 853 questions unrelated to the game, round 2 scores 94.0% and round 3 scores 86.9%. Of the 79 questions round 3 newly gets wrong, 48 are wrong answers (word problems, mostly) and 31 break a format rule such as a length limit. Neither round trained on any general-purpose data; round 3 simply trained for another 500M tokens of game data, and it restarted the learning-rate schedule from the top rather than continuing at a low rate. We did not run the controls that would tell these apart.
 
+The model could not change its route mid-act in any evaluation reported here, as described above, and the teacher could. That makes the model look further from the teacher than its decisions alone would.
+
 The 50% at Ascension 10 was obtained with a very strong network doing the fighting, and that caveat matters a lot. On its own the model is nowhere close.
 
 The teacher is a neural network. The model picked up its habits, including some a strong human player wouldn't have, such as resting too readily at campfires. Neither we nor the model know why the teacher chooses what it does.
@@ -171,3 +184,7 @@ AgenticSTS studies prompting and memory on the real game without any training. S
 There is also a line of work on whether models can report what they have learned. Betley et al. (2025) found that after fine-tuning on some simple behavior, a model can later describe that tendency. We poked at this informally and didn't see it on our much more complicated task, but the attempt was too rough to count as a counterexample.
 
 Links are collected in [RELATED_WORK.md](RELATED_WORK.md).
+
+## Corrections
+
+*4 December 2026.* The first public version of this report said that round 3 "moved nothing" and that the correction data "did not help". That was read off the 600 whole-run seeds, which cannot resolve differences of ten runs or so. The first-act test added since shows round 3 is better than round 2, and the text above now says so. The first version also did not mention that the model commits to its route once per act while the teacher does not; we had not noticed it yet.

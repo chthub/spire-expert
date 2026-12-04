@@ -1,0 +1,58 @@
+{
+ "schema": "spire-expert-numeric-tables-v1",
+ "source_file": "act1-eval REPORT.md",
+ "date": "2026-12-04",
+ "note": "First-act evaluation: 2,500 frozen seeds (400 per character at Ascension 10, 100 per character at Ascension 5), played to the end of act 1. Round 2 was run twice with the same weights.",
+ "tables": [
+  {
+   "name": "survive_act1_ascension10",
+   "columns": [
+    "player",
+    "survived",
+    "runs"
+   ],
+   "rows": [
+    [
+     "Round 2",
+     "1,631",
+     "2,000"
+    ],
+    [
+     "Round 2, same weights again",
+     "1,630",
+     "2,000"
+    ],
+    [
+     "Round 3",
+     "1,737",
+     "2,000"
+    ],
+    [
+     "Teacher",
+     "1,882",
+     "2,000"
+    ]
+   ]
+  },
+  {
+   "name": "paired_2500",
+   "columns": [
+    "comparison",
+    "only_first",
+    "only_second"
+   ],
+   "rows": [
+    [
+     "Round 2 pass A vs pass B (flips total)",
+     "35",
+     ""
+    ],
+    [
+     "Round 2 vs Round 3",
+     "116",
+     "229"
+    ]
+   ]
+  }
+ ]
+}

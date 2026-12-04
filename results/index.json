@@ -72,6 +72,15 @@
    "tables": 1,
    "date": "2026-12-03",
    "date_status": "Explicit per-table evaluation date; null means absent from archived source."
+  },
+  {
+   "path": "results/act1_eval.json",
+   "schema": "spire-expert-numeric-tables-v1",
+   "source_file": "act1-eval REPORT.md",
+   "source_sha256": null,
+   "tables": 2,
+   "date": "2026-12-04",
+   "date_status": "Explicit per-table evaluation date; null means absent from archived source."
   }
  ],
  "fullrun_600": {
