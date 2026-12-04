@@ -4,7 +4,7 @@ An evaluation environment for language models on *Slay the Spire 2*, and the cod
 
 The model reads a page of text describing the game and acts by calling tools. Runs are played on the real game, loaded headless from your own Steam install. You can plug in a local model, a hosted API, or any agent that speaks MCP, and get a win rate over a fixed set of seeds that is directly comparable to ours.
 
-**No hidden information and no save-and-reload.** The page shows only what a player would see on screen (no draw order, no unrevealed rewards, no upcoming random numbers), and every seed is played exactly once. All numbers below were measured under these two rules.
+**No hidden information and no save-and-reload.** The page shows only what a player would see on screen (no draw order, no unrevealed rewards, no upcoming random numbers), and every seed is played exactly once. All numbers below were measured under these two rules, including those of the RL network (we checked its inputs in the source).
 
 The question behind it: a small RL network already plays this game well. How much of that skill can be moved into a language model by fine-tuning on the network's play, and where does it stop? In one table (Ascension 10, 50 seeds, the RL network plays the fights for everyone):
 

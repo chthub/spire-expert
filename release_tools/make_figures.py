@@ -11,6 +11,7 @@ SURFACE, INK, MUTED, GRID = "#fcfcfb", "#0b0b0b", "#52514e", "#e4e3df"
 # One hue for our own model, darker with each round; other hues for other players.
 BEFORE, R1, R2, R25, R3 = "#a3a29c", "#86b6ef", "#5598e7", "#256abf", "#104281"
 ORANGE = "#eb6834"
+NOTE = "All settings: no hidden information, no save-and-reload, one attempt per seed"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 11, "axes.edgecolor": GRID,
                      "text.color": INK, "axes.labelcolor": MUTED, "xtick.color": MUTED, "ytick.color": MUTED})
 
@@ -48,6 +49,8 @@ def win_rates():
     order = [0, 3, 1, 4, 2, 5]  # matplotlib fills columns first; this makes rows read in round order
     ax.legend([handles[i] for i in order], [labels[i] for i in order], frameon=False, loc="upper center", bbox_to_anchor=(0.5, 1.22), ncol=3, fontsize=9.5)
     fig.tight_layout()
+    fig.text(0.995, 0.012, NOTE, ha="right", va="bottom", fontsize=8.5, color=MUTED)
+    fig.subplots_adjust(bottom=0.13)
     fig.savefig(OUT / "win_rates.png", facecolor=SURFACE)
 
 
@@ -59,7 +62,7 @@ def untrained_gpt():
             ("This project, round 2.5", 23, R25),
             ("This project, round 3", 24, R3),
             ("AlphaDefect (teacher)", 36, ORANGE)]
-    fig, ax = base((8.6, 4.0))
+    fig, ax = base((8.6, 4.3))
     names = [r[0] for r in rows][::-1]
     values = [r[1] for r in rows][::-1]
     colors = [r[2] for r in rows][::-1]
@@ -72,6 +75,8 @@ def untrained_gpt():
     ax.spines["bottom"].set_visible(False)
     ax.tick_params(axis="y", labelcolor=INK)
     fig.tight_layout()
+    fig.text(0.995, 0.012, NOTE, ha="right", va="bottom", fontsize=8.5, color=MUTED)
+    fig.subplots_adjust(bottom=0.2)
     fig.savefig(OUT / "untrained_gpt.png", facecolor=SURFACE)
 
 
