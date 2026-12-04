@@ -1,0 +1,249 @@
+[
+  {
+    "path": "runtime/native/CombatBridge.cs",
+    "category": "csharp_body",
+    "lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      11,
+      12,
+      14,
+      29,
+      63
+    ],
+    "sha256": "17544e5a395be9c37b8339e4e47bace842e7df010da73a858cf4cd2b4669598c",
+    "judgment": "Project-authored API imports/declarations or documented toolchain version; no matching decompiled game-source line. See NOTICE.md."
+  },
+  {
+    "path": "runtime/native/ContentExport.cs",
+    "category": "csharp_body",
+    "lines": [
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "sha256": "5eaa766d54f10d991ed9f1cade7797b41a72800ba7300cd719cfe813115deb38",
+    "judgment": "Project-authored API imports/declarations or documented toolchain version; no matching decompiled game-source line. See NOTICE.md."
+  },
+  {
+    "path": "runtime/native/MapGenPatch.cs",
+    "category": "csharp_body",
+    "lines": [
+      2,
+      3,
+      4,
+      6,
+      8,
+      13
+    ],
+    "sha256": "6c22efcb58b9e1d68ba42ef2812e97bb2304c3290b7306157d9945d8178c3f2b",
+    "judgment": "Project-authored API imports/declarations or documented toolchain version; no matching decompiled game-source line. See NOTICE.md."
+  },
+  {
+    "path": "runtime/native/StrategicBridge.cs",
+    "category": "csharp_body",
+    "lines": [
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "sha256": "0124262d5c9bdece8abf335bf3abbca20199b71aa0564c17edbd99cd55b077fb",
+    "judgment": "Project-authored API imports/declarations or documented toolchain version; no matching decompiled game-source line. See NOTICE.md."
+  },
+  {
+    "path": "runtime/native/native_combat/CopySolverBench.cs",
+    "category": "csharp_body",
+    "lines": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "sha256": "4e3eb2439561d3f11775f011df53c5880d0989f98ca8dc7bceeb413275fc9df0",
+    "judgment": "Project-authored API imports/declarations or documented toolchain version; no matching decompiled game-source line. See NOTICE.md."
+  },
+  {
+    "path": "runtime/native/native_combat/NativeEventRecorder.cs",
+    "category": "csharp_body",
+    "lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "sha256": "9ec4673e0fc8234bfa0ea9ec7fa5ce0743e728e419b6a46d1c2c6c840d048f81",
+    "judgment": "Project-authored API imports/declarations or documented toolchain version; no matching decompiled game-source line. See NOTICE.md."
+  },
+  {
+    "path": "runtime/native/native_combat/NativeKnownPositions.cs",
+    "category": "csharp_body",
+    "lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      9,
+      10,
+      12,
+      25
+    ],
+    "sha256": "57ed76bf4fe63a23799d6f2c740723f40fe50f07bdf9085d3e7a45bd63f02975",
+    "judgment": "Project-authored API imports/declarations or documented toolchain version; no matching decompiled game-source line. See NOTICE.md."
+  },
+  {
+    "path": "runtime/native/native_combat/NativePreviewMonitor.cs",
+    "category": "csharp_body",
+    "lines": [
+      1,
+      2,
+      3,
+      4,
+      6,
+      7,
+      8,
+      10,
+      45
+    ],
+    "sha256": "311c43fd0de10cd75e284b33cc2ae42bbef6ff564f38ff7b31d35f913297db88",
+    "judgment": "Project-authored API imports/declarations or documented toolchain version; no matching decompiled game-source line. See NOTICE.md."
+  },
+  {
+    "path": "runtime/native/native_combat/NativePublicBindings.cs",
+    "category": "csharp_body",
+    "lines": [
+      1,
+      2,
+      3,
+      5,
+      13
+    ],
+    "sha256": "83dcdb2f2c92d3216d056fb9beb83153b9cc05e45b0ef66ad3a57e73d6a9740c",
+    "judgment": "Project-authored API imports/declarations or documented toolchain version; no matching decompiled game-source line. See NOTICE.md."
+  },
+  {
+    "path": "runtime/native/native_combat/NativePublicBoard.cs",
+    "category": "csharp_body",
+    "lines": [
+      1,
+      2,
+      3,
+      4,
+      6
+    ],
+    "sha256": "fed9ef166289b84d5f5b90a749c952ad291b8e4aff2eba356c4577c898a49e7c",
+    "judgment": "Project-authored API imports/declarations or documented toolchain version; no matching decompiled game-source line. See NOTICE.md."
+  },
+  {
+    "path": "runtime/native/native_combat/NativePublicState.cs",
+    "category": "csharp_body",
+    "lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9
+    ],
+    "sha256": "0e6ad6fb6e9a1fc1b8f7ba9160ab2103743a171c77e1eb893cb706ae33ae8c87",
+    "judgment": "Project-authored API imports/declarations or documented toolchain version; no matching decompiled game-source line. See NOTICE.md."
+  },
+  {
+    "path": "runtime/native/native_combat/NativeWorldDraw.cs",
+    "category": "csharp_body",
+    "lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10
+    ],
+    "sha256": "515068944a68b223fd736462f639401331fbaf087703cc488e37fa51339ee6b6",
+    "judgment": "Project-authored API imports/declarations or documented toolchain version; no matching decompiled game-source line. See NOTICE.md."
+  },
+  {
+    "path": "runtime/native/native_combat/NativeWorldInventory.cs",
+    "category": "csharp_body",
+    "lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8
+    ],
+    "sha256": "c3a6e6d5f3242683f60afc70c52fde0088184823ec3bb65ee59e63a8fbb2753a",
+    "judgment": "Project-authored API imports/declarations or documented toolchain version; no matching decompiled game-source line. See NOTICE.md."
+  },
+  {
+    "path": "runtime/native/native_combat/NativeWorldRandom.cs",
+    "category": "csharp_body",
+    "lines": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      11
+    ],
+    "sha256": "049872ba7ac0a647362ad790a3c0466fb082f375f8107faf5baaa4cccd91689a",
+    "judgment": "Project-authored API imports/declarations or documented toolchain version; no matching decompiled game-source line. See NOTICE.md."
+  },
+  {
+    "path": "runtime/native/variants/hybrid-policy/MixedAudit.cs",
+    "category": "csharp_body",
+    "lines": [
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      22
+    ],
+    "sha256": "748a83e59a7a6721452dcba6b41cb37f9f4e1ef8bb6766f2d5682c2be768b2a3",
+    "judgment": "Project-authored API imports/declarations or documented toolchain version; no matching decompiled game-source line. See NOTICE.md."
+  },
+  {
+    "path": "runtime/native/variants/hybrid-policy/StrategicBridge.cs",
+    "category": "csharp_body",
+    "lines": [
+      2,
+      3,
+      4,
+      5,
+      7
+    ],
+    "sha256": "024840d3b6423c60c2f2daabcae33f2ca8426f8babccc081a933f62b2feef144",
+    "judgment": "Project-authored API imports/declarations or documented toolchain version; no matching decompiled game-source line. See NOTICE.md."
+  }
+]

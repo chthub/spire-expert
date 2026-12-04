@@ -1,0 +1,68 @@
+{
+ "schema": "spire-expert-numeric-tables-v1",
+ "source_file": "games.csv",
+ "source_sha256": "71b8de187da886fcb37c36f67c06148c7e4900a8963e2725f22c4ae7a71f3d01",
+ "date": "2026-12-03",
+ "note": "Share of model requests that call a lookup tool (inspect deck/relics or encyclopedia), summed over the 50 runs of each unit. Settings: baseline = new conversation per room; A = per room plus analysis line; B = continuous conversation; C = continuous plus analysis line.",
+ "tables": [
+  {
+   "name": "lookup_request_share",
+   "columns": [
+    "unit",
+    "lookup_requests",
+    "all_requests",
+    "share"
+   ],
+   "rows": [
+    [
+     "gpt-6.2-sol-A-A10",
+     1678,
+     3793,
+     "44.2%"
+    ],
+    [
+     "gpt-6.2-sol-B-A10",
+     454,
+     2407,
+     "18.9%"
+    ],
+    [
+     "gpt-6.2-sol-C-A10",
+     344,
+     2435,
+     "14.1%"
+    ],
+    [
+     "gpt-6.2-astra-baseline-A10",
+     462,
+     2311,
+     "20.0%"
+    ],
+    [
+     "gpt-6.2-sol-baseline-A0",
+     5983,
+     8788,
+     "68.1%"
+    ],
+    [
+     "gpt-6.2-sol-baseline-A5",
+     5888,
+     8548,
+     "68.9%"
+    ],
+    [
+     "gpt-6.2-astra-C-A10",
+     219,
+     2318,
+     "9.4%"
+    ],
+    [
+     "gpt-6.2-sol-baseline-A10",
+     4490,
+     6445,
+     "69.7%"
+    ]
+   ]
+  }
+ ]
+}

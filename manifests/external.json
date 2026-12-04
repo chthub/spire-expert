@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "artifacts": [
+    {"name": "spire-mentor", "url": "https://github.com/tfriedel/spire-mentor", "revision": "66979787682481dfd0277900e15e64e37ff57afb", "license": "MIT", "sha256": null},
+    {"name": "AlphaDefect", "url": null, "revision": "800db3039162647bf0ad13ed379f155cc5806f5f", "license": "MIT（catalog/词表/Codex 除外）", "sha256": null},
+    {"name": "Qwen3-4B-Instruct-2507", "url": "https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507", "revision": null, "license": "Apache-2.0", "sha256": null},
+    {"name": "Qwen3.8-27B", "url": null, "revision": null, "license": null, "sha256": null},
+    {"name": "initial-step-001199", "url": null, "revision": null, "license": null, "sha256": null},
+    {"name": "unified-step-002744", "url": null, "revision": null, "license": null, "sha256": null},
+    {"name": "combat-300-and-source-traces", "url": null, "revision": null, "license": null, "sha256": null}
+  ],
+  "null_fields": "等待负责人确定公开来源、版本、许可和校验和；不填推测值。"
+}

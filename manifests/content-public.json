@@ -1,0 +1,244 @@
+{
+  "decision": "2026-12-01",
+  "copyright": "Mega Crit",
+  "license": "不适用 Apache-2.0，见 NOTICE.md",
+  "schema": "release_tools/content_layers.py",
+  "files": [
+    {
+      "file": "gamedb/public/v0.111.0/cards.json",
+      "sha256": "01a34696fda563ed287282485ba1805ed48710e8cc2f5ed202144f48a59cf20f",
+      "entries": 595
+    },
+    {
+      "file": "gamedb/public/v0.111.0/encounters.json",
+      "sha256": "9404f23046371a7e08e97bcd435eda17b22ea38b64f588f95996c8a138ad378e",
+      "entries": 90
+    },
+    {
+      "file": "gamedb/public/v0.111.0/events.json",
+      "sha256": "473bc856904d2420c58a6b6b0ee618a64fa8f5d31e877b01a3f553191a8fddcb",
+      "entries": 66
+    },
+    {
+      "file": "gamedb/public/v0.111.0/misc.json",
+      "sha256": "25ef32164b3ab5b494767ceceda8c4c86fd182fe3e4c06c3089f459113d73200",
+      "entries": {
+        "keywords": 7,
+        "intents": 14,
+        "enchantments": 22,
+        "orbs": 5,
+        "afflictions": 7,
+        "characters": 5,
+        "acts": 4
+      }
+    },
+    {
+      "file": "gamedb/public/v0.111.0/monsters.json",
+      "sha256": "0d8a2cf0940211fa90df5fa0d66d1557b00814159d35d4a1c13617113f33f5b9",
+      "entries": 115
+    },
+    {
+      "file": "gamedb/public/v0.111.0/potions.json",
+      "sha256": "42475ff1cef2c8e276af564366a5bf93847f1fede91ce105944f53150d0b9bd7",
+      "entries": 64
+    },
+    {
+      "file": "gamedb/public/v0.111.0/powers.json",
+      "sha256": "d4f0ce5fcabd0c9fca73d4c4586aa6ef0bf5806c2882e70d77b3b412ac921105",
+      "entries": 265
+    },
+    {
+      "file": "gamedb/public/v0.111.0/relics.json",
+      "sha256": "213348ef92b81c0b7b6db2092aaee091233dbffcdfd18b80c605635c385b2029",
+      "entries": 298
+    },
+    {
+      "file": "gamedb/public/v0.111.0/terms.json",
+      "sha256": "612f224f5617ad91ee4ec68817e4fa5eb468bd68798c2a0e2ee44ef5169990bc",
+      "entries": {
+        "terms": 2324,
+        "no_official_zhs": 42
+      }
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/eng/acts.json",
+      "sha256": "d55c4186f0f85a75f9e4c83e4af022306a14022f3e91e83030737b295d4ca0ca",
+      "entries": 5
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/eng/afflictions.json",
+      "sha256": "62e6b24bfa2ea7d01a843880b23bd626e1805db92ef9b6c6cd82e61e9989a6b8",
+      "entries": 25
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/eng/ancients.json",
+      "sha256": "2aa4a47d0fd0a19931c8200ac1b6219bdc10880c01152a9cf1d70f988ee90b96",
+      "entries": 13
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/eng/card_keywords.json",
+      "sha256": "1da458b50e823605bc8208c9c012b81ca8d5611fe842e6a65915b8256bb5e163",
+      "entries": 14
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/eng/card_reward_ui.json",
+      "sha256": "7760bb95ab8adce90dffc1ee9be44e338913a1f1d157defa947e2188dba21414",
+      "entries": 3
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/eng/cards.json",
+      "sha256": "58592e121542a38563acd50b7b00de1d13e4ac03500f26e1ca516bad93df710e",
+      "entries": 1248
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/eng/characters.json",
+      "sha256": "7018abe3e03414bb6083b7489902a7e81073462d289aa15c03de1c0a52d1eaf9",
+      "entries": 9
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/eng/enchantments.json",
+      "sha256": "8653fd982766b7395ccdcadecb9fc03ba978021fa9db6992b3fb1c5c8f58e32e",
+      "entries": 57
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/eng/encounters.json",
+      "sha256": "65b952ba396adf9af0d37ccb9381dae06fe76c4dd36228c85b4e4d8a462afc66",
+      "entries": 92
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/eng/events.json",
+      "sha256": "369ac2d214af1b4aabad40e4094b8265b64aec7c302e9d918fd266e5d358a16e",
+      "entries": 470
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/eng/intents.json",
+      "sha256": "e13efa6e4b6fd34a417b7a58eb44d55231e20c0416d8a64ce7dfed18d296a995",
+      "entries": 28
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/eng/map.json",
+      "sha256": "22e7bdc3a523879d76df24d190472650dccb6c9951dd426fa7da0e01509d3a4a",
+      "entries": 46
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/eng/monsters.json",
+      "sha256": "4e26c22a5e37a556e428f02fd82425c37f78bbccf82e8051addb9950e01a8b4d",
+      "entries": 483
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/eng/orbs.json",
+      "sha256": "70ac60d34b872c580409cafba57b149a334dad261c87e26b1801e54409ea5a12",
+      "entries": 19
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/eng/potions.json",
+      "sha256": "f0acd390f58fe19558d266576d0fdd93ebe674f4636e061429c4c21757bfdba0",
+      "entries": 132
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/eng/powers.json",
+      "sha256": "4b0acae29d2c8cd59ff125c251695dce25147db832e85bbbe561d27309580b7d",
+      "entries": 850
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/eng/relics.json",
+      "sha256": "e03f6b76dec328d8f5f41f3f3a94d7ad77055211ee99c01b242767e40b786419",
+      "entries": 613
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/eng/rest_site_ui.json",
+      "sha256": "441d8e5ca294252504d57197fd64db47c03ef2983719953dc08c825228f436d7",
+      "entries": 20
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/zhs/acts.json",
+      "sha256": "2cc4e02e079cefdb75b2de77f58c79243c78b3fa452bf14d87c15d1c48101a33",
+      "entries": 5
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/zhs/afflictions.json",
+      "sha256": "73f07d77b45e98a8e498cd8833be2bddbf72b8eb3d387eadba3c5fc79114695d",
+      "entries": 22
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/zhs/ancients.json",
+      "sha256": "459c4a5612f2e3fc07a6e907a014da79f24bd4b022badccb4a358909f277cd5b",
+      "entries": 13
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/zhs/card_keywords.json",
+      "sha256": "fd70fc42260f7c62da593bb681afe0df3b3fc826def776ba050b398113890e17",
+      "entries": 14
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/zhs/card_reward_ui.json",
+      "sha256": "61b10cd57c1948f278d82b9bada4b87e91d324ff7a580b54a7df534c9e18e4e3",
+      "entries": 3
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/zhs/cards.json",
+      "sha256": "b9fb19254562329a924b3d9d8a7d2c3e53c31ec4ae5fdad14d91d13f6b1ae2e9",
+      "entries": 1229
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/zhs/characters.json",
+      "sha256": "6ff7516ebcf59a89df7d896b7a71cd71fdf21076525ae734a25ca33fc21fdcc9",
+      "entries": 9
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/zhs/enchantments.json",
+      "sha256": "6215362b308f36f0e4ec1438acd2fc378c71713f26fc6e9a28459399c322cb04",
+      "entries": 56
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/zhs/encounters.json",
+      "sha256": "1757a5a353b166a08bc895a56b1e88a9e9d889882a9b7c873f7ac84c0c758f22",
+      "entries": 92
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/zhs/events.json",
+      "sha256": "af571cbe2743efc9b018f8ba6fbe808fd7b69bdbd1e7f8203ed53a1de717e932",
+      "entries": 464
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/zhs/intents.json",
+      "sha256": "1baa0db135228ec946d517f4cab94e423df17c33cba8dadc41ed1a36f4961b7f",
+      "entries": 28
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/zhs/map.json",
+      "sha256": "b7c4fc94d1c582049b4cda32c31e02809ec016dfb36f1615d1fc044e3e7bb353",
+      "entries": 46
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/zhs/monsters.json",
+      "sha256": "ec108258bbfa61a661d2ad6faff7681bec909d50aac626d1268f22afe72c3169",
+      "entries": 483
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/zhs/orbs.json",
+      "sha256": "d212f566af56b5fbc3a0c2ca7b9ad7f18467a17635836f55e5f864b6499d7741",
+      "entries": 18
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/zhs/potions.json",
+      "sha256": "1c5ae355c92b317f0dad5dfd2e5197d6fceca8d04c7682203b2dc3fc7ac930ec",
+      "entries": 131
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/zhs/powers.json",
+      "sha256": "b7c75dbd0b0d7812b6fd4f3a5f315acfe7dc718de070fa3c82ffa6cbf9888966",
+      "entries": 834
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/zhs/relics.json",
+      "sha256": "0d070f71609786b57aaa7af2e2ffa1ba50029c1617e1ab244369cb587bef0218",
+      "entries": 613
+    },
+    {
+      "file": "gamedb/public/v0.111.0/localization/zhs/rest_site_ui.json",
+      "sha256": "aab2ab6b894db10716f10cb0810b4b4e55045d8be30d7fb35ce5c1290029bc06",
+      "entries": 20
+    }
+  ]
+}

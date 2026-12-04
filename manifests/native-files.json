@@ -1,0 +1,92 @@
+[
+  {
+    "source": "runtime/native/CombatBridge.cs",
+    "path": "runtime/native/CombatBridge.cs",
+    "sha256": "17544e5a395be9c37b8339e4e47bace842e7df010da73a858cf4cd2b4669598c",
+    "treatment": "Project integration source; upstream dependencies and licenses are documented in NOTICE.md."
+  },
+  {
+    "source": "runtime/native/ContentExport.cs",
+    "path": "runtime/native/ContentExport.cs",
+    "sha256": "5eaa766d54f10d991ed9f1cade7797b41a72800ba7300cd719cfe813115deb38",
+    "treatment": "Project integration source; upstream dependencies and licenses are documented in NOTICE.md."
+  },
+  {
+    "source": "runtime/native/StrategicBridge.cs",
+    "path": "runtime/native/StrategicBridge.cs",
+    "sha256": "0124262d5c9bdece8abf335bf3abbca20199b71aa0564c17edbd99cd55b077fb",
+    "treatment": "Project integration source; upstream dependencies and licenses are documented in NOTICE.md."
+  },
+  {
+    "source": "runtime/native/native_combat/CopySolverBench.cs",
+    "path": "runtime/native/native_combat/CopySolverBench.cs",
+    "sha256": "4e3eb2439561d3f11775f011df53c5880d0989f98ca8dc7bceeb413275fc9df0",
+    "treatment": "Project integration source; upstream dependencies and licenses are documented in NOTICE.md."
+  },
+  {
+    "source": "runtime/native/native_combat/NativeEventRecorder.cs",
+    "path": "runtime/native/native_combat/NativeEventRecorder.cs",
+    "sha256": "9ec4673e0fc8234bfa0ea9ec7fa5ce0743e728e419b6a46d1c2c6c840d048f81",
+    "treatment": "Project integration source; upstream dependencies and licenses are documented in NOTICE.md."
+  },
+  {
+    "source": "runtime/native/native_combat/NativeKnownPositions.cs",
+    "path": "runtime/native/native_combat/NativeKnownPositions.cs",
+    "sha256": "57ed76bf4fe63a23799d6f2c740723f40fe50f07bdf9085d3e7a45bd63f02975",
+    "treatment": "Project integration source; upstream dependencies and licenses are documented in NOTICE.md."
+  },
+  {
+    "source": "runtime/native/native_combat/NativePreviewMonitor.cs",
+    "path": "runtime/native/native_combat/NativePreviewMonitor.cs",
+    "sha256": "311c43fd0de10cd75e284b33cc2ae42bbef6ff564f38ff7b31d35f913297db88",
+    "treatment": "Project integration source; upstream dependencies and licenses are documented in NOTICE.md."
+  },
+  {
+    "source": "runtime/native/native_combat/NativePublicBindings.cs",
+    "path": "runtime/native/native_combat/NativePublicBindings.cs",
+    "sha256": "83dcdb2f2c92d3216d056fb9beb83153b9cc05e45b0ef66ad3a57e73d6a9740c",
+    "treatment": "Project integration source; upstream dependencies and licenses are documented in NOTICE.md."
+  },
+  {
+    "source": "runtime/native/native_combat/NativePublicBoard.cs",
+    "path": "runtime/native/native_combat/NativePublicBoard.cs",
+    "sha256": "fed9ef166289b84d5f5b90a749c952ad291b8e4aff2eba356c4577c898a49e7c",
+    "treatment": "Project integration source; upstream dependencies and licenses are documented in NOTICE.md."
+  },
+  {
+    "source": "runtime/native/native_combat/NativePublicState.cs",
+    "path": "runtime/native/native_combat/NativePublicState.cs",
+    "sha256": "0e6ad6fb6e9a1fc1b8f7ba9160ab2103743a171c77e1eb893cb706ae33ae8c87",
+    "treatment": "Project integration source; upstream dependencies and licenses are documented in NOTICE.md."
+  },
+  {
+    "source": "runtime/native/native_combat/NativeWorldDraw.cs",
+    "path": "runtime/native/native_combat/NativeWorldDraw.cs",
+    "sha256": "515068944a68b223fd736462f639401331fbaf087703cc488e37fa51339ee6b6",
+    "treatment": "Project integration source; upstream dependencies and licenses are documented in NOTICE.md."
+  },
+  {
+    "source": "runtime/native/native_combat/NativeWorldInventory.cs",
+    "path": "runtime/native/native_combat/NativeWorldInventory.cs",
+    "sha256": "c3a6e6d5f3242683f60afc70c52fde0088184823ec3bb65ee59e63a8fbb2753a",
+    "treatment": "Project integration source; upstream dependencies and licenses are documented in NOTICE.md."
+  },
+  {
+    "source": "runtime/native/native_combat/NativeWorldRandom.cs",
+    "path": "runtime/native/native_combat/NativeWorldRandom.cs",
+    "sha256": "049872ba7ac0a647362ad790a3c0466fb082f375f8107faf5baaa4cccd91689a",
+    "treatment": "Project integration source; upstream dependencies and licenses are documented in NOTICE.md."
+  },
+  {
+    "source": "runtime/native/variants/hybrid-policy/MixedAudit.cs",
+    "path": "runtime/native/variants/hybrid-policy/MixedAudit.cs",
+    "sha256": "748a83e59a7a6721452dcba6b41cb37f9f4e1ef8bb6766f2d5682c2be768b2a3",
+    "treatment": "Project integration source; upstream dependencies and licenses are documented in NOTICE.md."
+  },
+  {
+    "source": "runtime/native/variants/hybrid-policy/StrategicBridge.cs",
+    "path": "runtime/native/variants/hybrid-policy/StrategicBridge.cs",
+    "sha256": "024840d3b6423c60c2f2daabcae33f2ca8426f8babccc081a933f62b2feef144",
+    "treatment": "Project integration source; upstream dependencies and licenses are documented in NOTICE.md."
+  }
+]

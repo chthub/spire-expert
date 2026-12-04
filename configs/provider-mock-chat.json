@@ -1,0 +1,7 @@
+{
+  "protocol": "chat",
+  "model": "fixture-replay-no-model",
+  "base_url": "http://127.0.0.1:18766/v1",
+  "key_env": "SPIRE_TEST_NO_KEY",
+  "rpm": 1000000
+}

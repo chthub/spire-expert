@@ -1,0 +1,123 @@
+Source: spire-expert integration changes against https://github.com/tfriedel/spire-mentor
+Upstream-base: 66979787682481dfd0277900e15e64e37ff57afb
+License: MIT; retain upstream attribution from LICENSES/.
+Purpose: native-public-import-v5
+
+--- a/crates/sts2-core/src/run_manager/reward_menu.rs
++++ b/crates/sts2-core/src/run_manager/reward_menu.rs
+@@ -16,6 +16,12 @@
+ }
+ 
+ impl RunManager {
++    /// 诊断恢复已公开、已经生成的奖励；保留原有空槽编号，不生成随机奖品。
++    pub fn debug_restore_reward_menu(&mut self, items: Vec<Option<MenuReward>>) {
++        self.debug_open_card_offer(&[], false, false, None);
++        self.reward_menus = vec![items];
++    }
++
+     /// 只在当前能操作奖励页时公开该页；弹出的选牌不能被绕过。
+     pub fn reward_menu(&self) -> Option<&[Option<MenuReward>]> {
+         (self.phase == Phase::CardReward
+--- a/crates/sts2-wire/src/graft.rs
++++ b/crates/sts2-wire/src/graft.rs
+@@ -403,6 +403,33 @@
+ ///
+ /// # Errors
+ /// A bad card spec, an empty grant, or `pick` of zero.
++
++/// 恢复已生成奖励页。只解析公开实例，不生成奖励或推进随机数。
++pub fn restore_reward_menu(rm: &mut RunManager, value: &Value) -> GraftResult<()> {
++    use sts2_core::run_manager::MenuReward;
++    use sts2_core::runstate::{CardReward, RelicReward};
++    let rows = value.as_array().ok_or("reward menu must be an array")?;
++    let mut items = Vec::new();
++    for row in rows {
++        if row.is_null() { items.push(None); continue; }
++        let kind = row["kind"].as_str().ok_or("reward kind is missing")?;
++        let item = match kind {
++            "CardReward" => MenuReward::Cards(CardReward::from_cards(&build_cards(&row["cards"], rm.run_state.game_version, "reward cards")?)),
++            "SpecialCardReward" => MenuReward::Special(build_cards(&row["cards"], rm.run_state.game_version, "special reward")?),
++            "PotionReward" => MenuReward::Potion(resolve_potion(row["id"].as_str().ok_or("potion id is missing")?).ok_or("unknown reward potion")?),
++            "RelicReward" => {
++                let id=resolve_relic_id(row["id"].as_str().ok_or("relic id is missing")?,rm.run_state.game_version).ok_or("unknown reward relic")?;
++                MenuReward::Relic(RelicReward { relic_id:id,is_wax:row["is_wax"].as_bool().unwrap_or(false) })
++            },
++            "CardRemovalReward" => MenuReward::Remove(row["count"].as_u64().ok_or("removal count is missing")? as u32),
++            _ => return Err(format!("unsupported reward kind {kind}")),
++        };
++        items.push(Some(item));
++    }
++    rm.debug_restore_reward_menu(items);
++    Ok(())
++}
++
+ pub fn queue_card_grant(
+     rm: &mut RunManager,
+     cards: &Value,
+--- a/crates/sts2-py/src/run_manager.rs
++++ b/crates/sts2-py/src/run_manager.rs
+@@ -1150,6 +1150,64 @@
+         self.inner.run_state.card_rarity_odds.current_value
+     }
+ 
++    /// 当前药水基础掉率及普通/精英强制掉落标记，只读且不消耗随机数。
++    #[getter]
++    fn potion_reward_odds(&self) -> (f32, bool, bool) {
++        let base = self.inner.run_state.potion_reward_odds.current_value;
++        // 钩子分派接口要求可变借用；副本隔离其记账，实局不变。
++        let mut normal = self.inner.run_state.clone();
++        let mut elite = normal.clone();
++        (base,
++         sts2_core::run_effects::dispatch_should_force_potion_reward(&mut normal, sts2_core::runstate::RoomType::Monster),
++         sts2_core::run_effects::dispatch_should_force_potion_reward(&mut elite, sts2_core::runstate::RoomType::Elite))
++    }
++
++    /// 诊断导入只恢复已公开药水基础概率。
++    fn debug_restore_potion_reward_odds(&mut self, value: f32) -> PyResult<()> {
++        if !value.is_finite() { return Err(PyValueError::new_err("potion odds must be finite")); }
++        self.inner.run_state.potion_reward_odds.current_value = value;
++        Ok(())
++    }
++
++    /// 恢复公开稀有牌修正值；不推进随机数或触发游戏效果。
++    fn debug_restore_card_rarity_offset(&mut self, value: f32) -> PyResult<()> {
++        if !value.is_finite() {
++            return Err(PyValueError::new_err("card rarity offset must be finite"));
++        }
++        self.inner.run_state.card_rarity_odds.current_value = value;
++        Ok(())
++    }
++
++    /// 恢复已公开遗物计数，不触发拾起效果。
++    fn debug_restore_visible_relic_counters(&mut self, pairs: Vec<(String, i32)>) -> PyResult<()> {
++        for (name, value) in pairs {
++            let id = sts2_content::names::relic_id_from_str(&name)
++                .ok_or_else(|| PyValueError::new_err(format!("unknown relic {name}")))?;
++            let stored = if name == "SWORD_OF_STONE" { 5 - value } else { value };
++            self.inner.run_state.relic_counters.insert(id, stored);
++            if name == "WINGED_BOOTS" {
++                self.inner.run_state.winged_boots_off_path_used = (3 - value).max(0) as u32;
++            }
++        }
++        Ok(())
++    }
++
++    /// 恢复公开药水栏容量；必须在放回药水前调用。
++    fn debug_restore_potion_capacity(&mut self, value: i32) -> PyResult<()> {
++        if value < 0 {
++            return Err(PyValueError::new_err("potion capacity must be nonnegative"));
++        }
++        self.inner.run_state.max_potion_slots = value;
++        Ok(())
++    }
++
++
++    /// 诊断导入已经生成的完整奖励页；金币在玩家快照中，不重复到账。
++    fn debug_restore_reward_menu(&mut self, rows: &Bound<'_, PyAny>) -> PyResult<()> {
++        let rows: serde_json::Value = pythonize::depythonize(rows)?;
++        sts2_wire::graft::restore_reward_menu(&mut self.inner, &rows).map_err(graft_err)
++    }
++
+     /// Debug/coverage override mirroring the C# headless `set_player`
+     /// scalar subset (HP / max-HP / gold). Used by the invincible-lockstep
+     /// act-2/3 sampling driver to pin both engines to identical HP so a

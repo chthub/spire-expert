@@ -1,0 +1,89 @@
+Source: spire-expert integration changes against https://github.com/tfriedel/spire-mentor
+Upstream-base: 66979787682481dfd0277900e15e64e37ff57afb
+License: MIT; retain upstream attribution from LICENSES/.
+Purpose: 0003-search-knob-overrides
+
+diff --git a/sts2-rs/crates/sts2-runai/src/policy/mod.rs b/sts2-rs/crates/sts2-runai/src/policy/mod.rs
+index 44e40c5..0488405 100644
+--- a/sts2-rs/crates/sts2-runai/src/policy/mod.rs
++++ b/sts2-rs/crates/sts2-runai/src/policy/mod.rs
+@@ -1170,6 +1170,10 @@ struct MctsKnobOverrides {
+     removed_counts_forms: Option<bool>,
+     win_hp_carry: Option<f32>,
+     win_potion_carry: Option<f32>,
++    /// sts2-llm 补丁 0003：上游已实现、运行代理默认关闭的三项搜索开关（不设时行为不变）。
++    dominance_pruning: Option<bool>,
++    use_lethal_detector: Option<bool>,
++    use_quiescence: Option<bool>,
+ }
+ 
+ /// The full set of knob names [`parse_mcts_overrides`] accepts, kept as
+@@ -1194,7 +1198,9 @@ const MCTS_OVERRIDE_KNOB_NAMES: &str = "chance_widening_c, chance_widening_alpha
+     attacks at their displayed number, GH #830), removed_counts_forms (true: the loss band's \
+     enemy-HP-removed term counts multi-form / reviving enemies' remaining forms, GH #830), \
+     win_hp_carry / win_potion_carry (f32 in [0, 1]: how much of a won fight's end HP / held \
+-    potions the win value counts; 0 = win probability alone, GH #771) \
++    potions the win value counts; 0 = win probability alone, GH #771), \
++    dominance_pruning / use_lethal_detector / use_quiescence (bool: engine features off in the run \
++    agent by default, sts2-llm patch 0003) \
+     (sims and depth are NOT \
+     included here — combat budget is owned by CombatBudget / STS2_RUNAI_ROLLOUT_DEPTH)";
+ 
+@@ -1299,6 +1305,15 @@ impl MctsKnobOverrides {
+         if let Some(v) = self.win_potion_carry {
+             config.win_potion_carry = Some(v);
+         }
++        if let Some(v) = self.dominance_pruning {
++            config.dominance_pruning = v;
++        }
++        if let Some(v) = self.use_lethal_detector {
++            config.use_lethal_detector = v;
++        }
++        if let Some(v) = self.use_quiescence {
++            config.use_quiescence = v;
++        }
+     }
+ 
+     /// Each slot of `self`, or `fallback`'s where `self` leaves it unset:
+@@ -1338,6 +1353,9 @@ impl MctsKnobOverrides {
+             removed_counts_forms,
+             win_hp_carry,
+             win_potion_carry,
++            dominance_pruning,
++            use_lethal_detector,
++            use_quiescence,
+         } = self;
+         Self {
+             chance_widening_c: chance_widening_c.or(fallback.chance_widening_c),
+@@ -1372,6 +1390,9 @@ impl MctsKnobOverrides {
+             removed_counts_forms: removed_counts_forms.or(fallback.removed_counts_forms),
+             win_hp_carry: win_hp_carry.or(fallback.win_hp_carry),
+             win_potion_carry: win_potion_carry.or(fallback.win_potion_carry),
++            dominance_pruning: dominance_pruning.or(fallback.dominance_pruning),
++            use_lethal_detector: use_lethal_detector.or(fallback.use_lethal_detector),
++            use_quiescence: use_quiescence.or(fallback.use_quiescence),
+         }
+     }
+ }
+@@ -1536,6 +1557,9 @@ fn parse_mcts_overrides(env_value: Option<&str>) -> MctsKnobOverrides {
+             }
+             "effective_incoming" => out.effective_incoming = Some(bool_of(key, val)),
+             "removed_counts_forms" => out.removed_counts_forms = Some(bool_of(key, val)),
++            "dominance_pruning" => out.dominance_pruning = Some(bool_of(key, val)),
++            "use_lethal_detector" => out.use_lethal_detector = Some(bool_of(key, val)),
++            "use_quiescence" => out.use_quiescence = Some(bool_of(key, val)),
+             "chance_closed_stops_widening" => {
+                 out.chance_closed_stops_widening = Some(bool_of(key, val));
+             }
+@@ -2612,7 +2636,10 @@ impl<M: RunPolicy> RunPolicy for MctsCombatPolicy<M> {
+         if rm.phase() == Phase::Combat {
+             if let Some(combat) = rm.combat.as_ref() {
+                 if !combat.is_over {
+-                    if let Some(idx) = self.mcts_pick(rm, combat, actions) {
++                    let idx = sts2_core::player_choices::with_potion_target_mode(
++                        !rm.player_choices, || self.mcts_pick(rm, combat, actions),
++                    );
++                    if let Some(idx) = idx {
+                         return Some(idx);
+                     }
+                 }

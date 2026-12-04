@@ -1,0 +1,3540 @@
+[
+  {
+    "id": "AEONGLASS_BOSS",
+    "eng": {
+      "id": "AEONGLASS_BOSS",
+      "name": "Aeonglass",
+      "monsters": [
+        {
+          "id": "AEONGLASS",
+          "name": "Aeonglass"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    },
+    "zhs": {
+      "id": "AEONGLASS_BOSS",
+      "name": "永世沙漏",
+      "monsters": [
+        {
+          "id": "AEONGLASS",
+          "name": "永世沙漏"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    }
+  },
+  {
+    "id": "AXEBOTS_NORMAL",
+    "eng": {
+      "id": "AXEBOTS_NORMAL",
+      "name": "Axebot",
+      "monsters": [
+        {
+          "id": "AXEBOT",
+          "name": "Axebot"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    },
+    "zhs": {
+      "id": "AXEBOTS_NORMAL",
+      "name": "巨斧机器人",
+      "monsters": [
+        {
+          "id": "AXEBOT",
+          "name": "巨斧机器人"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    }
+  },
+  {
+    "id": "BATTLEWORN_DUMMY_EVENT_V1_ENCOUNTER",
+    "eng": {
+      "id": "BATTLEWORN_DUMMY_EVENT_V1_ENCOUNTER",
+      "name": "Battleworn Dummy",
+      "monsters": [
+        {
+          "id": "BATTLE_FRIEND_V1",
+          "name": "Battle Friend V1.0"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    },
+    "zhs": {
+      "id": "BATTLEWORN_DUMMY_EVENT_V1_ENCOUNTER",
+      "name": "历战假人",
+      "monsters": [
+        {
+          "id": "BATTLE_FRIEND_V1",
+          "name": "战斗好伙伴V1.0"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    }
+  },
+  {
+    "id": "BATTLEWORN_DUMMY_EVENT_V2_ENCOUNTER",
+    "eng": {
+      "id": "BATTLEWORN_DUMMY_EVENT_V2_ENCOUNTER",
+      "name": "Battleworn Dummy",
+      "monsters": [
+        {
+          "id": "BATTLE_FRIEND_V2",
+          "name": "Battle Friend V2.0"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    },
+    "zhs": {
+      "id": "BATTLEWORN_DUMMY_EVENT_V2_ENCOUNTER",
+      "name": "历战假人",
+      "monsters": [
+        {
+          "id": "BATTLE_FRIEND_V2",
+          "name": "战斗好伙伴V2.0"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    }
+  },
+  {
+    "id": "BATTLEWORN_DUMMY_EVENT_V3_ENCOUNTER",
+    "eng": {
+      "id": "BATTLEWORN_DUMMY_EVENT_V3_ENCOUNTER",
+      "name": "Battleworn Dummy",
+      "monsters": [
+        {
+          "id": "BATTLE_FRIEND_V3",
+          "name": "Battle Friend V3.0"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    },
+    "zhs": {
+      "id": "BATTLEWORN_DUMMY_EVENT_V3_ENCOUNTER",
+      "name": "历战假人",
+      "monsters": [
+        {
+          "id": "BATTLE_FRIEND_V3",
+          "name": "战斗好伙伴V3.0"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    }
+  },
+  {
+    "id": "BOWLBUGS_NORMAL",
+    "eng": {
+      "id": "BOWLBUGS_NORMAL",
+      "name": "Bowlbug Swarm",
+      "monsters": [
+        {
+          "id": "BOWLBUG_EGG",
+          "name": "Bowlbug (Egg)"
+        },
+        {
+          "id": "BOWLBUG_SILK",
+          "name": "Bowlbug (Silk)"
+        },
+        {
+          "id": "BOWLBUG_NECTAR",
+          "name": "Bowlbug (Nectar)"
+        },
+        {
+          "id": "BOWLBUG_ROCK",
+          "name": "Bowlbug (Rock)"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Workers"
+      ],
+      "act": "HIVE"
+    },
+    "zhs": {
+      "id": "BOWLBUGS_NORMAL",
+      "name": "盛碗虫群",
+      "monsters": [
+        {
+          "id": "BOWLBUG_EGG",
+          "name": "盛碗虫（卵）"
+        },
+        {
+          "id": "BOWLBUG_SILK",
+          "name": "盛碗虫（丝）"
+        },
+        {
+          "id": "BOWLBUG_NECTAR",
+          "name": "盛碗虫（蜜）"
+        },
+        {
+          "id": "BOWLBUG_ROCK",
+          "name": "盛碗虫（石）"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Workers"
+      ],
+      "act": "HIVE"
+    }
+  },
+  {
+    "id": "BOWLBUGS_WEAK",
+    "eng": {
+      "id": "BOWLBUGS_WEAK",
+      "name": "Bowlbugs",
+      "monsters": [
+        {
+          "id": "BOWLBUG_EGG",
+          "name": "Bowlbug (Egg)"
+        },
+        {
+          "id": "BOWLBUG_NECTAR",
+          "name": "Bowlbug (Nectar)"
+        },
+        {
+          "id": "BOWLBUG_ROCK",
+          "name": "Bowlbug (Rock)"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Workers"
+      ],
+      "act": "HIVE"
+    },
+    "zhs": {
+      "id": "BOWLBUGS_WEAK",
+      "name": "盛碗虫",
+      "monsters": [
+        {
+          "id": "BOWLBUG_EGG",
+          "name": "盛碗虫（卵）"
+        },
+        {
+          "id": "BOWLBUG_NECTAR",
+          "name": "盛碗虫（蜜）"
+        },
+        {
+          "id": "BOWLBUG_ROCK",
+          "name": "盛碗虫（石）"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Workers"
+      ],
+      "act": "HIVE"
+    }
+  },
+  {
+    "id": "BYGONE_EFFIGY_ELITE",
+    "eng": {
+      "id": "BYGONE_EFFIGY_ELITE",
+      "name": "Bygone Effigy",
+      "monsters": [
+        {
+          "id": "BYGONE_EFFIGY",
+          "name": "Bygone Effigy"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "BYGONE_EFFIGY_ELITE",
+      "name": "旧日雕像",
+      "monsters": [
+        {
+          "id": "BYGONE_EFFIGY",
+          "name": "旧日雕像"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "BYRDONIS_ELITE",
+    "eng": {
+      "id": "BYRDONIS_ELITE",
+      "name": "Byrdonis",
+      "monsters": [
+        {
+          "id": "BYRDONIS",
+          "name": "Byrdonis"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "BYRDONIS_ELITE",
+      "name": "多尼斯异鸟",
+      "monsters": [
+        {
+          "id": "BYRDONIS",
+          "name": "多尼斯异鸟"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "CEREMONIAL_BEAST_BOSS",
+    "eng": {
+      "id": "CEREMONIAL_BEAST_BOSS",
+      "name": "Ceremonial Beast",
+      "monsters": [
+        {
+          "id": "CEREMONIAL_BEAST",
+          "name": "Ceremonial Beast"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "CEREMONIAL_BEAST_BOSS",
+      "name": "仪式兽",
+      "monsters": [
+        {
+          "id": "CEREMONIAL_BEAST",
+          "name": "仪式兽"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "CHOMPERS_NORMAL",
+    "eng": {
+      "id": "CHOMPERS_NORMAL",
+      "name": "An Automaton Pair",
+      "monsters": [
+        {
+          "id": "CHOMPER",
+          "name": "Chomper"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Chomper"
+      ],
+      "act": "HIVE"
+    },
+    "zhs": {
+      "id": "CHOMPERS_NORMAL",
+      "name": "一对自动机械",
+      "monsters": [
+        {
+          "id": "CHOMPER",
+          "name": "啃咬机"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Chomper"
+      ],
+      "act": "HIVE"
+    }
+  },
+  {
+    "id": "CONSTRUCT_MENAGERIE_NORMAL",
+    "eng": {
+      "id": "CONSTRUCT_MENAGERIE_NORMAL",
+      "name": "Construct Menagerie",
+      "monsters": [
+        {
+          "id": "PUNCH_CONSTRUCT",
+          "name": "Punch Construct"
+        },
+        {
+          "id": "CUBEX_CONSTRUCT",
+          "name": "Cubex Construct"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    },
+    "zhs": {
+      "id": "CONSTRUCT_MENAGERIE_NORMAL",
+      "name": "一些构装体",
+      "monsters": [
+        {
+          "id": "PUNCH_CONSTRUCT",
+          "name": "拳击构装体"
+        },
+        {
+          "id": "CUBEX_CONSTRUCT",
+          "name": "方柱构装体"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    }
+  },
+  {
+    "id": "CORPSE_SLUGS_NORMAL",
+    "eng": {
+      "id": "CORPSE_SLUGS_NORMAL",
+      "name": "Many Corpse Slugs",
+      "monsters": [
+        {
+          "id": "CORPSE_SLUG",
+          "name": "Corpse Slug"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Slugs"
+      ],
+      "act": "UNDERDOCKS"
+    },
+    "zhs": {
+      "id": "CORPSE_SLUGS_NORMAL",
+      "name": "许多噬尸蛞蝓",
+      "monsters": [
+        {
+          "id": "CORPSE_SLUG",
+          "name": "噬尸蛞蝓"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Slugs"
+      ],
+      "act": "UNDERDOCKS"
+    }
+  },
+  {
+    "id": "CORPSE_SLUGS_WEAK",
+    "eng": {
+      "id": "CORPSE_SLUGS_WEAK",
+      "name": "Corpse Slugs",
+      "monsters": [
+        {
+          "id": "CORPSE_SLUG",
+          "name": "Corpse Slug"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Slugs"
+      ],
+      "act": "UNDERDOCKS"
+    },
+    "zhs": {
+      "id": "CORPSE_SLUGS_WEAK",
+      "name": "一些噬尸蛞蝓",
+      "monsters": [
+        {
+          "id": "CORPSE_SLUG",
+          "name": "噬尸蛞蝓"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Slugs"
+      ],
+      "act": "UNDERDOCKS"
+    }
+  },
+  {
+    "id": "CUBEX_CONSTRUCT_NORMAL",
+    "eng": {
+      "id": "CUBEX_CONSTRUCT_NORMAL",
+      "name": "Cubex Construct",
+      "monsters": [
+        {
+          "id": "CUBEX_CONSTRUCT",
+          "name": "Cubex Construct"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "CUBEX_CONSTRUCT_NORMAL",
+      "name": "方柱构装体",
+      "monsters": [
+        {
+          "id": "CUBEX_CONSTRUCT",
+          "name": "方柱构装体"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "CULTISTS_NORMAL",
+    "eng": {
+      "id": "CULTISTS_NORMAL",
+      "name": "Cultists",
+      "monsters": [
+        {
+          "id": "CALCIFIED_CULTIST",
+          "name": "Calcified Cultist"
+        },
+        {
+          "id": "DAMP_CULTIST",
+          "name": "Damp Cultist"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    },
+    "zhs": {
+      "id": "CULTISTS_NORMAL",
+      "name": "邪教徒们",
+      "monsters": [
+        {
+          "id": "CALCIFIED_CULTIST",
+          "name": "钙化邪教徒"
+        },
+        {
+          "id": "DAMP_CULTIST",
+          "name": "潮湿邪教徒"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    }
+  },
+  {
+    "id": "DECIMILLIPEDE_ELITE",
+    "eng": {
+      "id": "DECIMILLIPEDE_ELITE",
+      "name": "The Decimillipede",
+      "monsters": [
+        {
+          "id": "DECIMILLIPEDE_SEGMENT_FRONT",
+          "name": "DECIMILLIPEDE_SEGMENT_FRONT"
+        },
+        {
+          "id": "DECIMILLIPEDE_SEGMENT_MIDDLE",
+          "name": "DECIMILLIPEDE_SEGMENT_MIDDLE"
+        },
+        {
+          "id": "DECIMILLIPEDE_SEGMENT_BACK",
+          "name": "DECIMILLIPEDE_SEGMENT_BACK"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    },
+    "zhs": {
+      "id": "DECIMILLIPEDE_ELITE",
+      "name": "残杀千足虫",
+      "monsters": [
+        {
+          "id": "DECIMILLIPEDE_SEGMENT_FRONT",
+          "name": "DECIMILLIPEDE_SEGMENT_FRONT"
+        },
+        {
+          "id": "DECIMILLIPEDE_SEGMENT_MIDDLE",
+          "name": "DECIMILLIPEDE_SEGMENT_MIDDLE"
+        },
+        {
+          "id": "DECIMILLIPEDE_SEGMENT_BACK",
+          "name": "DECIMILLIPEDE_SEGMENT_BACK"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    }
+  },
+  {
+    "id": "DENSE_VEGETATION_EVENT_ENCOUNTER",
+    "eng": {
+      "id": "DENSE_VEGETATION_EVENT_ENCOUNTER",
+      "name": "Wrigglers",
+      "monsters": [
+        {
+          "id": "WRIGGLER",
+          "name": "Wriggler"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    },
+    "zhs": {
+      "id": "DENSE_VEGETATION_EVENT_ENCOUNTER",
+      "name": "扭动虫",
+      "monsters": [
+        {
+          "id": "WRIGGLER",
+          "name": "扭动虫"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    }
+  },
+  {
+    "id": "DEPRECATED_ENCOUNTER",
+    "eng": {
+      "id": "DEPRECATED_ENCOUNTER",
+      "name": "Deprecated Encounter",
+      "monsters": [],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    },
+    "zhs": {
+      "id": "DEPRECATED_ENCOUNTER",
+      "name": "已移除遭遇战",
+      "monsters": [],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    }
+  },
+  {
+    "id": "DEVOTED_SCULPTOR_WEAK",
+    "eng": {
+      "id": "DEVOTED_SCULPTOR_WEAK",
+      "name": "Devoted Sculptor",
+      "monsters": [
+        {
+          "id": "DEVOTED_SCULPTOR",
+          "name": "Devoted Sculptor"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [],
+      "act": "GLORY"
+    },
+    "zhs": {
+      "id": "DEVOTED_SCULPTOR_WEAK",
+      "name": "虔诚雕刻师",
+      "monsters": [
+        {
+          "id": "DEVOTED_SCULPTOR",
+          "name": "虔诚雕刻师"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [],
+      "act": "GLORY"
+    }
+  },
+  {
+    "id": "ENTOMANCER_ELITE",
+    "eng": {
+      "id": "ENTOMANCER_ELITE",
+      "name": "Entomancer",
+      "monsters": [
+        {
+          "id": "ENTOMANCER",
+          "name": "Entomancer"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    },
+    "zhs": {
+      "id": "ENTOMANCER_ELITE",
+      "name": "蜂群术士",
+      "monsters": [
+        {
+          "id": "ENTOMANCER",
+          "name": "蜂群术士"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    }
+  },
+  {
+    "id": "EXOSKELETONS_NORMAL",
+    "eng": {
+      "id": "EXOSKELETONS_NORMAL",
+      "name": "Many Exoskeletons",
+      "monsters": [
+        {
+          "id": "EXOSKELETON",
+          "name": "Exoskeleton"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Exoskeletons"
+      ],
+      "act": "HIVE"
+    },
+    "zhs": {
+      "id": "EXOSKELETONS_NORMAL",
+      "name": "许多外骨骼虫",
+      "monsters": [
+        {
+          "id": "EXOSKELETON",
+          "name": "外骨骼虫"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Exoskeletons"
+      ],
+      "act": "HIVE"
+    }
+  },
+  {
+    "id": "EXOSKELETONS_WEAK",
+    "eng": {
+      "id": "EXOSKELETONS_WEAK",
+      "name": "Exoskeletons",
+      "monsters": [
+        {
+          "id": "EXOSKELETON",
+          "name": "Exoskeleton"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Exoskeletons"
+      ],
+      "act": "HIVE"
+    },
+    "zhs": {
+      "id": "EXOSKELETONS_WEAK",
+      "name": "外骨骼虫",
+      "monsters": [
+        {
+          "id": "EXOSKELETON",
+          "name": "外骨骼虫"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Exoskeletons"
+      ],
+      "act": "HIVE"
+    }
+  },
+  {
+    "id": "FABRICATOR_NORMAL",
+    "eng": {
+      "id": "FABRICATOR_NORMAL",
+      "name": "Fabricator",
+      "monsters": [
+        {
+          "id": "FABRICATOR",
+          "name": "Fabricator"
+        },
+        {
+          "id": "GUARDBOT",
+          "name": "Guardbot"
+        },
+        {
+          "id": "NOISEBOT",
+          "name": "Noisebot"
+        },
+        {
+          "id": "ZAPBOT",
+          "name": "Zapbot"
+        },
+        {
+          "id": "STABBOT",
+          "name": "Stabbot"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    },
+    "zhs": {
+      "id": "FABRICATOR_NORMAL",
+      "name": "组装师",
+      "monsters": [
+        {
+          "id": "FABRICATOR",
+          "name": "组装师"
+        },
+        {
+          "id": "GUARDBOT",
+          "name": "守护机器人"
+        },
+        {
+          "id": "NOISEBOT",
+          "name": "噪音机器人"
+        },
+        {
+          "id": "ZAPBOT",
+          "name": "电击机器人"
+        },
+        {
+          "id": "STABBOT",
+          "name": "戳刺机器人"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    }
+  },
+  {
+    "id": "FAKE_MERCHANT_EVENT_ENCOUNTER",
+    "eng": {
+      "id": "FAKE_MERCHANT_EVENT_ENCOUNTER",
+      "name": "The Merchant???",
+      "monsters": [
+        {
+          "id": "FAKE_MERCHANT_MONSTER",
+          "name": "The Merchant???"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    },
+    "zhs": {
+      "id": "FAKE_MERCHANT_EVENT_ENCOUNTER",
+      "name": "商人？？？",
+      "monsters": [
+        {
+          "id": "FAKE_MERCHANT_MONSTER",
+          "name": "商人？？？"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    }
+  },
+  {
+    "id": "FLYCONID_NORMAL",
+    "eng": {
+      "id": "FLYCONID_NORMAL",
+      "name": "Shroom and Slime",
+      "monsters": [
+        {
+          "id": "FLYCONID",
+          "name": "Flyconid"
+        },
+        {
+          "id": "LEAF_SLIME_M",
+          "name": "Leaf Slime (M)"
+        },
+        {
+          "id": "TWIG_SLIME_M",
+          "name": "Twig Slime (M)"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Mushroom",
+        "Slimes"
+      ],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "FLYCONID_NORMAL",
+      "name": "真菌与史莱姆",
+      "monsters": [
+        {
+          "id": "FLYCONID",
+          "name": "飞蝇菌子"
+        },
+        {
+          "id": "LEAF_SLIME_M",
+          "name": "树叶史莱姆（中）"
+        },
+        {
+          "id": "TWIG_SLIME_M",
+          "name": "树枝史莱姆（中）"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Mushroom",
+        "Slimes"
+      ],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "FOGMOG_NORMAL",
+    "eng": {
+      "id": "FOGMOG_NORMAL",
+      "name": "Fogmog",
+      "monsters": [
+        {
+          "id": "FOGMOG",
+          "name": "Fogmog"
+        },
+        {
+          "id": "EYE_WITH_TEETH",
+          "name": "Eye with Teeth"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "FOGMOG_NORMAL",
+      "name": "雾菇",
+      "monsters": [
+        {
+          "id": "FOGMOG",
+          "name": "雾菇"
+        },
+        {
+          "id": "EYE_WITH_TEETH",
+          "name": "利齿之眼"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "FOSSIL_STALKER_NORMAL",
+    "eng": {
+      "id": "FOSSIL_STALKER_NORMAL",
+      "name": "Fossil Stalker",
+      "monsters": [
+        {
+          "id": "FOSSIL_STALKER",
+          "name": "Fossil Stalker"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    },
+    "zhs": {
+      "id": "FOSSIL_STALKER_NORMAL",
+      "name": "化石追踪者",
+      "monsters": [
+        {
+          "id": "FOSSIL_STALKER",
+          "name": "化石追踪者"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    }
+  },
+  {
+    "id": "FROG_KNIGHT_NORMAL",
+    "eng": {
+      "id": "FROG_KNIGHT_NORMAL",
+      "name": "Frog Knight",
+      "monsters": [
+        {
+          "id": "FROG_KNIGHT",
+          "name": "Frog Knight"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    },
+    "zhs": {
+      "id": "FROG_KNIGHT_NORMAL",
+      "name": "青蛙骑士",
+      "monsters": [
+        {
+          "id": "FROG_KNIGHT",
+          "name": "青蛙骑士"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    }
+  },
+  {
+    "id": "FUZZY_WURM_CRAWLER_WEAK",
+    "eng": {
+      "id": "FUZZY_WURM_CRAWLER_WEAK",
+      "name": "Fuzzy Wurm Crawler",
+      "monsters": [
+        {
+          "id": "FUZZY_WURM_CRAWLER",
+          "name": "Fuzzy Wurm Crawler"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Crawler"
+      ],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "FUZZY_WURM_CRAWLER_WEAK",
+      "name": "毛绒伏地虫",
+      "monsters": [
+        {
+          "id": "FUZZY_WURM_CRAWLER",
+          "name": "毛绒伏地虫"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Crawler"
+      ],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "GLOBE_HEAD_NORMAL",
+    "eng": {
+      "id": "GLOBE_HEAD_NORMAL",
+      "name": "A Lone Globe Head",
+      "monsters": [
+        {
+          "id": "GLOBE_HEAD",
+          "name": "Globe Head"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    },
+    "zhs": {
+      "id": "GLOBE_HEAD_NORMAL",
+      "name": "一个孤单的电球头",
+      "monsters": [
+        {
+          "id": "GLOBE_HEAD",
+          "name": "电球头"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    }
+  },
+  {
+    "id": "GREMLIN_MERC_NORMAL",
+    "eng": {
+      "id": "GREMLIN_MERC_NORMAL",
+      "name": "Two Gremlins in a Trenchcoat",
+      "monsters": [
+        {
+          "id": "GREMLIN_MERC",
+          "name": "Gremlin Merc"
+        },
+        {
+          "id": "FAT_GREMLIN",
+          "name": "Fat Gremlin"
+        },
+        {
+          "id": "SNEAKY_GREMLIN",
+          "name": "Sneaky Gremlin"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    },
+    "zhs": {
+      "id": "GREMLIN_MERC_NORMAL",
+      "name": "穿着一件大衣的两只地精",
+      "monsters": [
+        {
+          "id": "GREMLIN_MERC",
+          "name": "地精佣兵"
+        },
+        {
+          "id": "FAT_GREMLIN",
+          "name": "胖地精"
+        },
+        {
+          "id": "SNEAKY_GREMLIN",
+          "name": "卑鄙地精"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    }
+  },
+  {
+    "id": "HAUNTED_SHIP_NORMAL",
+    "eng": {
+      "id": "HAUNTED_SHIP_NORMAL",
+      "name": "Haunted Ship",
+      "monsters": [
+        {
+          "id": "HAUNTED_SHIP",
+          "name": "Haunted Ship"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    },
+    "zhs": {
+      "id": "HAUNTED_SHIP_NORMAL",
+      "name": "幽灵船",
+      "monsters": [
+        {
+          "id": "HAUNTED_SHIP",
+          "name": "幽灵船"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    }
+  },
+  {
+    "id": "HUNTER_KILLER_NORMAL",
+    "eng": {
+      "id": "HUNTER_KILLER_NORMAL",
+      "name": "Hunter Killer",
+      "monsters": [
+        {
+          "id": "HUNTER_KILLER",
+          "name": "Hunter Killer"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    },
+    "zhs": {
+      "id": "HUNTER_KILLER_NORMAL",
+      "name": "猎人杀手",
+      "monsters": [
+        {
+          "id": "HUNTER_KILLER",
+          "name": "猎人杀手"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    }
+  },
+  {
+    "id": "INFESTED_PRISMS_ELITE",
+    "eng": {
+      "id": "INFESTED_PRISMS_ELITE",
+      "name": "Infested Prism",
+      "monsters": [
+        {
+          "id": "INFESTED_PRISM",
+          "name": "Infested Prism"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    },
+    "zhs": {
+      "id": "INFESTED_PRISMS_ELITE",
+      "name": "感染棱柱",
+      "monsters": [
+        {
+          "id": "INFESTED_PRISM",
+          "name": "感染棱柱"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    }
+  },
+  {
+    "id": "INKLETS_NORMAL",
+    "eng": {
+      "id": "INKLETS_NORMAL",
+      "name": "Inklets",
+      "monsters": [
+        {
+          "id": "INKLET",
+          "name": "Inklet"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "INKLETS_NORMAL",
+      "name": "墨宝",
+      "monsters": [
+        {
+          "id": "INKLET",
+          "name": "墨宝"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "KAISER_CRAB_BOSS",
+    "eng": {
+      "id": "KAISER_CRAB_BOSS",
+      "name": "Kaiser Crab",
+      "monsters": [
+        {
+          "id": "CRUSHER",
+          "name": "Crusher"
+        },
+        {
+          "id": "ROCKET",
+          "name": "Rocket"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    },
+    "zhs": {
+      "id": "KAISER_CRAB_BOSS",
+      "name": "帝皇蟹",
+      "monsters": [
+        {
+          "id": "CRUSHER",
+          "name": "碾碎爪"
+        },
+        {
+          "id": "ROCKET",
+          "name": "火箭"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    }
+  },
+  {
+    "id": "KNIGHTS_ELITE",
+    "eng": {
+      "id": "KNIGHTS_ELITE",
+      "name": "Knight Gang",
+      "monsters": [
+        {
+          "id": "FLAIL_KNIGHT",
+          "name": "Flail Knight"
+        },
+        {
+          "id": "SPECTRAL_KNIGHT",
+          "name": "Spectral Knight"
+        },
+        {
+          "id": "MAGI_KNIGHT",
+          "name": "Magi Knight"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [
+        "Knights"
+      ],
+      "act": "GLORY"
+    },
+    "zhs": {
+      "id": "KNIGHTS_ELITE",
+      "name": "骑士团伙",
+      "monsters": [
+        {
+          "id": "FLAIL_KNIGHT",
+          "name": "连枷骑士"
+        },
+        {
+          "id": "SPECTRAL_KNIGHT",
+          "name": "幽灵骑士"
+        },
+        {
+          "id": "MAGI_KNIGHT",
+          "name": "魔法骑士"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [
+        "Knights"
+      ],
+      "act": "GLORY"
+    }
+  },
+  {
+    "id": "KNOWLEDGE_DEMON_BOSS",
+    "eng": {
+      "id": "KNOWLEDGE_DEMON_BOSS",
+      "name": "Knowledge Demon",
+      "monsters": [
+        {
+          "id": "KNOWLEDGE_DEMON",
+          "name": "Knowledge Demon"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    },
+    "zhs": {
+      "id": "KNOWLEDGE_DEMON_BOSS",
+      "name": "知识恶魔",
+      "monsters": [
+        {
+          "id": "KNOWLEDGE_DEMON",
+          "name": "知识恶魔"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    }
+  },
+  {
+    "id": "LAGAVULIN_MATRIARCH_BOSS",
+    "eng": {
+      "id": "LAGAVULIN_MATRIARCH_BOSS",
+      "name": "Lagavulin Matriarch",
+      "monsters": [
+        {
+          "id": "LAGAVULIN_MATRIARCH",
+          "name": "Lagavulin Matriarch"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    },
+    "zhs": {
+      "id": "LAGAVULIN_MATRIARCH_BOSS",
+      "name": "乐加维林族母",
+      "monsters": [
+        {
+          "id": "LAGAVULIN_MATRIARCH",
+          "name": "乐加维林族母"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    }
+  },
+  {
+    "id": "LIVING_FOG_NORMAL",
+    "eng": {
+      "id": "LIVING_FOG_NORMAL",
+      "name": "Living Fog",
+      "monsters": [
+        {
+          "id": "LIVING_FOG",
+          "name": "Living Fog"
+        },
+        {
+          "id": "GAS_BOMB",
+          "name": "Gas Bomb"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    },
+    "zhs": {
+      "id": "LIVING_FOG_NORMAL",
+      "name": "邪恶气体",
+      "monsters": [
+        {
+          "id": "LIVING_FOG",
+          "name": "活雾"
+        },
+        {
+          "id": "GAS_BOMB",
+          "name": "气态炸弹"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    }
+  },
+  {
+    "id": "LOUSE_PROGENITOR_NORMAL",
+    "eng": {
+      "id": "LOUSE_PROGENITOR_NORMAL",
+      "name": "Louse Progenitor",
+      "monsters": [
+        {
+          "id": "LOUSE_PROGENITOR",
+          "name": "Louse Progenitor"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    },
+    "zhs": {
+      "id": "LOUSE_PROGENITOR_NORMAL",
+      "name": "虱虫之祖",
+      "monsters": [
+        {
+          "id": "LOUSE_PROGENITOR",
+          "name": "虱虫之祖"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    }
+  },
+  {
+    "id": "MAWLER_NORMAL",
+    "eng": {
+      "id": "MAWLER_NORMAL",
+      "name": "Mawler",
+      "monsters": [
+        {
+          "id": "MAWLER",
+          "name": "Mawler"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "MAWLER_NORMAL",
+      "name": "蛮兽",
+      "monsters": [
+        {
+          "id": "MAWLER",
+          "name": "蛮兽"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "MECHA_KNIGHT_ELITE",
+    "eng": {
+      "id": "MECHA_KNIGHT_ELITE",
+      "name": "Mecha Knight",
+      "monsters": [
+        {
+          "id": "MECHA_KNIGHT",
+          "name": "Mecha Knight"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    },
+    "zhs": {
+      "id": "MECHA_KNIGHT_ELITE",
+      "name": "机甲骑士",
+      "monsters": [
+        {
+          "id": "MECHA_KNIGHT",
+          "name": "机甲骑士"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    }
+  },
+  {
+    "id": "MOCK_ARTIFACT_ENCOUNTER",
+    "eng": {
+      "id": "MOCK_ARTIFACT_ENCOUNTER",
+      "name": "MOCK_ARTIFACT_ENCOUNTER",
+      "monsters": [
+        {
+          "id": "MOCK_ARTIFACT_MONSTER",
+          "name": "MOCK_ARTIFACT_MONSTER"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    },
+    "zhs": {
+      "id": "MOCK_ARTIFACT_ENCOUNTER",
+      "name": "MOCK_ARTIFACT_ENCOUNTER",
+      "monsters": [
+        {
+          "id": "MOCK_ARTIFACT_MONSTER",
+          "name": "MOCK_ARTIFACT_MONSTER"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    }
+  },
+  {
+    "id": "MOCK_ATTACK_AND_SUMMON_ENCOUNTER",
+    "eng": {
+      "id": "MOCK_ATTACK_AND_SUMMON_ENCOUNTER",
+      "name": "MOCK_ATTACK_AND_SUMMON_ENCOUNTER",
+      "monsters": [
+        {
+          "id": "MOCK_ATTACK_AND_SUMMON_MINION_MONSTER",
+          "name": "Attack and Summon Minion Monster"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    },
+    "zhs": {
+      "id": "MOCK_ATTACK_AND_SUMMON_ENCOUNTER",
+      "name": "MOCK_ATTACK_AND_SUMMON_ENCOUNTER",
+      "monsters": [
+        {
+          "id": "MOCK_ATTACK_AND_SUMMON_MINION_MONSTER",
+          "name": "攻击并召唤爪牙怪物"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    }
+  },
+  {
+    "id": "MOCK_BOSS_ENCOUNTER",
+    "eng": {
+      "id": "MOCK_BOSS_ENCOUNTER",
+      "name": "MOCK_BOSS_ENCOUNTER",
+      "monsters": [
+        {
+          "id": "BIG_DUMMY",
+          "name": "Big Dummy"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    },
+    "zhs": {
+      "id": "MOCK_BOSS_ENCOUNTER",
+      "name": "MOCK_BOSS_ENCOUNTER",
+      "monsters": [
+        {
+          "id": "BIG_DUMMY",
+          "name": "大型假人"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    }
+  },
+  {
+    "id": "MOCK_ELITE_ENCOUNTER",
+    "eng": {
+      "id": "MOCK_ELITE_ENCOUNTER",
+      "name": "MOCK_ELITE_ENCOUNTER",
+      "monsters": [
+        {
+          "id": "BIG_DUMMY",
+          "name": "Big Dummy"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    },
+    "zhs": {
+      "id": "MOCK_ELITE_ENCOUNTER",
+      "name": "MOCK_ELITE_ENCOUNTER",
+      "monsters": [
+        {
+          "id": "BIG_DUMMY",
+          "name": "大型假人"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    }
+  },
+  {
+    "id": "MOCK_MONSTER_ENCOUNTER",
+    "eng": {
+      "id": "MOCK_MONSTER_ENCOUNTER",
+      "name": "MOCK_MONSTER_ENCOUNTER",
+      "monsters": [
+        {
+          "id": "BIG_DUMMY",
+          "name": "Big Dummy"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    },
+    "zhs": {
+      "id": "MOCK_MONSTER_ENCOUNTER",
+      "name": "MOCK_MONSTER_ENCOUNTER",
+      "monsters": [
+        {
+          "id": "BIG_DUMMY",
+          "name": "大型假人"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    }
+  },
+  {
+    "id": "MOCK_NO_REWARDS_ENCOUNTER",
+    "eng": {
+      "id": "MOCK_NO_REWARDS_ENCOUNTER",
+      "name": "MOCK_NO_REWARDS_ENCOUNTER",
+      "monsters": [
+        {
+          "id": "BIG_DUMMY",
+          "name": "Big Dummy"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    },
+    "zhs": {
+      "id": "MOCK_NO_REWARDS_ENCOUNTER",
+      "name": "MOCK_NO_REWARDS_ENCOUNTER",
+      "monsters": [
+        {
+          "id": "BIG_DUMMY",
+          "name": "大型假人"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    }
+  },
+  {
+    "id": "MOCK_PLATING_ENCOUNTER",
+    "eng": {
+      "id": "MOCK_PLATING_ENCOUNTER",
+      "name": "MOCK_PLATING_ENCOUNTER",
+      "monsters": [
+        {
+          "id": "MOCK_PLATING_MONSTER",
+          "name": "MOCK_PLATING_MONSTER"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    },
+    "zhs": {
+      "id": "MOCK_PLATING_ENCOUNTER",
+      "name": "MOCK_PLATING_ENCOUNTER",
+      "monsters": [
+        {
+          "id": "MOCK_PLATING_MONSTER",
+          "name": "MOCK_PLATING_MONSTER"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    }
+  },
+  {
+    "id": "MOCK_TWO_MONSTER_ENCOUNTER",
+    "eng": {
+      "id": "MOCK_TWO_MONSTER_ENCOUNTER",
+      "name": "MOCK_TWO_MONSTER_ENCOUNTER",
+      "monsters": [
+        {
+          "id": "BIG_DUMMY",
+          "name": "Big Dummy"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    },
+    "zhs": {
+      "id": "MOCK_TWO_MONSTER_ENCOUNTER",
+      "name": "MOCK_TWO_MONSTER_ENCOUNTER",
+      "monsters": [
+        {
+          "id": "BIG_DUMMY",
+          "name": "大型假人"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    }
+  },
+  {
+    "id": "MYSTERIOUS_KNIGHT_EVENT_ENCOUNTER",
+    "eng": {
+      "id": "MYSTERIOUS_KNIGHT_EVENT_ENCOUNTER",
+      "name": "Mysterious Knight",
+      "monsters": [
+        {
+          "id": "MYSTERIOUS_KNIGHT",
+          "name": "Mysterious Knight"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    },
+    "zhs": {
+      "id": "MYSTERIOUS_KNIGHT_EVENT_ENCOUNTER",
+      "name": "神秘骑士",
+      "monsters": [
+        {
+          "id": "MYSTERIOUS_KNIGHT",
+          "name": "神秘骑士"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    }
+  },
+  {
+    "id": "MYTES_NORMAL",
+    "eng": {
+      "id": "MYTES_NORMAL",
+      "name": "Mass of Mytes",
+      "monsters": [
+        {
+          "id": "MYTE",
+          "name": "Myte"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    },
+    "zhs": {
+      "id": "MYTES_NORMAL",
+      "name": "一群异螨",
+      "monsters": [
+        {
+          "id": "MYTE",
+          "name": "异螨"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    }
+  },
+  {
+    "id": "NIBBITS_NORMAL",
+    "eng": {
+      "id": "NIBBITS_NORMAL",
+      "name": "A Pair of Nibbits",
+      "monsters": [
+        {
+          "id": "NIBBIT",
+          "name": "Nibbit"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "NIBBITS_NORMAL",
+      "name": "两只小啃兽",
+      "monsters": [
+        {
+          "id": "NIBBIT",
+          "name": "小啃兽"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "NIBBITS_WEAK",
+    "eng": {
+      "id": "NIBBITS_WEAK",
+      "name": "A Lone Nibbit",
+      "monsters": [
+        {
+          "id": "NIBBIT",
+          "name": "Nibbit"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Nibbit"
+      ],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "NIBBITS_WEAK",
+      "name": "一只落单的小啃兽",
+      "monsters": [
+        {
+          "id": "NIBBIT",
+          "name": "小啃兽"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Nibbit"
+      ],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "OVERGROWTH_CRAWLERS",
+    "eng": {
+      "id": "OVERGROWTH_CRAWLERS",
+      "name": "Overgrowth Crawlers",
+      "monsters": [
+        {
+          "id": "SHRINKER_BEETLE",
+          "name": "Shrinker Beetle"
+        },
+        {
+          "id": "FUZZY_WURM_CRAWLER",
+          "name": "Fuzzy Wurm Crawler"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Shrinker",
+        "Crawler"
+      ],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "OVERGROWTH_CRAWLERS",
+      "name": "密林爬虫",
+      "monsters": [
+        {
+          "id": "SHRINKER_BEETLE",
+          "name": "缩小甲虫"
+        },
+        {
+          "id": "FUZZY_WURM_CRAWLER",
+          "name": "毛绒伏地虫"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Shrinker",
+        "Crawler"
+      ],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "OVICOPTER_NORMAL",
+    "eng": {
+      "id": "OVICOPTER_NORMAL",
+      "name": "Ovicopter",
+      "monsters": [
+        {
+          "id": "OVICOPTER",
+          "name": "Ovicopter"
+        },
+        {
+          "id": "TOUGH_EGG",
+          "name": "Tough Egg"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    },
+    "zhs": {
+      "id": "OVICOPTER_NORMAL",
+      "name": "直飞产卵虫",
+      "monsters": [
+        {
+          "id": "OVICOPTER",
+          "name": "直飞产卵虫"
+        },
+        {
+          "id": "TOUGH_EGG",
+          "name": "结实的卵"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    }
+  },
+  {
+    "id": "OWL_MAGISTRATE_NORMAL",
+    "eng": {
+      "id": "OWL_MAGISTRATE_NORMAL",
+      "name": "Owl Magistrate",
+      "monsters": [
+        {
+          "id": "OWL_MAGISTRATE",
+          "name": "Owl Magistrate"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    },
+    "zhs": {
+      "id": "OWL_MAGISTRATE_NORMAL",
+      "name": "猫头鹰法官",
+      "monsters": [
+        {
+          "id": "OWL_MAGISTRATE",
+          "name": "猫头鹰法官"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    }
+  },
+  {
+    "id": "PHANTASMAL_GARDENERS_ELITE",
+    "eng": {
+      "id": "PHANTASMAL_GARDENERS_ELITE",
+      "name": "Phantasmal Gardeners",
+      "monsters": [
+        {
+          "id": "PHANTASMAL_GARDENER",
+          "name": "Phantasmal Gardener"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    },
+    "zhs": {
+      "id": "PHANTASMAL_GARDENERS_ELITE",
+      "name": "花园幽灵鳗",
+      "monsters": [
+        {
+          "id": "PHANTASMAL_GARDENER",
+          "name": "花园幽灵鳗"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    }
+  },
+  {
+    "id": "PHROG_PARASITE_ELITE",
+    "eng": {
+      "id": "PHROG_PARASITE_ELITE",
+      "name": "Phrog Parasite",
+      "monsters": [
+        {
+          "id": "PHROG_PARASITE",
+          "name": "Phrog Parasite"
+        },
+        {
+          "id": "WRIGGLER",
+          "name": "Wriggler"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "PHROG_PARASITE_ELITE",
+      "name": "异蛙寄生虫",
+      "monsters": [
+        {
+          "id": "PHROG_PARASITE",
+          "name": "异蛙寄生虫"
+        },
+        {
+          "id": "WRIGGLER",
+          "name": "扭动虫"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "PUNCH_CONSTRUCT_NORMAL",
+    "eng": {
+      "id": "PUNCH_CONSTRUCT_NORMAL",
+      "name": "Punch Construct",
+      "monsters": [
+        {
+          "id": "PUNCH_CONSTRUCT",
+          "name": "Punch Construct"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    },
+    "zhs": {
+      "id": "PUNCH_CONSTRUCT_NORMAL",
+      "name": "拳击构装体",
+      "monsters": [
+        {
+          "id": "PUNCH_CONSTRUCT",
+          "name": "拳击构装体"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    }
+  },
+  {
+    "id": "PUNCH_OFF_EVENT_ENCOUNTER",
+    "eng": {
+      "id": "PUNCH_OFF_EVENT_ENCOUNTER",
+      "name": "Punch Constructs",
+      "monsters": [
+        {
+          "id": "PUNCH_CONSTRUCT",
+          "name": "Punch Construct"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    },
+    "zhs": {
+      "id": "PUNCH_OFF_EVENT_ENCOUNTER",
+      "name": "拳击构装体",
+      "monsters": [
+        {
+          "id": "PUNCH_CONSTRUCT",
+          "name": "拳击构装体"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    }
+  },
+  {
+    "id": "QUEEN_BOSS",
+    "eng": {
+      "id": "QUEEN_BOSS",
+      "name": "Queen",
+      "monsters": [
+        {
+          "id": "QUEEN",
+          "name": "Queen"
+        },
+        {
+          "id": "TORCH_HEAD_AMALGAM",
+          "name": "Torch Head Amalgam"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    },
+    "zhs": {
+      "id": "QUEEN_BOSS",
+      "name": "女王",
+      "monsters": [
+        {
+          "id": "QUEEN",
+          "name": "女王"
+        },
+        {
+          "id": "TORCH_HEAD_AMALGAM",
+          "name": "火炬头聚合体"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    }
+  },
+  {
+    "id": "RUBY_RAIDERS_NORMAL",
+    "eng": {
+      "id": "RUBY_RAIDERS_NORMAL",
+      "name": "Ruby Raiders",
+      "monsters": [
+        {
+          "id": "AXE_RUBY_RAIDER",
+          "name": "Axe Raider"
+        },
+        {
+          "id": "ASSASSIN_RUBY_RAIDER",
+          "name": "Assassin Raider"
+        },
+        {
+          "id": "BRUTE_RUBY_RAIDER",
+          "name": "Brute Raider"
+        },
+        {
+          "id": "CROSSBOW_RUBY_RAIDER",
+          "name": "Crossbow Raider"
+        },
+        {
+          "id": "TRACKER_RUBY_RAIDER",
+          "name": "Tracker Raider"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "RUBY_RAIDERS_NORMAL",
+      "name": "红宝石劫掠者",
+      "monsters": [
+        {
+          "id": "AXE_RUBY_RAIDER",
+          "name": "劫掠者斧手"
+        },
+        {
+          "id": "ASSASSIN_RUBY_RAIDER",
+          "name": "劫掠者刺客"
+        },
+        {
+          "id": "BRUTE_RUBY_RAIDER",
+          "name": "劫掠者暴徒"
+        },
+        {
+          "id": "CROSSBOW_RUBY_RAIDER",
+          "name": "劫掠者弩手"
+        },
+        {
+          "id": "TRACKER_RUBY_RAIDER",
+          "name": "劫掠者追踪手"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "SCROLLS_OF_BITING_NORMAL",
+    "eng": {
+      "id": "SCROLLS_OF_BITING_NORMAL",
+      "name": "Many Scrolls of Biting",
+      "monsters": [
+        {
+          "id": "SCROLL_OF_BITING",
+          "name": "Scroll of Biting"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Scrolls"
+      ],
+      "act": "GLORY"
+    },
+    "zhs": {
+      "id": "SCROLLS_OF_BITING_NORMAL",
+      "name": "许多咬人卷轴",
+      "monsters": [
+        {
+          "id": "SCROLL_OF_BITING",
+          "name": "咬人卷轴"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Scrolls"
+      ],
+      "act": "GLORY"
+    }
+  },
+  {
+    "id": "SCROLLS_OF_BITING_WEAK",
+    "eng": {
+      "id": "SCROLLS_OF_BITING_WEAK",
+      "name": "Scrolls of Biting",
+      "monsters": [
+        {
+          "id": "SCROLL_OF_BITING",
+          "name": "Scroll of Biting"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Scrolls"
+      ],
+      "act": "GLORY"
+    },
+    "zhs": {
+      "id": "SCROLLS_OF_BITING_WEAK",
+      "name": "咬人卷轴",
+      "monsters": [
+        {
+          "id": "SCROLL_OF_BITING",
+          "name": "咬人卷轴"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Scrolls"
+      ],
+      "act": "GLORY"
+    }
+  },
+  {
+    "id": "SEAPUNK_NORMAL",
+    "eng": {
+      "id": "SEAPUNK_NORMAL",
+      "name": "Underdocks Wildlife",
+      "monsters": [
+        {
+          "id": "SEAPUNK",
+          "name": "Seapunk"
+        },
+        {
+          "id": "CALCIFIED_CULTIST",
+          "name": "Calcified Cultist"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Seapunk"
+      ],
+      "act": "UNDERDOCKS"
+    },
+    "zhs": {
+      "id": "SEAPUNK_NORMAL",
+      "name": "暗港野生动物",
+      "monsters": [
+        {
+          "id": "SEAPUNK",
+          "name": "海洋混混"
+        },
+        {
+          "id": "CALCIFIED_CULTIST",
+          "name": "钙化邪教徒"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Seapunk"
+      ],
+      "act": "UNDERDOCKS"
+    }
+  },
+  {
+    "id": "SEAPUNK_WEAK",
+    "eng": {
+      "id": "SEAPUNK_WEAK",
+      "name": "Seapunk",
+      "monsters": [
+        {
+          "id": "SEAPUNK",
+          "name": "Seapunk"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Seapunk"
+      ],
+      "act": "UNDERDOCKS"
+    },
+    "zhs": {
+      "id": "SEAPUNK_WEAK",
+      "name": "海洋混混",
+      "monsters": [
+        {
+          "id": "SEAPUNK",
+          "name": "海洋混混"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Seapunk"
+      ],
+      "act": "UNDERDOCKS"
+    }
+  },
+  {
+    "id": "SEWER_CLAM_NORMAL",
+    "eng": {
+      "id": "SEWER_CLAM_NORMAL",
+      "name": "Sewer Clam",
+      "monsters": [
+        {
+          "id": "SEWER_CLAM",
+          "name": "Sewer Clam"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    },
+    "zhs": {
+      "id": "SEWER_CLAM_NORMAL",
+      "name": "下水道蚌",
+      "monsters": [
+        {
+          "id": "SEWER_CLAM",
+          "name": "下水道蚌"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    }
+  },
+  {
+    "id": "SHRINKER_BEETLE_WEAK",
+    "eng": {
+      "id": "SHRINKER_BEETLE_WEAK",
+      "name": "Shrinker Beetle",
+      "monsters": [
+        {
+          "id": "SHRINKER_BEETLE",
+          "name": "Shrinker Beetle"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Shrinker"
+      ],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "SHRINKER_BEETLE_WEAK",
+      "name": "缩小甲虫",
+      "monsters": [
+        {
+          "id": "SHRINKER_BEETLE",
+          "name": "缩小甲虫"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Shrinker"
+      ],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "SKULKING_COLONY_ELITE",
+    "eng": {
+      "id": "SKULKING_COLONY_ELITE",
+      "name": "Skulking Colony",
+      "monsters": [
+        {
+          "id": "SKULKING_COLONY",
+          "name": "Skulking Colony"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    },
+    "zhs": {
+      "id": "SKULKING_COLONY_ELITE",
+      "name": "鬼祟珊瑚群",
+      "monsters": [
+        {
+          "id": "SKULKING_COLONY",
+          "name": "鬼祟珊瑚群"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    }
+  },
+  {
+    "id": "SLIMED_BERSERKER_NORMAL",
+    "eng": {
+      "id": "SLIMED_BERSERKER_NORMAL",
+      "name": "Slimed Berserker",
+      "monsters": [
+        {
+          "id": "SLIMED_BERSERKER",
+          "name": "Slimed Berserker"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    },
+    "zhs": {
+      "id": "SLIMED_BERSERKER_NORMAL",
+      "name": "史莱姆狂战士",
+      "monsters": [
+        {
+          "id": "SLIMED_BERSERKER",
+          "name": "史莱姆狂战士"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    }
+  },
+  {
+    "id": "SLIMES_NORMAL",
+    "eng": {
+      "id": "SLIMES_NORMAL",
+      "name": "Swarm of Slimes",
+      "monsters": [
+        {
+          "id": "LEAF_SLIME_S",
+          "name": "Leaf Slime (S)"
+        },
+        {
+          "id": "TWIG_SLIME_S",
+          "name": "Twig Slime (S)"
+        },
+        {
+          "id": "TWIG_SLIME_M",
+          "name": "Twig Slime (M)"
+        },
+        {
+          "id": "LEAF_SLIME_M",
+          "name": "Leaf Slime (M)"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Slimes"
+      ],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "SLIMES_NORMAL",
+      "name": "一大群史莱姆",
+      "monsters": [
+        {
+          "id": "LEAF_SLIME_S",
+          "name": "树叶史莱姆（小）"
+        },
+        {
+          "id": "TWIG_SLIME_S",
+          "name": "树枝史莱姆（小）"
+        },
+        {
+          "id": "TWIG_SLIME_M",
+          "name": "树枝史莱姆（中）"
+        },
+        {
+          "id": "LEAF_SLIME_M",
+          "name": "树叶史莱姆（中）"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Slimes"
+      ],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "SLIMES_WEAK",
+    "eng": {
+      "id": "SLIMES_WEAK",
+      "name": "Group of Slimes",
+      "monsters": [
+        {
+          "id": "LEAF_SLIME_S",
+          "name": "Leaf Slime (S)"
+        },
+        {
+          "id": "TWIG_SLIME_S",
+          "name": "Twig Slime (S)"
+        },
+        {
+          "id": "LEAF_SLIME_M",
+          "name": "Leaf Slime (M)"
+        },
+        {
+          "id": "TWIG_SLIME_M",
+          "name": "Twig Slime (M)"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Slimes"
+      ],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "SLIMES_WEAK",
+      "name": "一群史莱姆",
+      "monsters": [
+        {
+          "id": "LEAF_SLIME_S",
+          "name": "树叶史莱姆（小）"
+        },
+        {
+          "id": "TWIG_SLIME_S",
+          "name": "树枝史莱姆（小）"
+        },
+        {
+          "id": "LEAF_SLIME_M",
+          "name": "树叶史莱姆（中）"
+        },
+        {
+          "id": "TWIG_SLIME_M",
+          "name": "树枝史莱姆（中）"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Slimes"
+      ],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "SLITHERING_STRANGLER_NORMAL",
+    "eng": {
+      "id": "SLITHERING_STRANGLER_NORMAL",
+      "name": "Strangler and Friend",
+      "monsters": [
+        {
+          "id": "LEAF_SLIME_S",
+          "name": "Leaf Slime (S)"
+        },
+        {
+          "id": "TWIG_SLIME_S",
+          "name": "Twig Slime (S)"
+        },
+        {
+          "id": "LEAF_SLIME_M",
+          "name": "Leaf Slime (M)"
+        },
+        {
+          "id": "TWIG_SLIME_M",
+          "name": "Twig Slime (M)"
+        },
+        {
+          "id": "SNAPPING_JAXFRUIT",
+          "name": "Snapping Jaxfruit"
+        },
+        {
+          "id": "SLITHERING_STRANGLER",
+          "name": "Slithering Strangler"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Jaxfruit",
+        "Slimes"
+      ],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "SLITHERING_STRANGLER_NORMAL",
+      "name": "扼杀者与伙伴",
+      "monsters": [
+        {
+          "id": "LEAF_SLIME_S",
+          "name": "树叶史莱姆（小）"
+        },
+        {
+          "id": "TWIG_SLIME_S",
+          "name": "树枝史莱姆（小）"
+        },
+        {
+          "id": "LEAF_SLIME_M",
+          "name": "树叶史莱姆（中）"
+        },
+        {
+          "id": "TWIG_SLIME_M",
+          "name": "树枝史莱姆（中）"
+        },
+        {
+          "id": "SNAPPING_JAXFRUIT",
+          "name": "闪光贾克斯果"
+        },
+        {
+          "id": "SLITHERING_STRANGLER",
+          "name": "蛇行扼杀者"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Jaxfruit",
+        "Slimes"
+      ],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "SLUDGE_SPINNER_WEAK",
+    "eng": {
+      "id": "SLUDGE_SPINNER_WEAK",
+      "name": "Sludge Spinner",
+      "monsters": [
+        {
+          "id": "SLUDGE_SPINNER",
+          "name": "Sludge Spinner"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    },
+    "zhs": {
+      "id": "SLUDGE_SPINNER_WEAK",
+      "name": "淤泥旋螺",
+      "monsters": [
+        {
+          "id": "SLUDGE_SPINNER",
+          "name": "淤泥旋螺"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    }
+  },
+  {
+    "id": "SLUMBERING_BEETLE_NORMAL",
+    "eng": {
+      "id": "SLUMBERING_BEETLE_NORMAL",
+      "name": "Slumber Party",
+      "monsters": [
+        {
+          "id": "BOWLBUG_ROCK",
+          "name": "Bowlbug (Rock)"
+        },
+        {
+          "id": "SLUMBERING_BEETLE",
+          "name": "Slumbering Beetle"
+        },
+        {
+          "id": "BOWLBUG_SILK",
+          "name": "Bowlbug (Silk)"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Workers"
+      ],
+      "act": "HIVE"
+    },
+    "zhs": {
+      "id": "SLUMBERING_BEETLE_NORMAL",
+      "name": "熟睡派对",
+      "monsters": [
+        {
+          "id": "BOWLBUG_ROCK",
+          "name": "盛碗虫（石）"
+        },
+        {
+          "id": "SLUMBERING_BEETLE",
+          "name": "熟睡甲虫"
+        },
+        {
+          "id": "BOWLBUG_SILK",
+          "name": "盛碗虫（丝）"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Workers"
+      ],
+      "act": "HIVE"
+    }
+  },
+  {
+    "id": "SNAPPING_JAXFRUIT_NORMAL",
+    "eng": {
+      "id": "SNAPPING_JAXFRUIT_NORMAL",
+      "name": "Overgrowth Flora",
+      "monsters": [
+        {
+          "id": "SNAPPING_JAXFRUIT",
+          "name": "Snapping Jaxfruit"
+        },
+        {
+          "id": "FLYCONID",
+          "name": "Flyconid"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Mushroom",
+        "Jaxfruit"
+      ],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "SNAPPING_JAXFRUIT_NORMAL",
+      "name": "密林植物",
+      "monsters": [
+        {
+          "id": "SNAPPING_JAXFRUIT",
+          "name": "闪光贾克斯果"
+        },
+        {
+          "id": "FLYCONID",
+          "name": "飞蝇菌子"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Mushroom",
+        "Jaxfruit"
+      ],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "SOUL_FYSH_BOSS",
+    "eng": {
+      "id": "SOUL_FYSH_BOSS",
+      "name": "Soul Fysh",
+      "monsters": [
+        {
+          "id": "SOUL_FYSH",
+          "name": "Soul Fysh"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    },
+    "zhs": {
+      "id": "SOUL_FYSH_BOSS",
+      "name": "灵魂异鱼",
+      "monsters": [
+        {
+          "id": "SOUL_FYSH",
+          "name": "灵魂异鱼"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    }
+  },
+  {
+    "id": "SOUL_NEXUS_ELITE",
+    "eng": {
+      "id": "SOUL_NEXUS_ELITE",
+      "name": "Soul Nexus",
+      "monsters": [
+        {
+          "id": "SOUL_NEXUS",
+          "name": "Soul Nexus"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    },
+    "zhs": {
+      "id": "SOUL_NEXUS_ELITE",
+      "name": "灵魂枢纽",
+      "monsters": [
+        {
+          "id": "SOUL_NEXUS",
+          "name": "灵魂枢纽"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    }
+  },
+  {
+    "id": "SPINY_TOAD_NORMAL",
+    "eng": {
+      "id": "SPINY_TOAD_NORMAL",
+      "name": "Spiny Toad",
+      "monsters": [
+        {
+          "id": "SPINY_TOAD",
+          "name": "Spiny Toad"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    },
+    "zhs": {
+      "id": "SPINY_TOAD_NORMAL",
+      "name": "棘刺蟾蜍",
+      "monsters": [
+        {
+          "id": "SPINY_TOAD",
+          "name": "棘刺蟾蜍"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    }
+  },
+  {
+    "id": "TERROR_EEL_ELITE",
+    "eng": {
+      "id": "TERROR_EEL_ELITE",
+      "name": "Terror Eel",
+      "monsters": [
+        {
+          "id": "TERROR_EEL",
+          "name": "Terror Eel"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    },
+    "zhs": {
+      "id": "TERROR_EEL_ELITE",
+      "name": "骇鳗",
+      "monsters": [
+        {
+          "id": "TERROR_EEL",
+          "name": "骇鳗"
+        }
+      ],
+      "room_type": "Elite",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    }
+  },
+  {
+    "id": "TEST_SUBJECT_BOSS",
+    "eng": {
+      "id": "TEST_SUBJECT_BOSS",
+      "name": "Test Subject",
+      "monsters": [
+        {
+          "id": "TEST_SUBJECT",
+          "name": "Test Subject #C{Count}"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    },
+    "zhs": {
+      "id": "TEST_SUBJECT_BOSS",
+      "name": "实验体",
+      "monsters": [
+        {
+          "id": "TEST_SUBJECT",
+          "name": "实验体 #C{Count}"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    }
+  },
+  {
+    "id": "THE_ARCHITECT_EVENT_ENCOUNTER",
+    "eng": {
+      "id": "THE_ARCHITECT_EVENT_ENCOUNTER",
+      "name": "The Architect",
+      "monsters": [
+        {
+          "id": "ARCHITECT",
+          "name": "The Architect"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    },
+    "zhs": {
+      "id": "THE_ARCHITECT_EVENT_ENCOUNTER",
+      "name": "建筑师",
+      "monsters": [
+        {
+          "id": "ARCHITECT",
+          "name": "建筑师"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": null
+    }
+  },
+  {
+    "id": "THE_INSATIABLE_BOSS",
+    "eng": {
+      "id": "THE_INSATIABLE_BOSS",
+      "name": "The Insatiable",
+      "monsters": [
+        {
+          "id": "THE_INSATIABLE",
+          "name": "The Insatiable"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    },
+    "zhs": {
+      "id": "THE_INSATIABLE_BOSS",
+      "name": "无厌沙虫",
+      "monsters": [
+        {
+          "id": "THE_INSATIABLE",
+          "name": "无厌沙虫"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    }
+  },
+  {
+    "id": "THE_KIN_BOSS",
+    "eng": {
+      "id": "THE_KIN_BOSS",
+      "name": "The Kin",
+      "monsters": [
+        {
+          "id": "KIN_FOLLOWER",
+          "name": "Kin Follower"
+        },
+        {
+          "id": "KIN_PRIEST",
+          "name": "Kin Priest"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "THE_KIN_BOSS",
+      "name": "同族小队",
+      "monsters": [
+        {
+          "id": "KIN_FOLLOWER",
+          "name": "同族信徒"
+        },
+        {
+          "id": "KIN_PRIEST",
+          "name": "同族神官"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "THE_LOST_AND_FORGOTTEN_NORMAL",
+    "eng": {
+      "id": "THE_LOST_AND_FORGOTTEN_NORMAL",
+      "name": "Lost and Forgotten",
+      "monsters": [
+        {
+          "id": "THE_LOST",
+          "name": "The Lost"
+        },
+        {
+          "id": "THE_FORGOTTEN",
+          "name": "The Forgotten"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    },
+    "zhs": {
+      "id": "THE_LOST_AND_FORGOTTEN_NORMAL",
+      "name": "失落与遗忘之物",
+      "monsters": [
+        {
+          "id": "THE_LOST",
+          "name": "失落之物"
+        },
+        {
+          "id": "THE_FORGOTTEN",
+          "name": "遗忘之物"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "GLORY"
+    }
+  },
+  {
+    "id": "THE_OBSCURA_NORMAL",
+    "eng": {
+      "id": "THE_OBSCURA_NORMAL",
+      "name": "The Obscura",
+      "monsters": [
+        {
+          "id": "THE_OBSCURA",
+          "name": "The Obscura"
+        },
+        {
+          "id": "PARAFRIGHT",
+          "name": "Parafright"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    },
+    "zhs": {
+      "id": "THE_OBSCURA_NORMAL",
+      "name": "胧光怪",
+      "monsters": [
+        {
+          "id": "THE_OBSCURA",
+          "name": "胧光怪"
+        },
+        {
+          "id": "PARAFRIGHT",
+          "name": "寄生惧魔"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "HIVE"
+    }
+  },
+  {
+    "id": "THIEVING_HOPPER_WEAK",
+    "eng": {
+      "id": "THIEVING_HOPPER_WEAK",
+      "name": "Thieving Hopper",
+      "monsters": [
+        {
+          "id": "THIEVING_HOPPER",
+          "name": "Thieving Hopper"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Thieves"
+      ],
+      "act": "HIVE"
+    },
+    "zhs": {
+      "id": "THIEVING_HOPPER_WEAK",
+      "name": "偷窃草蜢",
+      "monsters": [
+        {
+          "id": "THIEVING_HOPPER",
+          "name": "偷窃草蜢"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Thieves"
+      ],
+      "act": "HIVE"
+    }
+  },
+  {
+    "id": "TOADPOLES_WEAK",
+    "eng": {
+      "id": "TOADPOLES_WEAK",
+      "name": "Toadpoles",
+      "monsters": [
+        {
+          "id": "TOADPOLE",
+          "name": "Toadpole"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    },
+    "zhs": {
+      "id": "TOADPOLES_WEAK",
+      "name": "蟾蜍蝌蚪",
+      "monsters": [
+        {
+          "id": "TOADPOLE",
+          "name": "蟾蜍蝌蚪"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    }
+  },
+  {
+    "id": "TUNNELER_NORMAL",
+    "eng": {
+      "id": "TUNNELER_NORMAL",
+      "name": "Tunneling Twosome",
+      "monsters": [
+        {
+          "id": "TUNNELER",
+          "name": "Tunneler"
+        },
+        {
+          "id": "CHOMPER",
+          "name": "Chomper"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Burrower",
+        "Chomper"
+      ],
+      "act": null
+    },
+    "zhs": {
+      "id": "TUNNELER_NORMAL",
+      "name": "地道组合",
+      "monsters": [
+        {
+          "id": "TUNNELER",
+          "name": "地道虫"
+        },
+        {
+          "id": "CHOMPER",
+          "name": "啃咬机"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [
+        "Burrower",
+        "Chomper"
+      ],
+      "act": null
+    }
+  },
+  {
+    "id": "TUNNELER_WEAK",
+    "eng": {
+      "id": "TUNNELER_WEAK",
+      "name": "Tunneler",
+      "monsters": [
+        {
+          "id": "TUNNELER",
+          "name": "Tunneler"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Burrower"
+      ],
+      "act": "HIVE"
+    },
+    "zhs": {
+      "id": "TUNNELER_WEAK",
+      "name": "地道虫",
+      "monsters": [
+        {
+          "id": "TUNNELER",
+          "name": "地道虫"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [
+        "Burrower"
+      ],
+      "act": "HIVE"
+    }
+  },
+  {
+    "id": "TURRET_OPERATOR_WEAK",
+    "eng": {
+      "id": "TURRET_OPERATOR_WEAK",
+      "name": "Turret Operator",
+      "monsters": [
+        {
+          "id": "LIVING_SHIELD",
+          "name": "Living Shield"
+        },
+        {
+          "id": "TURRET_OPERATOR",
+          "name": "Turret Operator"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [],
+      "act": "GLORY"
+    },
+    "zhs": {
+      "id": "TURRET_OPERATOR_WEAK",
+      "name": "高塔炮手",
+      "monsters": [
+        {
+          "id": "LIVING_SHIELD",
+          "name": "活体盾"
+        },
+        {
+          "id": "TURRET_OPERATOR",
+          "name": "高塔炮手"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": true,
+      "tags": [],
+      "act": "GLORY"
+    }
+  },
+  {
+    "id": "TWO_TAILED_RATS_NORMAL",
+    "eng": {
+      "id": "TWO_TAILED_RATS_NORMAL",
+      "name": "Two-Tailed Rats",
+      "monsters": [
+        {
+          "id": "TWO_TAILED_RAT",
+          "name": "Two-Tailed Rat"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    },
+    "zhs": {
+      "id": "TWO_TAILED_RATS_NORMAL",
+      "name": "双尾鼠",
+      "monsters": [
+        {
+          "id": "TWO_TAILED_RAT",
+          "name": "双尾鼠"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    }
+  },
+  {
+    "id": "VANTOM_BOSS",
+    "eng": {
+      "id": "VANTOM_BOSS",
+      "name": "Vantom",
+      "monsters": [
+        {
+          "id": "VANTOM",
+          "name": "Vantom"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "VANTOM_BOSS",
+      "name": "墨影幻灵",
+      "monsters": [
+        {
+          "id": "VANTOM",
+          "name": "墨影幻灵"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "VINE_SHAMBLER_NORMAL",
+    "eng": {
+      "id": "VINE_SHAMBLER_NORMAL",
+      "name": "Vine Shambler",
+      "monsters": [
+        {
+          "id": "VINE_SHAMBLER",
+          "name": "Vine Shambler"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    },
+    "zhs": {
+      "id": "VINE_SHAMBLER_NORMAL",
+      "name": "藤蔓蹒跚者",
+      "monsters": [
+        {
+          "id": "VINE_SHAMBLER",
+          "name": "藤蔓蹒跚者"
+        }
+      ],
+      "room_type": "Monster",
+      "is_weak": false,
+      "tags": [],
+      "act": "OVERGROWTH"
+    }
+  },
+  {
+    "id": "WATERFALL_GIANT_BOSS",
+    "eng": {
+      "id": "WATERFALL_GIANT_BOSS",
+      "name": "Waterfall Giant",
+      "monsters": [
+        {
+          "id": "WATERFALL_GIANT",
+          "name": "Waterfall Giant"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    },
+    "zhs": {
+      "id": "WATERFALL_GIANT_BOSS",
+      "name": "瀑布巨兽",
+      "monsters": [
+        {
+          "id": "WATERFALL_GIANT",
+          "name": "瀑布巨兽"
+        }
+      ],
+      "room_type": "Boss",
+      "is_weak": false,
+      "tags": [],
+      "act": "UNDERDOCKS"
+    }
+  }
+]

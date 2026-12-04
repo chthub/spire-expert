@@ -1,0 +1,1761 @@
+{
+  "acts": [
+    {
+      "id": "DEPRECATED_ACT",
+      "eng": {
+        "id": "DEPRECATED_ACT",
+        "name": "Deprecated Act",
+        "index": -1,
+        "encounters": [],
+        "bosses": [],
+        "ancients": [],
+        "events": []
+      },
+      "zhs": {
+        "id": "DEPRECATED_ACT",
+        "name": "已弃用阶段",
+        "index": -1,
+        "encounters": [],
+        "bosses": [],
+        "ancients": [],
+        "events": []
+      }
+    },
+    {
+      "id": "GLORY",
+      "eng": {
+        "id": "GLORY",
+        "name": "Glory",
+        "index": 2,
+        "encounters": [
+          "AXEBOTS_NORMAL",
+          "CONSTRUCT_MENAGERIE_NORMAL",
+          "DEVOTED_SCULPTOR_WEAK",
+          "AEONGLASS_BOSS",
+          "FABRICATOR_NORMAL",
+          "FROG_KNIGHT_NORMAL",
+          "GLOBE_HEAD_NORMAL",
+          "KNIGHTS_ELITE",
+          "MECHA_KNIGHT_ELITE",
+          "OWL_MAGISTRATE_NORMAL",
+          "QUEEN_BOSS",
+          "SCROLLS_OF_BITING_NORMAL",
+          "SCROLLS_OF_BITING_WEAK",
+          "SLIMED_BERSERKER_NORMAL",
+          "SOUL_NEXUS_ELITE",
+          "TEST_SUBJECT_BOSS",
+          "THE_LOST_AND_FORGOTTEN_NORMAL",
+          "TURRET_OPERATOR_WEAK"
+        ],
+        "bosses": [
+          "AEONGLASS_BOSS",
+          "QUEEN_BOSS",
+          "TEST_SUBJECT_BOSS"
+        ],
+        "ancients": [
+          "NONUPEIPE",
+          "TANX",
+          "VAKUU"
+        ],
+        "events": [
+          "BATTLEWORN_DUMMY",
+          "GRAVE_OF_THE_FORGOTTEN",
+          "HUNGRY_FOR_MUSHROOMS",
+          "REFLECTIONS",
+          "ROUND_TEA_PARTY",
+          "TRIAL",
+          "TINKER_TIME"
+        ]
+      },
+      "zhs": {
+        "id": "GLORY",
+        "name": "荣耀",
+        "index": 2,
+        "encounters": [
+          "AXEBOTS_NORMAL",
+          "CONSTRUCT_MENAGERIE_NORMAL",
+          "DEVOTED_SCULPTOR_WEAK",
+          "AEONGLASS_BOSS",
+          "FABRICATOR_NORMAL",
+          "FROG_KNIGHT_NORMAL",
+          "GLOBE_HEAD_NORMAL",
+          "KNIGHTS_ELITE",
+          "MECHA_KNIGHT_ELITE",
+          "OWL_MAGISTRATE_NORMAL",
+          "QUEEN_BOSS",
+          "SCROLLS_OF_BITING_NORMAL",
+          "SCROLLS_OF_BITING_WEAK",
+          "SLIMED_BERSERKER_NORMAL",
+          "SOUL_NEXUS_ELITE",
+          "TEST_SUBJECT_BOSS",
+          "THE_LOST_AND_FORGOTTEN_NORMAL",
+          "TURRET_OPERATOR_WEAK"
+        ],
+        "bosses": [
+          "AEONGLASS_BOSS",
+          "QUEEN_BOSS",
+          "TEST_SUBJECT_BOSS"
+        ],
+        "ancients": [
+          "NONUPEIPE",
+          "TANX",
+          "VAKUU"
+        ],
+        "events": [
+          "BATTLEWORN_DUMMY",
+          "GRAVE_OF_THE_FORGOTTEN",
+          "HUNGRY_FOR_MUSHROOMS",
+          "REFLECTIONS",
+          "ROUND_TEA_PARTY",
+          "TRIAL",
+          "TINKER_TIME"
+        ]
+      }
+    },
+    {
+      "id": "HIVE",
+      "eng": {
+        "id": "HIVE",
+        "name": "Hive",
+        "index": 1,
+        "encounters": [
+          "BOWLBUGS_NORMAL",
+          "BOWLBUGS_WEAK",
+          "CHOMPERS_NORMAL",
+          "DECIMILLIPEDE_ELITE",
+          "ENTOMANCER_ELITE",
+          "EXOSKELETONS_NORMAL",
+          "EXOSKELETONS_WEAK",
+          "HUNTER_KILLER_NORMAL",
+          "KAISER_CRAB_BOSS",
+          "INFESTED_PRISMS_ELITE",
+          "KNOWLEDGE_DEMON_BOSS",
+          "LOUSE_PROGENITOR_NORMAL",
+          "MYTES_NORMAL",
+          "OVICOPTER_NORMAL",
+          "SLUMBERING_BEETLE_NORMAL",
+          "SPINY_TOAD_NORMAL",
+          "THE_INSATIABLE_BOSS",
+          "THE_OBSCURA_NORMAL",
+          "THIEVING_HOPPER_WEAK",
+          "TUNNELER_WEAK"
+        ],
+        "bosses": [
+          "KAISER_CRAB_BOSS",
+          "KNOWLEDGE_DEMON_BOSS",
+          "THE_INSATIABLE_BOSS"
+        ],
+        "ancients": [
+          "OROBAS",
+          "PAEL",
+          "TEZCATARA"
+        ],
+        "events": [
+          "AMALGAMATOR",
+          "BUGSLAYER",
+          "COLORFUL_PHILOSOPHERS",
+          "COLOSSAL_FLOWER",
+          "FIELD_OF_MAN_SIZED_HOLES",
+          "INFESTED_AUTOMATON",
+          "LOST_WISP",
+          "SPIRIT_GRAFTER",
+          "THE_LANTERN_KEY",
+          "ZEN_WEAVER"
+        ]
+      },
+      "zhs": {
+        "id": "HIVE",
+        "name": "巢穴",
+        "index": 1,
+        "encounters": [
+          "BOWLBUGS_NORMAL",
+          "BOWLBUGS_WEAK",
+          "CHOMPERS_NORMAL",
+          "DECIMILLIPEDE_ELITE",
+          "ENTOMANCER_ELITE",
+          "EXOSKELETONS_NORMAL",
+          "EXOSKELETONS_WEAK",
+          "HUNTER_KILLER_NORMAL",
+          "KAISER_CRAB_BOSS",
+          "INFESTED_PRISMS_ELITE",
+          "KNOWLEDGE_DEMON_BOSS",
+          "LOUSE_PROGENITOR_NORMAL",
+          "MYTES_NORMAL",
+          "OVICOPTER_NORMAL",
+          "SLUMBERING_BEETLE_NORMAL",
+          "SPINY_TOAD_NORMAL",
+          "THE_INSATIABLE_BOSS",
+          "THE_OBSCURA_NORMAL",
+          "THIEVING_HOPPER_WEAK",
+          "TUNNELER_WEAK"
+        ],
+        "bosses": [
+          "KAISER_CRAB_BOSS",
+          "KNOWLEDGE_DEMON_BOSS",
+          "THE_INSATIABLE_BOSS"
+        ],
+        "ancients": [
+          "OROBAS",
+          "PAEL",
+          "TEZCATARA"
+        ],
+        "events": [
+          "AMALGAMATOR",
+          "BUGSLAYER",
+          "COLORFUL_PHILOSOPHERS",
+          "COLOSSAL_FLOWER",
+          "FIELD_OF_MAN_SIZED_HOLES",
+          "INFESTED_AUTOMATON",
+          "LOST_WISP",
+          "SPIRIT_GRAFTER",
+          "THE_LANTERN_KEY",
+          "ZEN_WEAVER"
+        ]
+      }
+    },
+    {
+      "id": "OVERGROWTH",
+      "eng": {
+        "id": "OVERGROWTH",
+        "name": "Overgrowth",
+        "index": 0,
+        "encounters": [
+          "BYGONE_EFFIGY_ELITE",
+          "BYRDONIS_ELITE",
+          "CEREMONIAL_BEAST_BOSS",
+          "CUBEX_CONSTRUCT_NORMAL",
+          "FLYCONID_NORMAL",
+          "FOGMOG_NORMAL",
+          "FUZZY_WURM_CRAWLER_WEAK",
+          "INKLETS_NORMAL",
+          "MAWLER_NORMAL",
+          "NIBBITS_NORMAL",
+          "NIBBITS_WEAK",
+          "OVERGROWTH_CRAWLERS",
+          "PHROG_PARASITE_ELITE",
+          "RUBY_RAIDERS_NORMAL",
+          "SHRINKER_BEETLE_WEAK",
+          "SLIMES_NORMAL",
+          "SLIMES_WEAK",
+          "SLITHERING_STRANGLER_NORMAL",
+          "SNAPPING_JAXFRUIT_NORMAL",
+          "THE_KIN_BOSS",
+          "VANTOM_BOSS",
+          "VINE_SHAMBLER_NORMAL"
+        ],
+        "bosses": [
+          "CEREMONIAL_BEAST_BOSS",
+          "THE_KIN_BOSS",
+          "VANTOM_BOSS"
+        ],
+        "ancients": [
+          "NEOW"
+        ],
+        "events": [
+          "AROMA_OF_CHAOS",
+          "BYRDONIS_NEST",
+          "DENSE_VEGETATION",
+          "JUNGLE_MAZE_ADVENTURE",
+          "LUMINOUS_CHOIR",
+          "MORPHIC_GROVE",
+          "SAPPHIRE_SEED",
+          "SUNKEN_STATUE",
+          "TABLET_OF_TRUTH",
+          "UNREST_SITE",
+          "WELLSPRING",
+          "WHISPERING_HOLLOW",
+          "WOOD_CARVINGS"
+        ]
+      },
+      "zhs": {
+        "id": "OVERGROWTH",
+        "name": "密林",
+        "index": 0,
+        "encounters": [
+          "BYGONE_EFFIGY_ELITE",
+          "BYRDONIS_ELITE",
+          "CEREMONIAL_BEAST_BOSS",
+          "CUBEX_CONSTRUCT_NORMAL",
+          "FLYCONID_NORMAL",
+          "FOGMOG_NORMAL",
+          "FUZZY_WURM_CRAWLER_WEAK",
+          "INKLETS_NORMAL",
+          "MAWLER_NORMAL",
+          "NIBBITS_NORMAL",
+          "NIBBITS_WEAK",
+          "OVERGROWTH_CRAWLERS",
+          "PHROG_PARASITE_ELITE",
+          "RUBY_RAIDERS_NORMAL",
+          "SHRINKER_BEETLE_WEAK",
+          "SLIMES_NORMAL",
+          "SLIMES_WEAK",
+          "SLITHERING_STRANGLER_NORMAL",
+          "SNAPPING_JAXFRUIT_NORMAL",
+          "THE_KIN_BOSS",
+          "VANTOM_BOSS",
+          "VINE_SHAMBLER_NORMAL"
+        ],
+        "bosses": [
+          "CEREMONIAL_BEAST_BOSS",
+          "THE_KIN_BOSS",
+          "VANTOM_BOSS"
+        ],
+        "ancients": [
+          "NEOW"
+        ],
+        "events": [
+          "AROMA_OF_CHAOS",
+          "BYRDONIS_NEST",
+          "DENSE_VEGETATION",
+          "JUNGLE_MAZE_ADVENTURE",
+          "LUMINOUS_CHOIR",
+          "MORPHIC_GROVE",
+          "SAPPHIRE_SEED",
+          "SUNKEN_STATUE",
+          "TABLET_OF_TRUTH",
+          "UNREST_SITE",
+          "WELLSPRING",
+          "WHISPERING_HOLLOW",
+          "WOOD_CARVINGS"
+        ]
+      }
+    },
+    {
+      "id": "UNDERDOCKS",
+      "eng": {
+        "id": "UNDERDOCKS",
+        "name": "Underdocks",
+        "index": 0,
+        "encounters": [
+          "CORPSE_SLUGS_NORMAL",
+          "CORPSE_SLUGS_WEAK",
+          "CULTISTS_NORMAL",
+          "FOSSIL_STALKER_NORMAL",
+          "GREMLIN_MERC_NORMAL",
+          "HAUNTED_SHIP_NORMAL",
+          "LAGAVULIN_MATRIARCH_BOSS",
+          "LIVING_FOG_NORMAL",
+          "PHANTASMAL_GARDENERS_ELITE",
+          "PUNCH_CONSTRUCT_NORMAL",
+          "SEAPUNK_NORMAL",
+          "SEAPUNK_WEAK",
+          "SEWER_CLAM_NORMAL",
+          "SKULKING_COLONY_ELITE",
+          "SLUDGE_SPINNER_WEAK",
+          "SOUL_FYSH_BOSS",
+          "TERROR_EEL_ELITE",
+          "TOADPOLES_WEAK",
+          "TWO_TAILED_RATS_NORMAL",
+          "WATERFALL_GIANT_BOSS"
+        ],
+        "bosses": [
+          "LAGAVULIN_MATRIARCH_BOSS",
+          "SOUL_FYSH_BOSS",
+          "WATERFALL_GIANT_BOSS"
+        ],
+        "ancients": [
+          "NEOW"
+        ],
+        "events": [
+          "ABYSSAL_BATHS",
+          "DROWNING_BEACON",
+          "ENDLESS_CONVEYOR",
+          "PUNCH_OFF",
+          "SPIRALING_WHIRLPOOL",
+          "SUNKEN_STATUE",
+          "SUNKEN_TREASURY",
+          "DOORS_OF_LIGHT_AND_DARK",
+          "TRASH_HEAP",
+          "WATERLOGGED_SCRIPTORIUM"
+        ]
+      },
+      "zhs": {
+        "id": "UNDERDOCKS",
+        "name": "暗港",
+        "index": 0,
+        "encounters": [
+          "CORPSE_SLUGS_NORMAL",
+          "CORPSE_SLUGS_WEAK",
+          "CULTISTS_NORMAL",
+          "FOSSIL_STALKER_NORMAL",
+          "GREMLIN_MERC_NORMAL",
+          "HAUNTED_SHIP_NORMAL",
+          "LAGAVULIN_MATRIARCH_BOSS",
+          "LIVING_FOG_NORMAL",
+          "PHANTASMAL_GARDENERS_ELITE",
+          "PUNCH_CONSTRUCT_NORMAL",
+          "SEAPUNK_NORMAL",
+          "SEAPUNK_WEAK",
+          "SEWER_CLAM_NORMAL",
+          "SKULKING_COLONY_ELITE",
+          "SLUDGE_SPINNER_WEAK",
+          "SOUL_FYSH_BOSS",
+          "TERROR_EEL_ELITE",
+          "TOADPOLES_WEAK",
+          "TWO_TAILED_RATS_NORMAL",
+          "WATERFALL_GIANT_BOSS"
+        ],
+        "bosses": [
+          "LAGAVULIN_MATRIARCH_BOSS",
+          "SOUL_FYSH_BOSS",
+          "WATERFALL_GIANT_BOSS"
+        ],
+        "ancients": [
+          "NEOW"
+        ],
+        "events": [
+          "ABYSSAL_BATHS",
+          "DROWNING_BEACON",
+          "ENDLESS_CONVEYOR",
+          "PUNCH_OFF",
+          "SPIRALING_WHIRLPOOL",
+          "SUNKEN_STATUE",
+          "SUNKEN_TREASURY",
+          "DOORS_OF_LIGHT_AND_DARK",
+          "TRASH_HEAP",
+          "WATERLOGGED_SCRIPTORIUM"
+        ]
+      }
+    }
+  ],
+  "characters": [
+    {
+      "id": "DEFECT",
+      "eng": {
+        "id": "DEFECT",
+        "name": "The Defect",
+        "starting_hp": 75,
+        "starting_gold": 99,
+        "max_energy": 3,
+        "orb_slots": 3,
+        "starting_deck": [
+          "StrikeDefect",
+          "StrikeDefect",
+          "StrikeDefect",
+          "StrikeDefect",
+          "DefendDefect",
+          "DefendDefect",
+          "DefendDefect",
+          "DefendDefect",
+          "Zap",
+          "Dualcast"
+        ],
+        "starting_relics": [
+          "CrackedCore"
+        ]
+      },
+      "zhs": {
+        "id": "DEFECT",
+        "name": "故障机器人",
+        "starting_hp": 75,
+        "starting_gold": 99,
+        "max_energy": 3,
+        "orb_slots": 3,
+        "starting_deck": [
+          "StrikeDefect",
+          "StrikeDefect",
+          "StrikeDefect",
+          "StrikeDefect",
+          "DefendDefect",
+          "DefendDefect",
+          "DefendDefect",
+          "DefendDefect",
+          "Zap",
+          "Dualcast"
+        ],
+        "starting_relics": [
+          "CrackedCore"
+        ]
+      }
+    },
+    {
+      "id": "DEPRECATED_CHARACTER",
+      "eng": {
+        "id": "DEPRECATED_CHARACTER",
+        "name": "Deprecated Character",
+        "starting_hp": 1000,
+        "starting_gold": 99,
+        "max_energy": 100,
+        "orb_slots": 0,
+        "starting_deck": [],
+        "starting_relics": []
+      },
+      "zhs": {
+        "id": "DEPRECATED_CHARACTER",
+        "name": "已弃用角色",
+        "starting_hp": 1000,
+        "starting_gold": 99,
+        "max_energy": 100,
+        "orb_slots": 0,
+        "starting_deck": [],
+        "starting_relics": []
+      }
+    },
+    {
+      "id": "DEPRIVED",
+      "eng": {
+        "id": "DEPRIVED",
+        "name": "Deprived",
+        "starting_hp": 1000,
+        "starting_gold": 99,
+        "max_energy": 100,
+        "orb_slots": 0,
+        "starting_deck": [],
+        "starting_relics": []
+      },
+      "zhs": {
+        "id": "DEPRIVED",
+        "name": "被剥夺者",
+        "starting_hp": 1000,
+        "starting_gold": 99,
+        "max_energy": 100,
+        "orb_slots": 0,
+        "starting_deck": [],
+        "starting_relics": []
+      }
+    },
+    {
+      "id": "IRONCLAD",
+      "eng": {
+        "id": "IRONCLAD",
+        "name": "The Ironclad",
+        "starting_hp": 80,
+        "starting_gold": 99,
+        "max_energy": 3,
+        "orb_slots": 0,
+        "starting_deck": [
+          "StrikeIronclad",
+          "StrikeIronclad",
+          "StrikeIronclad",
+          "StrikeIronclad",
+          "StrikeIronclad",
+          "DefendIronclad",
+          "DefendIronclad",
+          "DefendIronclad",
+          "DefendIronclad",
+          "Bash"
+        ],
+        "starting_relics": [
+          "BurningBlood"
+        ]
+      },
+      "zhs": {
+        "id": "IRONCLAD",
+        "name": "铁甲战士",
+        "starting_hp": 80,
+        "starting_gold": 99,
+        "max_energy": 3,
+        "orb_slots": 0,
+        "starting_deck": [
+          "StrikeIronclad",
+          "StrikeIronclad",
+          "StrikeIronclad",
+          "StrikeIronclad",
+          "StrikeIronclad",
+          "DefendIronclad",
+          "DefendIronclad",
+          "DefendIronclad",
+          "DefendIronclad",
+          "Bash"
+        ],
+        "starting_relics": [
+          "BurningBlood"
+        ]
+      }
+    },
+    {
+      "id": "NECROBINDER",
+      "eng": {
+        "id": "NECROBINDER",
+        "name": "The Necrobinder",
+        "starting_hp": 66,
+        "starting_gold": 99,
+        "max_energy": 3,
+        "orb_slots": 0,
+        "starting_deck": [
+          "StrikeNecrobinder",
+          "StrikeNecrobinder",
+          "StrikeNecrobinder",
+          "StrikeNecrobinder",
+          "DefendNecrobinder",
+          "DefendNecrobinder",
+          "DefendNecrobinder",
+          "DefendNecrobinder",
+          "Bodyguard",
+          "Unleash"
+        ],
+        "starting_relics": [
+          "BoundPhylactery"
+        ]
+      },
+      "zhs": {
+        "id": "NECROBINDER",
+        "name": "亡灵契约师",
+        "starting_hp": 66,
+        "starting_gold": 99,
+        "max_energy": 3,
+        "orb_slots": 0,
+        "starting_deck": [
+          "StrikeNecrobinder",
+          "StrikeNecrobinder",
+          "StrikeNecrobinder",
+          "StrikeNecrobinder",
+          "DefendNecrobinder",
+          "DefendNecrobinder",
+          "DefendNecrobinder",
+          "DefendNecrobinder",
+          "Bodyguard",
+          "Unleash"
+        ],
+        "starting_relics": [
+          "BoundPhylactery"
+        ]
+      }
+    },
+    {
+      "id": "RANDOM_CHARACTER",
+      "eng": {
+        "id": "RANDOM_CHARACTER",
+        "name": "Random",
+        "starting_hp": 1,
+        "starting_gold": 1,
+        "max_energy": 3,
+        "orb_slots": 0,
+        "starting_deck": [
+          "StrikeIronclad",
+          "StrikeSilent",
+          "StrikeRegent",
+          "StrikeNecrobinder",
+          "StrikeDefect",
+          "DefendIronclad",
+          "DefendSilent",
+          "DefendRegent",
+          "DefendNecrobinder",
+          "DefendDefect"
+        ],
+        "starting_relics": [
+          "Circlet"
+        ]
+      },
+      "zhs": {
+        "id": "RANDOM_CHARACTER",
+        "name": "随机",
+        "starting_hp": 1,
+        "starting_gold": 1,
+        "max_energy": 3,
+        "orb_slots": 0,
+        "starting_deck": [
+          "StrikeIronclad",
+          "StrikeSilent",
+          "StrikeRegent",
+          "StrikeNecrobinder",
+          "StrikeDefect",
+          "DefendIronclad",
+          "DefendSilent",
+          "DefendRegent",
+          "DefendNecrobinder",
+          "DefendDefect"
+        ],
+        "starting_relics": [
+          "Circlet"
+        ]
+      }
+    },
+    {
+      "id": "REGENT",
+      "eng": {
+        "id": "REGENT",
+        "name": "The Regent",
+        "starting_hp": 75,
+        "starting_gold": 99,
+        "max_energy": 3,
+        "orb_slots": 0,
+        "starting_deck": [
+          "StrikeRegent",
+          "StrikeRegent",
+          "StrikeRegent",
+          "StrikeRegent",
+          "DefendRegent",
+          "DefendRegent",
+          "DefendRegent",
+          "DefendRegent",
+          "FallingStar",
+          "Venerate"
+        ],
+        "starting_relics": [
+          "DivineRight"
+        ]
+      },
+      "zhs": {
+        "id": "REGENT",
+        "name": "储君",
+        "starting_hp": 75,
+        "starting_gold": 99,
+        "max_energy": 3,
+        "orb_slots": 0,
+        "starting_deck": [
+          "StrikeRegent",
+          "StrikeRegent",
+          "StrikeRegent",
+          "StrikeRegent",
+          "DefendRegent",
+          "DefendRegent",
+          "DefendRegent",
+          "DefendRegent",
+          "FallingStar",
+          "Venerate"
+        ],
+        "starting_relics": [
+          "DivineRight"
+        ]
+      }
+    },
+    {
+      "id": "SILENT",
+      "eng": {
+        "id": "SILENT",
+        "name": "The Silent",
+        "starting_hp": 70,
+        "starting_gold": 99,
+        "max_energy": 3,
+        "orb_slots": 0,
+        "starting_deck": [
+          "StrikeSilent",
+          "StrikeSilent",
+          "StrikeSilent",
+          "StrikeSilent",
+          "StrikeSilent",
+          "DefendSilent",
+          "DefendSilent",
+          "DefendSilent",
+          "DefendSilent",
+          "DefendSilent",
+          "Neutralize",
+          "Survivor"
+        ],
+        "starting_relics": [
+          "RingOfTheSnake"
+        ]
+      },
+      "zhs": {
+        "id": "SILENT",
+        "name": "静默猎手",
+        "starting_hp": 70,
+        "starting_gold": 99,
+        "max_energy": 3,
+        "orb_slots": 0,
+        "starting_deck": [
+          "StrikeSilent",
+          "StrikeSilent",
+          "StrikeSilent",
+          "StrikeSilent",
+          "StrikeSilent",
+          "DefendSilent",
+          "DefendSilent",
+          "DefendSilent",
+          "DefendSilent",
+          "DefendSilent",
+          "Neutralize",
+          "Survivor"
+        ],
+        "starting_relics": [
+          "RingOfTheSnake"
+        ]
+      }
+    }
+  ],
+  "afflictions": [
+    {
+      "id": "BOUND",
+      "eng": {
+        "id": "BOUND",
+        "name": "Bound",
+        "description": "Only 1 Bound card can be played each turn. Cards are un-Bound at end of turn.",
+        "is_stackable": false,
+        "description_raw": "Only [blue]1[/blue] [gold]Bound[/gold] card can be played each turn. Cards are un-[gold]Bound[/gold] at end of turn.",
+        "extra_card_text": "Bound"
+      },
+      "zhs": {
+        "id": "BOUND",
+        "name": "魂缚",
+        "description": "每回合只能打出1张魂缚卡牌。卡牌会在回合结束时失去魂缚。",
+        "is_stackable": false,
+        "description_raw": "每回合只能打出[blue]1[/blue]张[gold]魂缚[/gold]卡牌。卡牌会在回合结束时失去[gold]魂缚[/gold]。",
+        "extra_card_text": "魂缚"
+      }
+    },
+    {
+      "id": "ENTANGLED",
+      "eng": {
+        "id": "ENTANGLED",
+        "name": "Entangled",
+        "description": "Costs an additional Energy.",
+        "is_stackable": false,
+        "description_raw": "Costs an additional {Amount:energyIcons()}.",
+        "extra_card_text": "Entangled"
+      },
+      "zhs": {
+        "id": "ENTANGLED",
+        "name": "缠身",
+        "description": "能量费用增加1。",
+        "is_stackable": false,
+        "description_raw": "{Amount:energyIcons()}费用增加1。",
+        "extra_card_text": "缠身"
+      }
+    },
+    {
+      "id": "GALVANIZED",
+      "eng": {
+        "id": "GALVANIZED",
+        "name": "Galvanized",
+        "description": "Take {Amount} damage when this card is played.",
+        "is_stackable": true,
+        "description_raw": "Take [blue]{Amount}[/blue] damage when this card is played.",
+        "extra_card_text": "Take {Amount} damage."
+      },
+      "zhs": {
+        "id": "GALVANIZED",
+        "name": "流电",
+        "description": "打出这张牌时受到{Amount}点伤害。",
+        "is_stackable": true,
+        "description_raw": "打出这张牌时受到[blue]{Amount}[/blue]点伤害。",
+        "extra_card_text": "受到{Amount}点伤害。"
+      }
+    },
+    {
+      "id": "HEXED",
+      "eng": {
+        "id": "HEXED",
+        "name": "Hexed",
+        "description": "Add Ethereal to this card.",
+        "is_stackable": false,
+        "description_raw": "Add [gold]Ethereal[/gold] to this card."
+      },
+      "zhs": {
+        "id": "HEXED",
+        "name": "邪咒",
+        "description": "这张牌获得虚无。",
+        "is_stackable": false,
+        "description_raw": "这张牌获得[gold]虚无[/gold]。"
+      }
+    },
+    {
+      "id": "MOCK_NO_UNPLAYABLE_AFFLICTION",
+      "eng": {
+        "id": "MOCK_NO_UNPLAYABLE_AFFLICTION",
+        "name": "Mock No Unplayable Affliction",
+        "description": "",
+        "is_stackable": false,
+        "description_raw": ""
+      },
+      "zhs": {
+        "id": "MOCK_NO_UNPLAYABLE_AFFLICTION",
+        "name": "临时不可打出苦痛",
+        "description": "",
+        "is_stackable": false,
+        "description_raw": ""
+      }
+    },
+    {
+      "id": "MOCK_SELF_DAMAGE_AFFLICTION",
+      "eng": {
+        "id": "MOCK_SELF_DAMAGE_AFFLICTION",
+        "name": "Mock Self Damage Affliction",
+        "description": "",
+        "is_stackable": true,
+        "description_raw": ""
+      },
+      "zhs": {
+        "id": "MOCK_SELF_DAMAGE_AFFLICTION",
+        "name": "临时自伤苦痛",
+        "description": "",
+        "is_stackable": true,
+        "description_raw": ""
+      }
+    },
+    {
+      "id": "MOCK_USELESS_AFFLICTION",
+      "eng": {
+        "id": "MOCK_USELESS_AFFLICTION",
+        "name": "Mock Useless Affliction",
+        "description": "",
+        "is_stackable": false,
+        "description_raw": ""
+      },
+      "zhs": {
+        "id": "MOCK_USELESS_AFFLICTION",
+        "name": "临时无用苦痛",
+        "description": "",
+        "is_stackable": false,
+        "description_raw": ""
+      }
+    },
+    {
+      "id": "RINGING",
+      "eng": {
+        "id": "RINGING",
+        "name": "Ringing",
+        "description": "You can only play 1 card this turn.",
+        "is_stackable": false,
+        "description_raw": "You can only play [blue]1[/blue] card this turn.",
+        "extra_card_text": "Ringing."
+      },
+      "zhs": {
+        "id": "RINGING",
+        "name": "昏眩",
+        "description": "你在本回合只能打出1张牌。",
+        "is_stackable": false,
+        "description_raw": "你在本回合只能打出[blue]1[/blue]张牌。",
+        "extra_card_text": "昏眩。"
+      }
+    },
+    {
+      "id": "SMOG",
+      "eng": {
+        "id": "SMOG",
+        "name": "Smog",
+        "description": "You cannot play additional Skills this turn. Clears at the end of the turn.",
+        "is_stackable": false,
+        "description_raw": "You cannot play additional [gold]Skills[/gold] this turn. Clears at the end of the turn."
+      },
+      "zhs": {
+        "id": "SMOG",
+        "name": "烟雾",
+        "description": "你在本回合无法再打出更多技能牌。回合结束时消除。",
+        "is_stackable": false,
+        "description_raw": "你在本回合无法再打出更多[gold]技能[/gold]牌。回合结束时消除。"
+      }
+    },
+    {
+      "id": "TAINTED",
+      "eng": {
+        "id": "TAINTED",
+        "name": "Tainted",
+        "description": "Gain {Amount} Tainted when played.",
+        "is_stackable": true,
+        "description_raw": "Gain [blue]{Amount}[/blue] [gold]Tainted[/gold] when played.",
+        "extra_card_text": "Gain {Amount} Tainted."
+      },
+      "zhs": {
+        "id": "TAINTED",
+        "name": "污染",
+        "description": "打出时获得{Amount}层污染。",
+        "is_stackable": true,
+        "description_raw": "打出时获得[blue]{Amount}[/blue]层[gold]污染[/gold]。",
+        "extra_card_text": "获得{Amount}层污染。"
+      }
+    }
+  ],
+  "enchantments": [
+    {
+      "id": "ADROIT",
+      "eng": {
+        "id": "ADROIT",
+        "name": "Adroit",
+        "description": "Gain {Block} Block.",
+        "is_stackable": false,
+        "description_raw": "Gain [blue]{Block:diff()}[/blue] [gold]Block[/gold].",
+        "extra_card_text": "Gain {Block:diff()} [gold]Block[/gold]."
+      },
+      "zhs": {
+        "id": "ADROIT",
+        "name": "伶俐",
+        "description": "获得{Block}点格挡。",
+        "is_stackable": false,
+        "description_raw": "获得[blue]{Block:diff()}[/blue]点[gold]格挡[/gold]。",
+        "extra_card_text": "获得{Block:diff()}点[gold]格挡[/gold]。"
+      }
+    },
+    {
+      "id": "CLONE",
+      "eng": {
+        "id": "CLONE",
+        "name": "Clone",
+        "description": "This card can be duplicated at Rest Sites.",
+        "is_stackable": false,
+        "description_raw": "This card can be duplicated at [gold]Rest Sites[/gold]."
+      },
+      "zhs": {
+        "id": "CLONE",
+        "name": "克隆",
+        "description": "这张牌能在休息处被复制。",
+        "is_stackable": false,
+        "description_raw": "这张牌能在[gold]休息处[/gold]被复制。"
+      }
+    },
+    {
+      "id": "CORRUPTED",
+      "eng": {
+        "id": "CORRUPTED",
+        "name": "Corrupted",
+        "description": "Deal 50% more damage, but lose 2 HP.",
+        "is_stackable": false,
+        "description_raw": "Deal [blue]50%[/blue] more damage, but lose [blue]2[/blue] HP.",
+        "extra_card_text": "Lose 2 HP."
+      },
+      "zhs": {
+        "id": "CORRUPTED",
+        "name": "腐化",
+        "description": "造成的伤害增加50%，但会失去2生命。",
+        "is_stackable": false,
+        "description_raw": "造成的伤害增加[blue]50%[/blue]，但会失去[blue]2[/blue]生命。",
+        "extra_card_text": "失去2点生命。"
+      }
+    },
+    {
+      "id": "DEPRECATED_ENCHANTMENT",
+      "eng": {
+        "id": "DEPRECATED_ENCHANTMENT",
+        "name": "Deprecated",
+        "description": "This enchantment has been removed from the game.",
+        "is_stackable": false,
+        "description_raw": "This enchantment has been removed from the game."
+      },
+      "zhs": {
+        "id": "DEPRECATED_ENCHANTMENT",
+        "name": "弃用",
+        "description": "这个附魔已经从游戏中被移除。",
+        "is_stackable": false,
+        "description_raw": "这个附魔已经从游戏中被移除。"
+      }
+    },
+    {
+      "id": "GLAM",
+      "eng": {
+        "id": "GLAM",
+        "name": "Glam",
+        "description": "This card has Replay once per combat.",
+        "is_stackable": false,
+        "description_raw": "This card has [gold]Replay[/gold] once per combat."
+      },
+      "zhs": {
+        "id": "GLAM",
+        "name": "华彩",
+        "description": "这张牌每场战斗能够重放一次。",
+        "is_stackable": false,
+        "description_raw": "这张牌每场战斗能够[gold]重放[/gold]一次。"
+      }
+    },
+    {
+      "id": "GOOPY",
+      "eng": {
+        "id": "GOOPY",
+        "name": "Goopy",
+        "description": "This card gains Exhaust. When played, permanently increase this card's Block by 1.",
+        "is_stackable": false,
+        "description_raw": "This card gains [gold]Exhaust[/gold]. When played, permanently increase this card's [gold]Block[/gold] by [blue]1[/blue].",
+        "extra_card_text": "Permanently increase this card's [gold]Block[/gold] by [blue]1[/blue]."
+      },
+      "zhs": {
+        "id": "GOOPY",
+        "name": "黏糊",
+        "description": "这张牌获得消耗。当被打出时，这张牌的格挡值永久增加1点。",
+        "is_stackable": false,
+        "description_raw": "这张牌获得[gold]消耗[/gold]。当被打出时，这张牌的[gold]格挡[/gold]值永久增加[blue]1[/blue]点。",
+        "extra_card_text": "这张牌的[gold]格挡[/gold]值永久增加[blue]1[/blue]点。"
+      }
+    },
+    {
+      "id": "IMBUED",
+      "eng": {
+        "id": "IMBUED",
+        "name": "Imbued",
+        "description": "This card is played automatically at the start of each combat.",
+        "is_stackable": false,
+        "description_raw": "This card is played automatically at the start of each combat.",
+        "extra_card_text": "Imbued."
+      },
+      "zhs": {
+        "id": "IMBUED",
+        "name": "注能",
+        "description": "这张牌在每场战斗开始时自动打出。",
+        "is_stackable": false,
+        "description_raw": "这张牌在每场战斗开始时自动打出。",
+        "extra_card_text": "注能。"
+      }
+    },
+    {
+      "id": "INKY",
+      "eng": {
+        "id": "INKY",
+        "name": "Inky",
+        "description": "This card applies {WeakPower} Weak.",
+        "is_stackable": false,
+        "description_raw": "This card applies [blue]{WeakPower}[/blue] [gold]Weak[/gold].",
+        "extra_card_text": "Apply [blue]{WeakPower}[/blue] [gold]Weak[/gold]{TargetType:choose(AllEnemies): to ALL enemies|}."
+      },
+      "zhs": {
+        "id": "INKY",
+        "name": "墨影",
+        "description": "这张牌造成{WeakPower}层虚弱。",
+        "is_stackable": false,
+        "description_raw": "这张牌造成[blue]{WeakPower}[/blue]层[gold]虚弱[/gold]。",
+        "extra_card_text": "{TargetType:choose(AllEnemies):对所有敌人|}造成[blue]{WeakPower}[/blue]层[gold]虚弱[/gold]。"
+      }
+    },
+    {
+      "id": "INSTINCT",
+      "eng": {
+        "id": "INSTINCT",
+        "name": "Instinct",
+        "description": "This card's attack damage is doubled.",
+        "is_stackable": false,
+        "description_raw": "This card's attack damage is doubled."
+      },
+      "zhs": {
+        "id": "INSTINCT",
+        "name": "本能",
+        "description": "这张牌的攻击伤害翻倍。",
+        "is_stackable": false,
+        "description_raw": "这张牌的攻击伤害翻倍。"
+      }
+    },
+    {
+      "id": "MOCK_FREE_ENCHANTMENT",
+      "eng": {
+        "id": "MOCK_FREE_ENCHANTMENT",
+        "name": "Mock Free Enchantment",
+        "description": "",
+        "is_stackable": false,
+        "description_raw": ""
+      },
+      "zhs": {
+        "id": "MOCK_FREE_ENCHANTMENT",
+        "name": "临时免费附魔",
+        "description": "",
+        "is_stackable": false,
+        "description_raw": ""
+      }
+    },
+    {
+      "id": "MOMENTUM",
+      "eng": {
+        "id": "MOMENTUM",
+        "name": "Momentum",
+        "description": "Increase this card's attack damage by {Amount} this combat when played.",
+        "is_stackable": false,
+        "description_raw": "Increase this card's attack damage by [blue]{Amount}[/blue] this combat when played.",
+        "extra_card_text": "Increase this card's damage by {Amount} this combat."
+      },
+      "zhs": {
+        "id": "MOMENTUM",
+        "name": "动量",
+        "description": "在本场战斗中，每次打出就增加这张牌的攻击伤害{Amount}点。",
+        "is_stackable": false,
+        "description_raw": "在本场战斗中，每次打出就增加这张牌的攻击伤害[blue]{Amount}[/blue]点。",
+        "extra_card_text": "在本场战斗中这张牌的伤害增加{Amount}点。"
+      }
+    },
+    {
+      "id": "NIMBLE",
+      "eng": {
+        "id": "NIMBLE",
+        "name": "Nimble",
+        "description": "Increases Block gained from this card by {Amount}.",
+        "is_stackable": false,
+        "description_raw": "Increases [gold]Block[/gold] gained from this card by [blue]{Amount}[/blue]."
+      },
+      "zhs": {
+        "id": "NIMBLE",
+        "name": "灵巧",
+        "description": "这张牌获得的格挡值增加{Amount}点。",
+        "is_stackable": false,
+        "description_raw": "这张牌获得的[gold]格挡[/gold]值增加[blue]{Amount}[/blue]点。"
+      }
+    },
+    {
+      "id": "PERFECT_FIT",
+      "eng": {
+        "id": "PERFECT_FIT",
+        "name": "Perfect Fit",
+        "description": "Whenever this would be shuffled into your Draw Pile, place it on the top instead.",
+        "is_stackable": false,
+        "description_raw": "Whenever this would be shuffled into your [gold]Draw Pile[/gold], place it on the top instead.",
+        "extra_card_text": "Perfect Fit."
+      },
+      "zhs": {
+        "id": "PERFECT_FIT",
+        "name": "完美契合",
+        "description": "每当这张牌要被洗入抽牌堆时，将其放在抽牌堆顶。",
+        "is_stackable": false,
+        "description_raw": "每当这张牌要被洗入[gold]抽牌堆[/gold]时，将其放在抽牌堆顶。",
+        "extra_card_text": "完美契合。"
+      }
+    },
+    {
+      "id": "ROYALLY_APPROVED",
+      "eng": {
+        "id": "ROYALLY_APPROVED",
+        "name": "Royally Approved",
+        "description": "This card has Innate and Retain.",
+        "is_stackable": false,
+        "description_raw": "This card has [gold]Innate[/gold] and [gold]Retain[/gold]."
+      },
+      "zhs": {
+        "id": "ROYALLY_APPROVED",
+        "name": "王室认证",
+        "description": "这张牌拥有固有和保留。",
+        "is_stackable": false,
+        "description_raw": "这张牌拥有[gold]固有[/gold]和[gold]保留[/gold]。"
+      }
+    },
+    {
+      "id": "SHARP",
+      "eng": {
+        "id": "SHARP",
+        "name": "Sharp",
+        "description": "Increases damage on this card by {Amount}.",
+        "is_stackable": false,
+        "description_raw": "Increases damage on this card by [blue]{Amount}[/blue]."
+      },
+      "zhs": {
+        "id": "SHARP",
+        "name": "锋利",
+        "description": "这张牌上的伤害值增加{Amount}点。",
+        "is_stackable": false,
+        "description_raw": "这张牌上的伤害值增加[blue]{Amount}[/blue]点。"
+      }
+    },
+    {
+      "id": "SLITHER",
+      "eng": {
+        "id": "SLITHER",
+        "name": "Slither",
+        "description": "When you draw this card, randomize its cost from 0 to 3.",
+        "is_stackable": false,
+        "description_raw": "When you draw this card, randomize its cost from [blue]0[/blue] to [blue]3[/blue]."
+      },
+      "zhs": {
+        "id": "SLITHER",
+        "name": "蛇行",
+        "description": "当你抽到这张牌时，使其费用在0到3之间随机变化。",
+        "is_stackable": false,
+        "description_raw": "当你抽到这张牌时，使其费用在[blue]0[/blue]到[blue]3[/blue]之间随机变化。"
+      }
+    },
+    {
+      "id": "SLUMBERING_ESSENCE",
+      "eng": {
+        "id": "SLUMBERING_ESSENCE",
+        "name": "Slumbering Essence",
+        "description": "If this card is in your hand at the end of turn, reduce its cost by 1 until it is played.",
+        "is_stackable": false,
+        "description_raw": "If this card is in your hand at the end of turn, reduce its cost by [blue]1[/blue] until it is played."
+      },
+      "zhs": {
+        "id": "SLUMBERING_ESSENCE",
+        "name": "沉眠精华",
+        "description": "回合结束时，如果这张牌在你的手牌中，则将其费用降低1点，直到其被打出。",
+        "is_stackable": false,
+        "description_raw": "回合结束时，如果这张牌在你的手牌中，则将其费用降低[blue]1[/blue]点，直到其被打出。"
+      }
+    },
+    {
+      "id": "SOULS_POWER",
+      "eng": {
+        "id": "SOULS_POWER",
+        "name": "Soul's Power",
+        "description": "This card loses Exhaust.",
+        "is_stackable": false,
+        "description_raw": "This card loses [gold]Exhaust[/gold]."
+      },
+      "zhs": {
+        "id": "SOULS_POWER",
+        "name": "灵魂之力",
+        "description": "这张牌失去消耗。",
+        "is_stackable": false,
+        "description_raw": "这张牌失去[gold]消耗[/gold]。"
+      }
+    },
+    {
+      "id": "SOWN",
+      "eng": {
+        "id": "SOWN",
+        "name": "Sown",
+        "description": "The first time you play this card each combat, gain Energy.",
+        "is_stackable": false,
+        "description_raw": "The first time you play this card each combat, gain {Amount:energyIcons()}.",
+        "extra_card_text": "Gain {Amount:energyIcons()}."
+      },
+      "zhs": {
+        "id": "SOWN",
+        "name": "播种",
+        "description": "你在每场战斗中第一次打出这张牌时，获得能量。",
+        "is_stackable": false,
+        "description_raw": "你在每场战斗中第一次打出这张牌时，获得{Amount:energyIcons()}。",
+        "extra_card_text": "获得{Amount:energyIcons()}。"
+      }
+    },
+    {
+      "id": "SPIRAL",
+      "eng": {
+        "id": "SPIRAL",
+        "name": "Spiral",
+        "description": "This card gains Replay 1.",
+        "is_stackable": false,
+        "description_raw": "This card gains [gold]Replay[/gold] [blue]1[/blue]."
+      },
+      "zhs": {
+        "id": "SPIRAL",
+        "name": "涡旋",
+        "description": "这张牌获得重放1。",
+        "is_stackable": false,
+        "description_raw": "这张牌获得[gold]重放[/gold][blue]1[/blue]。"
+      }
+    },
+    {
+      "id": "STEADY",
+      "eng": {
+        "id": "STEADY",
+        "name": "Steady",
+        "description": "This card gains Retain.",
+        "is_stackable": false,
+        "description_raw": "This card gains [gold]Retain[/gold]."
+      },
+      "zhs": {
+        "id": "STEADY",
+        "name": "稳定",
+        "description": "这张牌获得保留。",
+        "is_stackable": false,
+        "description_raw": "这张牌获得[gold]保留[/gold]。"
+      }
+    },
+    {
+      "id": "SWIFT",
+      "eng": {
+        "id": "SWIFT",
+        "name": "Swift",
+        "description": "The first time you play this card, draw {Amount} cards.",
+        "is_stackable": false,
+        "description_raw": "The first time you play this card, draw [blue]{Amount}[/blue] {Amount:plural:card|cards}.",
+        "extra_card_text": "Draw {Amount} {Amount:plural:card|cards} the first time this is played."
+      },
+      "zhs": {
+        "id": "SWIFT",
+        "name": "迅速",
+        "description": "你第一次打出这张牌时，抽{Amount}张牌。",
+        "is_stackable": false,
+        "description_raw": "你第一次打出这张牌时，抽[blue]{Amount}[/blue]张牌。",
+        "extra_card_text": "第一次打出时抽{Amount}张牌。"
+      }
+    },
+    {
+      "id": "TEZCATARAS_EMBER",
+      "eng": {
+        "id": "TEZCATARAS_EMBER",
+        "name": "Tezcatara's Ember",
+        "description": "Costs 0, deals {Damage} additional damage, and gains Eternal.",
+        "is_stackable": false,
+        "description_raw": "Costs [blue]0[/blue], deals [blue]{Damage}[/blue] additional damage, and gains [gold]Eternal[/gold]."
+      },
+      "zhs": {
+        "id": "TEZCATARAS_EMBER",
+        "name": "特兹卡塔拉的余烬",
+        "description": "费用为0，造成{Damage} 点额外伤害，且获得永恒。",
+        "is_stackable": false,
+        "description_raw": "费用为[blue]0[/blue]，造成[blue]{Damage}[/blue] 点额外伤害，且获得[gold]永恒[/gold]。"
+      }
+    },
+    {
+      "id": "VIGOROUS",
+      "eng": {
+        "id": "VIGOROUS",
+        "name": "Vigorous",
+        "description": "The first time this card is played, it deals {Amount} additional damage.",
+        "is_stackable": false,
+        "description_raw": "The first time this card is played, it deals [blue]{Amount}[/blue] additional damage."
+      },
+      "zhs": {
+        "id": "VIGOROUS",
+        "name": "活力",
+        "description": "第一次打出这张牌时，造成{Amount}点额外伤害。",
+        "is_stackable": false,
+        "description_raw": "第一次打出这张牌时，造成[blue]{Amount}[/blue]点额外伤害。"
+      }
+    }
+  ],
+  "orbs": [
+    {
+      "id": "DARK_ORB",
+      "eng": {
+        "id": "DARK_ORB",
+        "name": "Dark",
+        "description": "Orb: When Evoked, deals damage to the enemy with the least HP. Increases damage every turn.",
+        "description_raw": "Orb: When [gold]Evoked[/gold], deals damage to the enemy with the least HP. Increases damage every turn."
+      },
+      "zhs": {
+        "id": "DARK_ORB",
+        "name": "黑暗",
+        "description": "充能球：激发时，对生命值最少的敌人造成伤害。伤害每回合增加。",
+        "description_raw": "充能球：[gold]激发[/gold]时，对生命值最少的敌人造成伤害。伤害每回合增加。"
+      }
+    },
+    {
+      "id": "FROST_ORB",
+      "eng": {
+        "id": "FROST_ORB",
+        "name": "Frost",
+        "description": "Orb: Gains Block.",
+        "description_raw": "Orb: Gains [gold]Block[/gold]."
+      },
+      "zhs": {
+        "id": "FROST_ORB",
+        "name": "冰霜",
+        "description": "充能球：获得格挡。",
+        "description_raw": "充能球：获得[gold]格挡[/gold]。"
+      }
+    },
+    {
+      "id": "GLASS_ORB",
+      "eng": {
+        "id": "GLASS_ORB",
+        "name": "Glass",
+        "description": "Orb: Deals damage to ALL enemies. Decreases damage every turn.",
+        "description_raw": "Orb: Deals damage to ALL enemies. Decreases damage every turn."
+      },
+      "zhs": {
+        "id": "GLASS_ORB",
+        "name": "玻璃",
+        "description": "充能球：对所有敌人造成伤害。伤害每回合减少。",
+        "description_raw": "充能球：对所有敌人造成伤害。伤害每回合减少。"
+      }
+    },
+    {
+      "id": "LIGHTNING_ORB",
+      "eng": {
+        "id": "LIGHTNING_ORB",
+        "name": "Lightning",
+        "description": "Orb: Deals damage to random enemies.",
+        "description_raw": "Orb: Deals damage to random enemies."
+      },
+      "zhs": {
+        "id": "LIGHTNING_ORB",
+        "name": "闪电",
+        "description": "充能球：对随机敌人造成伤害。",
+        "description_raw": "充能球：对随机敌人造成伤害。"
+      }
+    },
+    {
+      "id": "MOCK_COMBAT_CLEANUP_ORB",
+      "eng": {
+        "id": "MOCK_COMBAT_CLEANUP_ORB",
+        "name": "Mock Combat Cleanup",
+        "description": "",
+        "description_raw": ""
+      },
+      "zhs": {
+        "id": "MOCK_COMBAT_CLEANUP_ORB",
+        "name": "Mock Combat Cleanup",
+        "description": "",
+        "description_raw": ""
+      }
+    },
+    {
+      "id": "MOCK_TURN_END_SUSPEND_ORB",
+      "eng": {
+        "id": "MOCK_TURN_END_SUSPEND_ORB",
+        "name": "MOCK_TURN_END_SUSPEND_ORB",
+        "description": "",
+        "description_raw": ""
+      },
+      "zhs": {
+        "id": "MOCK_TURN_END_SUSPEND_ORB",
+        "name": "MOCK_TURN_END_SUSPEND_ORB",
+        "description": "",
+        "description_raw": ""
+      }
+    },
+    {
+      "id": "PLASMA_ORB",
+      "eng": {
+        "id": "PLASMA_ORB",
+        "name": "Plasma",
+        "description": "Orb: Gains Energy.",
+        "description_raw": "Orb: Gains Energy."
+      },
+      "zhs": {
+        "id": "PLASMA_ORB",
+        "name": "等离子",
+        "description": "充能球：获得能量。",
+        "description_raw": "充能球：获得能量。"
+      }
+    }
+  ],
+  "intents": [
+    {
+      "id": "ATTACK",
+      "eng": {
+        "id": "ATTACK",
+        "name": "Aggressive",
+        "description": "This enemy intends to [gold]Attack[/gold] {IsMultiplayer:everyone |}for [blue]{Damage}[/blue] damage{Repeat:plural:| [blue]{}[/blue] times}."
+      },
+      "zhs": {
+        "id": "ATTACK",
+        "name": "攻势",
+        "description": "这个敌人将要[gold]攻击[/gold]{IsMultiplayer:所有人|}造成[blue]{Damage}[/blue]点伤害{Repeat:choose(1):|[blue]{}[/blue]次}。"
+      }
+    },
+    {
+      "id": "BUFF",
+      "eng": {
+        "id": "BUFF",
+        "name": "Empower",
+        "description": "This enemy intends to use a [gold]Buff[/gold]."
+      },
+      "zhs": {
+        "id": "BUFF",
+        "name": "强化",
+        "description": "这个敌人将要使用一个[gold]强化效果[/gold]。"
+      }
+    },
+    {
+      "id": "CARD_DEBUFF",
+      "eng": {
+        "id": "CARD_DEBUFF",
+        "name": "Malicious",
+        "description": "This enemy intends to apply [gold]Afflictions[/gold] on your cards."
+      },
+      "zhs": {
+        "id": "CARD_DEBUFF",
+        "name": "恶意",
+        "description": "这个敌人将要对你的卡牌施加[gold]侵蚀[/gold]。"
+      }
+    },
+    {
+      "id": "DEATH_BLOW",
+      "eng": {
+        "id": "DEATH_BLOW",
+        "name": "Death Blow",
+        "description": "This creature is trying to take you down with it. It will attack you for [blue]{Damage}[/blue] damage before being destroyed."
+      },
+      "zhs": {
+        "id": "DEATH_BLOW",
+        "name": "濒死一击",
+        "description": "这个生物试图拉你一起陪葬。它会在被摧毁前攻击你造成[blue]{Damage}[/blue]点伤害。"
+      }
+    },
+    {
+      "id": "DEBUFF",
+      "eng": {
+        "id": "DEBUFF",
+        "name": "Strategic",
+        "description": "This enemy intends to apply a [gold]Debuff[/gold] to you."
+      },
+      "zhs": {
+        "id": "DEBUFF",
+        "name": "策略",
+        "description": "这个敌人将要对你施加一个[gold]负面效果[/gold]。"
+      }
+    },
+    {
+      "id": "DEBUFF_STRONG",
+      "eng": {
+        "id": "DEBUFF_STRONG",
+        "name": "Strategic",
+        "description": "This enemy intends to apply a powerful [gold]Debuff[/gold] to you."
+      },
+      "zhs": {
+        "id": "DEBUFF_STRONG",
+        "name": "策略",
+        "description": "这个敌人将要对你施加一个强大的[gold]负面效果[/gold]。"
+      }
+    },
+    {
+      "id": "DEFEND",
+      "eng": {
+        "id": "DEFEND",
+        "name": "Defensive",
+        "description": "This enemy intends to [gold]Block[/gold] on its turn."
+      },
+      "zhs": {
+        "id": "DEFEND",
+        "name": "守势",
+        "description": "这个敌人将会在其回合获得[gold]格挡[/gold]。"
+      }
+    },
+    {
+      "id": "ESCAPE",
+      "eng": {
+        "id": "ESCAPE",
+        "name": "Cowardly",
+        "description": "This enemy intends to [gold]Escape[/gold]."
+      },
+      "zhs": {
+        "id": "ESCAPE",
+        "name": "懦弱",
+        "description": "这个敌人将会[gold]逃跑[/gold]。"
+      }
+    },
+    {
+      "id": "HEAL",
+      "eng": {
+        "id": "HEAL",
+        "name": "Heal",
+        "description": "This enemy intends to [gold]Heal[/gold]."
+      },
+      "zhs": {
+        "id": "HEAL",
+        "name": "回复",
+        "description": "这个敌人将会[gold]回复[/gold]。"
+      }
+    },
+    {
+      "id": "SLEEP",
+      "eng": {
+        "id": "SLEEP",
+        "name": "Sleeping",
+        "description": "This enemy is doing nothing this turn."
+      },
+      "zhs": {
+        "id": "SLEEP",
+        "name": "沉睡",
+        "description": "这个敌人本回合不会采取任何行动。"
+      }
+    },
+    {
+      "id": "STATUS",
+      "eng": {
+        "id": "STATUS",
+        "name": "Strategic",
+        "description": "This enemy intends to give you [blue]{CardCount}[/blue] [gold]Status[/gold] {CardCount:plural:card|cards}."
+      },
+      "zhs": {
+        "id": "STATUS",
+        "name": "策略",
+        "description": "这个敌人将会给你[blue]{CardCount}[/blue]张[gold]状态[/gold]牌。"
+      }
+    },
+    {
+      "id": "STUN",
+      "eng": {
+        "id": "STUN",
+        "name": "Stunned",
+        "description": "This enemy can't act on its next turn."
+      },
+      "zhs": {
+        "id": "STUN",
+        "name": "击晕",
+        "description": "这个敌人在其下一回合无法行动。"
+      }
+    },
+    {
+      "id": "SUMMON",
+      "eng": {
+        "id": "SUMMON",
+        "name": "Summon",
+        "description": "This enemy intends to summon [gold]Monsters[/gold]."
+      },
+      "zhs": {
+        "id": "SUMMON",
+        "name": "召唤",
+        "description": "这个敌人将要召唤[gold]怪物[/gold]。"
+      }
+    },
+    {
+      "id": "UNKNOWN",
+      "eng": {
+        "id": "UNKNOWN",
+        "name": "Unknown",
+        "description": "This enemy's intentions are [gold]Unknown[/gold]."
+      },
+      "zhs": {
+        "id": "UNKNOWN",
+        "name": "未知",
+        "description": "这个敌人将要进行某种[gold]未知[/gold]行动。"
+      }
+    }
+  ],
+  "keywords": [
+    {
+      "id": "ETERNAL",
+      "eng": {
+        "id": "ETERNAL",
+        "name": "Eternal",
+        "description": "Cannot be removed or transformed from your [gold]Deck[/gold]."
+      },
+      "zhs": {
+        "id": "ETERNAL",
+        "name": "永恒",
+        "description": "无法从你的[gold]牌组[/gold]中移除或变化。"
+      }
+    },
+    {
+      "id": "ETHEREAL",
+      "eng": {
+        "id": "ETHEREAL",
+        "name": "Ethereal",
+        "description": "If this card is in your [gold]Hand[/gold] at the end of this turn, it is [gold]Exhausted[/gold]."
+      },
+      "zhs": {
+        "id": "ETHEREAL",
+        "name": "虚无",
+        "description": "如果这张牌在这个回合结束时留在你的[gold]手牌[/gold]中，则将其[gold]消耗[/gold]。"
+      }
+    },
+    {
+      "id": "EXHAUST",
+      "eng": {
+        "id": "EXHAUST",
+        "name": "Exhaust",
+        "description": "Removed until the end of combat."
+      },
+      "zhs": {
+        "id": "EXHAUST",
+        "name": "消耗",
+        "description": "在战斗结束前移除。"
+      }
+    },
+    {
+      "id": "INNATE",
+      "eng": {
+        "id": "INNATE",
+        "name": "Innate",
+        "description": "Start each combat with this card in your [gold]Hand[/gold]."
+      },
+      "zhs": {
+        "id": "INNATE",
+        "name": "固有",
+        "description": "每场战斗开始时这张牌会出现在你的[gold]手牌[/gold]。"
+      }
+    },
+    {
+      "id": "RETAIN",
+      "eng": {
+        "id": "RETAIN",
+        "name": "Retain",
+        "description": "Retained cards are not discarded at the end of turn."
+      },
+      "zhs": {
+        "id": "RETAIN",
+        "name": "保留",
+        "description": "保留的牌不会在回合结束时被弃掉。"
+      }
+    },
+    {
+      "id": "SLY",
+      "eng": {
+        "id": "SLY",
+        "name": "Sly",
+        "description": "If this card is discarded from your [gold]Hand[/gold] before the end of your turn, play it for free."
+      },
+      "zhs": {
+        "id": "SLY",
+        "name": "奇巧",
+        "description": "如果这张牌在你的回合结束前从你的[gold]手牌[/gold]中被丢弃，则免费将其打出。"
+      }
+    },
+    {
+      "id": "UNPLAYABLE",
+      "eng": {
+        "id": "UNPLAYABLE",
+        "name": "Unplayable",
+        "description": "Unplayable cards cannot be played."
+      },
+      "zhs": {
+        "id": "UNPLAYABLE",
+        "name": "不能被打出",
+        "description": "不能被打出的牌无法被打出。"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1210 @@
+Source: spire-expert integration changes against https://github.com/tfriedel/spire-mentor
+Upstream-base: 66979787682481dfd0277900e15e64e37ff57afb
+License: MIT; retain upstream attribution from LICENSES/.
+Purpose: 0001-event-exclusions
+
+diff --git a/sts2-rs/crates/sts2-content/src/events/dispatch.rs b/sts2-rs/crates/sts2-content/src/events/dispatch.rs
+index 4f7e3d7..af5d1f2 100644
+--- a/sts2-rs/crates/sts2-content/src/events/dispatch.rs
++++ b/sts2-rs/crates/sts2-content/src/events/dispatch.rs
+@@ -401,6 +401,10 @@ fn preview_visible_part(state: &mut RunState, idx: usize) -> Option<bool> {
+ /// [`spec_for`] + [`sts2_core::EventId::all`].
+ #[must_use]
+ pub fn pick_event(state: &mut RunState, pool: Option<&[&str]>) -> Option<EventId> {
++    // 空集合保留下面的旧实现，包括所有 fallback 与 quest 分支。
++    if !state.excluded_events.is_empty() {
++        return pick_event_with_exclusions(state, pool);
++    }
+     use sts2_core::EventId;
+ 
+     // Pool selection: caller override > shuffled act pool > static
+@@ -494,6 +498,65 @@ pub fn pick_event(state: &mut RunState, pool: Option<&[&str]>) -> Option<EventId
+     picked
+ }
+ 
++/// 启用排除时的严格抽取：先找未访问的合法项，再允许重访安全池。
++/// 无合法项时返回 None；正常事件的绑定入口必须明确处理失败。
++fn pick_event_with_exclusions(state: &mut RunState, pool: Option<&[&str]>) -> Option<EventId> {
++    let act_index = usize::from(state.act_index()) - 1;
++    let act = &state.acts[act_index];
++    // 已生成但过滤为空的池仍是权威来源，不能回退到静态池。
++    let names = pool.unwrap_or_else(|| {
++        state.generated_rooms.get(act_index).map_or_else(
++            || {
++                if act.event_ids_shuffled.is_empty() {
++                    act.event_ids
++                } else {
++                    &act.event_ids_shuffled
++                }
++            },
++            |rooms| &rooms.events_shuffled,
++        )
++    });
++    let ids: Vec<_> = names
++        .iter()
++        .filter_map(|n| EventId::from_python_name(n))
++        .collect();
++    let start = if pool.is_none() {
++        act.events_visited as usize
++    } else {
++        0
++    };
++    let mut selected = None;
++    for allow_revisit in [false, true] {
++        for offset in 0..ids.len() {
++            let index = start + offset;
++            let id = ids[index % ids.len()];
++            if !state.excluded_events.contains(&id)
++                && (spec_for(id).is_allowed)(state)
++                && (allow_revisit || !state.visited_event_ids.contains(&id))
++            {
++                selected = Some((index, id));
++                break;
++            }
++        }
++        if selected.is_some() {
++            break;
++        }
++    }
++    let (index, mut id) = selected?;
++    if pool.is_none() {
++        state.acts[act_index].events_visited = index.wrapping_add(1) as u32;
++        // quest 是 WarHistorianRepy 的合法专用入口，其随机池 is_allowed 恒 false。
++        // custom 排除目标时保留原合法事件，不消耗或移除 LanternKey。
++        if state.lantern_key_redirects_to_war_historian()
++            && !state.excluded_events.contains(&EventId::WarHistorianRepy)
++        {
++            id = EventId::WarHistorianRepy;
++        }
++    }
++    state.visited_event_ids.insert(id);
++    Some(id)
++}
++
+ /// `resolve_event_at` callback for [`sts2_core::run_manager::ContentCallbacks`].
+ ///
+ /// End-to-end Event-phase driver:
+@@ -529,6 +592,11 @@ pub fn pick_event(state: &mut RunState, pool: Option<&[&str]>) -> Option<EventId
+ pub fn resolve_event_at_callback(state: &mut RunState, idx: usize) -> bool {
+     if state.current_event.is_none() {
+         let Some(event_id) = pick_event(state, None) else {
++            assert!(
++                state.excluded_events.is_empty(),
++                "event exclusion: no allowed event remains in act {}",
++                state.act_index()
++            );
+             return false;
+         };
+         begin_event_in_entered_room(state, event_id);
+@@ -567,6 +635,12 @@ pub fn bind_pending_event_callback(state: &mut RunState) {
+     if state.current_event.is_none() {
+         if let Some(id) = pick_event(state, None) {
+             begin_event_in_entered_room(state, id);
++        } else {
++            assert!(
++                state.excluded_events.is_empty(),
++                "event exclusion: no allowed event remains in act {}",
++                state.act_index()
++            );
+         }
+     }
+ }
+@@ -632,6 +706,172 @@ pub fn resume_event_after_combat_callback(
+ mod tests {
+     use super::*;
+ 
++    #[test]
++    fn exclusion_filter_adjusts_every_act_cursor_and_mirror_without_rng() {
++        use sts2_core::run_room_gen::GeneratedActRooms;
++        let mut rs = RunState::new();
++        rs.excluded_events.insert(EventId::TrashHeap);
++        rs.generated_rooms = vec![
++            GeneratedActRooms {
++                events_shuffled: vec!["TrashHeap", "LostWisp", "TrashHeap", "Reflections"],
++                ..Default::default()
++            };
++            3
++        ];
++        let rng_before = format!("{:?}", rs.rng);
++        for (act, cursor) in rs.acts.iter_mut().zip([1, 3, 7]) {
++            act.events_visited = cursor;
++        }
++        rs.filter_excluded_events();
++        for (index, expected_cursor) in [0, 1, 3].into_iter().enumerate() {
++            assert_eq!(
++                rs.generated_rooms[index].events_shuffled,
++                ["LostWisp", "Reflections"]
++            );
++            assert_eq!(
++                rs.acts[index].event_ids_shuffled,
++                ["LostWisp", "Reflections"]
++            );
++            assert_eq!(rs.acts[index].events_visited, expected_cursor);
++        }
++        assert_eq!(format!("{:?}", rs.rng), rng_before);
++        let once = format!("{rs:?}");
++        rs.filter_excluded_events();
++        assert_eq!(format!("{rs:?}"), once, "重复过滤不再移动游标");
++    }
++
++    #[test]
++    fn exclusion_exhaustion_revisits_only_allowed_nonexcluded_candidates() {
++        let mut rs = rs_with_generated_event_orders(
++            vec!["Neow", "TrashHeap", "LostWisp", "TheArchitect"],
++            vec![],
++        );
++        rs.excluded_events.insert(EventId::TrashHeap);
++        rs.visited_event_ids.extend(EventId::all());
++        rs.acts[0].events_visited = 41;
++        let rng_before = format!("{:?}", rs.rng);
++        for _ in 0..100 {
++            assert_eq!(pick_event(&mut rs, None), Some(EventId::LostWisp));
++            assert!(rs.acts[0].events_visited > 41);
++        }
++        assert_eq!(format!("{:?}", rs.rng), rng_before);
++        assert_eq!(pick_event(&mut rs, Some(&["Neow", "TrashHeap"])), None);
++        assert_eq!(
++            pick_event(&mut rs, Some(&["Neow", "LostWisp"])),
++            Some(EventId::LostWisp)
++        );
++    }
++
++    #[test]
++    fn exclusion_empty_and_illegal_pools_never_use_legacy_fallback() {
++        let mut rs = rs_with_generated_event_orders(vec!["Neow", "TheArchitect"], vec![]);
++        // 无排除时旧 fallback 必须仍能返回不合法候选。
++        let mut legacy = rs.clone();
++        assert_eq!(pick_event(&mut legacy, None), Some(EventId::Neow));
++        rs.excluded_events.insert(EventId::TrashHeap);
++        assert_eq!(pick_event(&mut rs, None), None);
++        assert_eq!(rs.acts[0].events_visited, 0);
++        rs.generated_rooms[0].events_shuffled.clear();
++        rs.acts[0].event_ids_shuffled = vec!["LostWisp"];
++        assert_eq!(pick_event(&mut rs, None), None, "空的生成池仍为权威来源");
++        rs.generated_rooms[0].events_shuffled = vec!["TrashHeap"];
++        rs.filter_excluded_events();
++        assert!(rs.acts[0].event_ids_shuffled.is_empty());
++        assert_eq!(pick_event(&mut rs, None), None);
++        assert_eq!(pick_event(&mut rs, Some(&[])), None);
++    }
++
++    #[test]
++    #[should_panic(expected = "event exclusion: no allowed event remains in act 1")]
++    fn exclusion_empty_pool_binding_fails_explicitly_instead_of_empty_event() {
++        let mut rs = rs_with_generated_event_orders(vec!["Neow"], vec![]);
++        rs.excluded_events.insert(EventId::TrashHeap);
++        bind_pending_event_callback(&mut rs);
++    }
++
++    #[test]
++    fn exclusion_preserves_lantern_quest_unless_target_is_excluded() {
++        use sts2_core::cards::{Card, CardId};
++        let mut rs = RunState::new();
++        rs.act_index = 3;
++        rs.acts[2].event_ids_shuffled = vec!["LostWisp"];
++        // 任意不相关排除激活严格模式；生产默认名单在 Python 封装单点维护。
++        rs.excluded_events.insert(EventId::TrashHeap);
++        rs.master_deck.push(Card {
++            card_id: CardId::LanternKey,
++            ..Card::pod_defaults()
++        });
++        let mut blocked = rs.clone();
++        blocked.excluded_events.insert(EventId::WarHistorianRepy);
++        assert_eq!(pick_event(&mut rs, None), Some(EventId::WarHistorianRepy));
++        assert!(rs.visited_event_ids.contains(&EventId::WarHistorianRepy));
++        for _ in 0..30 {
++            assert_eq!(pick_event(&mut blocked, None), Some(EventId::LostWisp));
++        }
++        assert!(!blocked
++            .visited_event_ids
++            .contains(&EventId::WarHistorianRepy));
++        assert_eq!(blocked.master_deck[0].card_id, CardId::LanternKey);
++    }
++
++    #[test]
++    fn exclusion_setup_preserves_shuffle_rng_maps_encounters_and_manager_clone() {
++        use crate::run_callbacks::{initialize_run_setup, new_run_manager_for_character};
++        use sts2_core::{potions::CharacterId, GameVersion};
++        let mut original = new_run_manager_for_character(23, CharacterId::Ironclad)
++            .with_game_version(GameVersion::V0_111_0)
++            .with_neow_start();
++        let mut filtered = original.clone();
++        filtered
++            .run_state
++            .excluded_events
++            .insert(EventId::TrashHeap);
++        initialize_run_setup(&mut original);
++        initialize_run_setup(&mut filtered);
++        assert_eq!(
++            format!("{:?}", original.run_state.rng),
++            format!("{:?}", filtered.run_state.rng)
++        );
++        assert_eq!(
++            format!("{:?}", original.run_state.current_act_map),
++            format!("{:?}", filtered.run_state.current_act_map)
++        );
++        let mut expected = original.run_state.generated_rooms.clone();
++        for rooms in &mut expected {
++            rooms.events_shuffled.retain(|name| *name != "TrashHeap");
++        }
++        assert_eq!(filtered.run_state.generated_rooms, expected);
++        assert_eq!(
++            filtered.run_state.current_event,
++            original.run_state.current_event
++        );
++        let mut cloned = filtered.clone();
++        assert_eq!(
++            cloned.run_state.excluded_events,
++            filtered.run_state.excluded_events
++        );
++        assert_eq!(
++            cloned.run_state.generated_rooms,
++            filtered.run_state.generated_rooms
++        );
++        for index in 0..3 {
++            filtered.run_state.act_index = (index + 1) as u8;
++            cloned.run_state.act_index = (index + 1) as u8;
++            for _ in 0..80 {
++                assert_eq!(
++                    pick_event(&mut filtered.run_state, None),
++                    pick_event(&mut cloned.run_state, None)
++                );
++                assert_eq!(
++                    filtered.run_state.acts[index].events_visited,
++                    cloned.run_state.acts[index].events_visited
++                );
++            }
++        }
++        cloned.run_state.excluded_events.clear();
++        assert!(!filtered.run_state.excluded_events.is_empty());
++    }
++
+     #[test]
+     fn every_event_id_has_a_spec() {
+         // Sentinel: every EventId variant must round-trip through
+diff --git a/sts2-rs/crates/sts2-content/src/run_callbacks.rs b/sts2-rs/crates/sts2-content/src/run_callbacks.rs
+index 218d7a2..a6e6545 100644
+--- a/sts2-rs/crates/sts2-content/src/run_callbacks.rs
++++ b/sts2-rs/crates/sts2-content/src/run_callbacks.rs
+@@ -79,6 +79,11 @@ pub fn ironclad_content_callbacks() -> ContentCallbacks {
+         // unspecified `Reward::Potion` sentinels (Lost Coffer / event
+         // "procure 1 random potion") drained by the run loop.
+         roll_potion_reward_kind: Some(roll_out_of_combat_potion_kind),
++        roll_brew_potion_kind: Some(|rs| {
++            crate::potions::all::create_random_potions_out_of_combat(
++                rs.rng.non_combat_or_combat_potion(), rs.character_id, 1,
++            ).into_iter().next()
++        }),
+         roll_neows_bones_curse: Some(crate::relics::neow_relics::roll_neows_bones_curse),
+         // Pre-roll the act's boss at map-generation time so the workbench
+         // map widget can label the boss from floor 1 (matching the C#
+@@ -508,6 +513,9 @@ pub fn initialize_run_setup(rm: &mut sts2_core::run_manager::RunManager) {
+         act1,
+     );
+ 
++    // 原始三幕 shuffle 全部完成后才过滤，保持 RNG、地图和遭遇完全不变。
++    rm.run_state.filter_excluded_events();
++
+     // (5) Act 1's boss was pinned at construction (before rooms existed);
+     // re-derive its identity from the freshly generated boss so the boss FOUGHT
+     // matches the map LABEL. Consumes no RNG.
+@@ -636,7 +644,11 @@ fn apply_combat_gold_and_potion(rs: &mut RunState, room_type: RoomType) -> bool
+         // discard-to-claim swap (or counts the drop) instead of
+         // silently evaporating — C# leaves the TooFull `PotionReward`
+         // claimable on the reward screen (GH #252).
+-        let _ = rs.claim_potion_reward(kind);
++        if rs.reward_menu_enabled {
++            rs.pending_rewards.push(sts2_core::Reward::Potion(sts2_core::runstate::PotionReward::with_kind(kind)));
++        } else {
++            let _ = rs.claim_potion_reward(kind);
++        }
+     }
+     potion_drops
+ }
+diff --git a/sts2-rs/crates/sts2-core/src/run_manager.rs b/sts2-rs/crates/sts2-core/src/run_manager.rs
+index b6fdbc6..f542995 100644
+--- a/sts2-rs/crates/sts2-core/src/run_manager.rs
++++ b/sts2-rs/crates/sts2-core/src/run_manager.rs
+@@ -26,6 +26,10 @@
+ //!   `sts2-rs-ewm6b`) lands a follow-up that hangs the bundle on
+ //!   `RunState` directly.
+ 
++mod player_choices;
++mod reward_menu;
++pub use reward_menu::MenuReward;
++
+ use crate::act_selection::ActVariant;
+ use crate::characters::{character_starter, CharacterStarter};
+ use crate::potions::CharacterId;
+@@ -123,6 +127,14 @@ pub enum RunAction {
+     },
+     /// CardReward: pick option index `idx` (0..3), or skip via `None`.
+     PickCardReward { idx: Option<usize> },
++    /// 领取一项奖励；牌组需要指定组内牌号。
++    ClaimReward { slot: usize, idx: Option<usize> },
++    /// 逐项放弃。
++    SkipReward { slot: usize },
++    /// 以帕尔之翼献祭一个牌组。
++    SacrificeReward { slot: usize },
++    /// 关闭当前页，放弃余下所有奖励。
++    LeaveRewards,
+     /// CardReward: accept the currently-offered relic reward.
+     PickRelicReward,
+     /// CardReward: skip the currently-offered relic reward.
+@@ -192,6 +204,8 @@ pub enum RunAction {
+     EventChoice { idx: usize },
+     /// Treasure: open the chest, consuming the pending relic reward.
+     CollectTreasure,
++    DiscardPotion { potion_slot: usize },
++    UsePotionOutsideCombat { potion_slot: usize },
+     /// CardReward: sacrifice the current card reward (Pael's Wing).
+     /// Available only when the player owns the PAELS_WING relic and a
+     /// card-reward is currently being offered. Every 2nd sacrifice
+@@ -484,6 +498,7 @@ pub struct ContentCallbacks {
+     /// Returns `None` only if the pool is empty (unreachable in
+     /// practice). When unwired, potion sentinels are dropped during
+     /// [`RunManager::drain_pending_rewards`]. Bead `sts2-rs-01o`.
++    pub roll_brew_potion_kind: Option<fn(&mut RunState) -> Option<crate::potions::PotionKind>>,
+     pub roll_potion_reward_kind:
+         Option<fn(rs: &mut RunState) -> Option<crate::potions::PotionKind>>,
+     /// Roll ONE `NeowsBones` curse on the `Niche` stream (C#
+@@ -690,6 +705,7 @@ pub struct RunManager {
+     /// Currently-offered card-reward options (CardReward phase). Set
+     /// when entering CardReward, drained when consumed.
+     card_reward_options: Vec<crate::cards::CardId>,
++    reward_menus: Vec<Vec<Option<MenuReward>>>,
+     /// Per-option upgrade flags parallel to `card_reward_options`,
+     /// taken from `RunState::card_reward_upgraded_flags` when the
+     /// offering is callback-generated (SilverCrucible's pre-upgraded
+@@ -753,6 +769,11 @@ pub struct RunManager {
+     /// remaining options open. Once the CardReward phase drains,
+     /// [`Self::advance_after_card_reward`] returns to [`Phase::RestSite`].
+     resume_rest_site_after_rewards: bool,
++    /// 战后逐张选择是否取回被偷走的牌。默认自动取回，保留既有策略的动作空间。
++    pub interactive_stolen_card_reward: bool,
++    /// 扩展模型动作；关闭时保留冻结协议的菜单与战斗搜索。
++    pub player_choices: bool,
++    pub pending_treasure_relic: Option<crate::RelicId>,
+     /// `true` while the current `card_reward_options` offering is a
+     /// *choose screen* drained from
+     /// [`crate::runstate::RunState::pending_card_selects`] (C#
+@@ -1036,6 +1057,7 @@ impl RunManager {
+             phase: Phase::MapChoice,
+             callbacks: ContentCallbacks::default(),
+             card_reward_options: Vec::new(),
++            reward_menus: Vec::new(),
+             card_reward_upgraded: Vec::new(),
+             card_reward_enchantments: Vec::new(),
+             card_reward_bundles: None,
+@@ -1046,6 +1068,9 @@ impl RunManager {
+             resume_shop_after_rewards: None,
+             parasol_resume: None,
+             resume_rest_site_after_rewards: false,
++            interactive_stolen_card_reward: false,
++            player_choices: false,
++            pending_treasure_relic: None,
+             card_offer_choose_screen: false,
+             pending_choose_screen_post_add: Vec::new(),
+             card_offer_can_skip: true,
+@@ -1588,6 +1613,7 @@ impl RunManager {
+         rs.pending_post_upgrade_hp_loss = 0;
+         rs.pending_post_pick_cards.clear();
+         rs.pending_swipe_returns.clear();
++        self.reward_menus.clear();
+         rs.pending_neows_bones_curses = 0;
+         rs.pending_post_pick_relic_grants.clear();
+         rs.pending_deck_upgrades = 0;
+@@ -1652,6 +1678,14 @@ impl RunManager {
+     /// `sts2-rs-7kl4f`.
+     #[must_use]
+     pub fn get_available_actions(&self) -> Vec<RunAction> {
++        let mut actions = crate::player_choices::with_potion_target_mode(!self.player_choices, || {
++            self.primary_actions()
++        });
++        actions.extend(self.supplemental_potion_actions());
++        actions
++    }
++
++    fn primary_actions(&self) -> Vec<RunAction> {
+         use crate::runstate::RestSiteOption;
+         // Interactive deck removal preempts the current phase's actions:
+         // an on-obtain relic (e.g. Precise Scissors) queues removals that
+@@ -1874,6 +1908,9 @@ impl RunManager {
+                 v
+             }
+             Phase::CardReward => {
++                if let Some(actions) = self.menu_actions() {
++                    return actions;
++                }
+                 // CardReward sub-states fan out from `advance_after_card_reward`:
+                 // (a) `card_reward_options` non-empty → PickCardReward{Some(i)}
+                 //     for each option + PickCardReward{None} for skip;
+@@ -1887,6 +1924,12 @@ impl RunManager {
+                 if self.egg_relic_reward_first() {
+                     return vec![RunAction::PickRelicReward, RunAction::SkipRelic];
+                 }
++                if self.has_stolen_card_rewards() {
++                    return vec![
++                        RunAction::PickCardReward { idx: Some(0) },
++                        RunAction::PickCardReward { idx: None },
++                    ];
++                }
+                 if let Some(bundles) = &self.card_reward_bundles {
+                     // Scroll Boxes: pick exactly one pack, no skip, no
+                     // Pael's Wing sacrifice (C# `FromChooseABundleScreen`
+@@ -2100,6 +2143,9 @@ impl RunManager {
+                     .map(|idx| RunAction::EventChoice { idx })
+                     .collect()
+             }
++            Phase::Treasure if self.pending_treasure_relic.is_some() => {
++                vec![RunAction::PickRelicReward, RunAction::SkipRelic]
++            }
+             Phase::Treasure => vec![RunAction::CollectTreasure],
+         }
+     }
+@@ -2112,11 +2158,38 @@ impl RunManager {
+     /// wired, and [`ActionResult::Advanced`] on success. Bead
+     /// `sts2-rs-7kl4f`.
+     pub fn take_action(&mut self, action: RunAction) -> ActionResult {
++        if matches!(action, RunAction::DiscardPotion { .. } | RunAction::UsePotionOutsideCombat { .. }) {
++            return self.take_supplemental_potion_action(action);
++        }
+         let result = self.take_action_inner(action);
+         self.resume_lords_parasol_if_settled();
+         result
+     }
+ 
++    fn has_stolen_card_rewards(&self) -> bool {
++        self.interactive_stolen_card_reward && !self.run_state.pending_swipe_returns.is_empty()
++    }
++
++    /// 当前可领取的被偷牌实例；药水替换及已打开的强制选牌优先处理。
++    #[must_use]
++    pub fn stolen_card_reward(&self) -> Option<&crate::cards::Card> {
++        let rs = &self.run_state;
++        if self.phase != Phase::CardReward
++            || !self.has_stolen_card_rewards()
++            || self.egg_relic_reward_first()
++            || rs.pending_deck_removals > 0
++            || rs.pending_deck_upgrades > 0
++            || rs.pending_claws_selection.is_some()
++            || !rs.pending_deck_transforms.is_empty()
++            || !rs.pending_deck_enchants.is_empty()
++            || !rs.pending_card_grants.is_empty()
++            || !rs.pending_potion_swaps.is_empty()
++        {
++            return None;
++        }
++        rs.pending_swipe_returns.first()
++    }
++
+     fn take_action_inner(&mut self, action: RunAction) -> ActionResult {
+         if self.phase == Phase::RunOver {
+             return ActionResult::RunOver;
+@@ -2155,6 +2228,34 @@ impl RunManager {
+         if let RunAction::PotionSwap { discard_slot } = action {
+             return self.do_potion_swap(discard_slot);
+         }
++        if matches!(action, RunAction::ClaimReward { .. } | RunAction::SkipReward { .. }
++            | RunAction::SacrificeReward { .. } | RunAction::LeaveRewards) {
++            return self.take_reward_menu_action(action);
++        }
++        if self.reward_menu().is_some() {
++            return ActionResult::InvalidForPhase;
++        }
++        if self.phase == Phase::CardReward && self.has_stolen_card_rewards() {
++            match action {
++                // 专属牌奖沿用领取单张牌／跳过的核心动作，不改 PPO 动作词表。
++                RunAction::PickCardReward { idx } => {
++                    if self.stolen_card_reward().is_none() || !matches!(idx, Some(0) | None) {
++                        return ActionResult::InvalidForPhase;
++                    }
++                    let card = self.run_state.pending_swipe_returns.remove(0);
++                    if idx.is_some() {
++                        self.run_state.add_card_to_deck_with_hooks(
++                            card,
++                            crate::relic_effects::AddSource::Reward,
++                        );
++                    }
++                    self.advance_after_card_reward();
++                    return ActionResult::Advanced;
++                }
++                RunAction::SacrificeCardReward => return ActionResult::InvalidForPhase,
++                _ => {}
++            }
++        }
+         match (self.phase, action) {
+             (Phase::MapChoice, RunAction::Move { col }) => self.do_map_move(col),
+             (Phase::Combat, RunAction::PlayCard { hand_idx, target }) => {
+@@ -2206,7 +2307,13 @@ impl RunManager {
+                 ActionResult::Advanced
+             }
+             (Phase::Event, RunAction::EventChoice { idx }) => self.do_event_choice(idx),
+-            (Phase::Treasure, RunAction::CollectTreasure) => {
++            (Phase::Treasure, RunAction::PickRelicReward | RunAction::SkipRelic)
++                if self.pending_treasure_relic.is_some() =>
++            {
++                let picked = self.pending_treasure_relic.take();
++                self.finish_treasure_room(picked, action == RunAction::PickRelicReward)
++            }
++            (Phase::Treasure, RunAction::CollectTreasure) if self.pending_treasure_relic.is_none() => {
+                 // Open the chest. `enter_treasure` queued the relic via
+                 // `offer_relic_rewards`; surface it on the standard relic-reward
+                 // screen (Phase::CardReward fans out PickRelicReward/SkipRelic)
+@@ -2510,19 +2617,27 @@ impl RunManager {
+         // Spoils Map quest: paid right after the chest's gold
+         // (`OneOffSynchronizer.cs:138-140`).
+         let _ = self.run_state.try_complete_spoils_quest();
++        if self.player_choices && picked.is_some() {
++            self.pending_treasure_relic = picked;
++            self.phase = Phase::Treasure;
++            return ActionResult::Advanced;
++        }
++        self.finish_treasure_room(picked, true)
++    }
++
++    fn finish_treasure_room(&mut self, picked: Option<crate::RelicId>, take: bool) -> ActionResult {
+         // Awarding the pick (`TreasureRoomRelicSynchronizer.AwardRelics`)
+         // runs `list.StableShuffle(_rng)` on the unclaimed-relic list, which
+         // is empty in single player. Before v0.113.0 an empty shuffle drew
+         // nothing; v0.113.0 seeds a child Rng off ONE TreasureRoomRelics
+         // draw whatever the length, so every chest costs two draws and
+         // the next chest's rarity roll lands one draw later.
+-        let version = self.run_state.game_version;
+-        self.run_state
+-            .rng
+-            .treasure_room
+-            .shuffle_for::<u8>(version, &mut []);
+-        if let Some(id) = picked {
+-            self.run_state.obtain_relic(id);
++        if take {
++            let version = self.run_state.game_version;
++            self.run_state.rng.treasure_room.shuffle_for::<u8>(version, &mut []);
++            if let Some(id) = picked {
++                self.run_state.obtain_relic(id);
++            }
+         }
+         // AfterObtained listeners may have queued follow-up rewards
+         // (same routing as the event path).
+@@ -2874,16 +2989,18 @@ impl RunManager {
+             &mut self.run_state,
+             &crate::run_effects::CombatVictoryRunCtx { is_elite },
+         );
+-        // A killed SwipePower thief's card comes back through its
+-        // `SpecialCardReward` (`SwipePower.cs:50-67`), whose `OnSelect` is a
+-        // hooked `CardPileCmd.Add(_card, PileType.Deck)`
+-        // (`SpecialCardReward.cs:82-92`): on the reward screen, so after the
+-        // hooks above (Pael's Tooth's return lands first), and with the
+-        // deck-add listeners (Lucky Fysh's +15 gold). The harness auto-takes
+-        // it. One reward per stolen card, so one add each.
+-        for card in std::mem::take(&mut self.run_state.pending_swipe_returns) {
+-            self.run_state
+-                .add_card_to_deck_with_hooks(card, crate::relic_effects::AddSource::Reward);
++        // 击杀持牌的偷窃草蜢产生专属牌奖（SwipePower.cs:50–65）。普通战斗的
++        // 奖励页可逐张取回；兼容模式在原结算点自动取回，保持原有动作与随机数轨迹。
++        let interactive_room_rewards = self.run_state.reward_menu_enabled || (self.interactive_stolen_card_reward
++            && self.run_state.event_combat.is_none()
++            && self.run_state.current_room.is_none_or(|r| {
++                matches!(r.room_type, crate::runstate::RoomType::Monster | crate::runstate::RoomType::Elite)
++            }));
++        if !interactive_room_rewards {
++            for card in std::mem::take(&mut self.run_state.pending_swipe_returns) {
++                self.run_state
++                    .add_card_to_deck_with_hooks(card, crate::relic_effects::AddSource::Reward);
++            }
+         }
+         // Event→combat resume (bead `sts2-rs-ck9z6`, GH #166): if this fight
+         // was launched from an event option (`EnterCombatWithoutExitingEvent`),
+@@ -2958,7 +3075,9 @@ impl RunManager {
+                     self.populate_fixed_extra_gold_rewards();
+                 }
+                 self.populate_hook_rewards(reward_room_type, hook_relics, false);
+-                self.open_card_reward_phase();
++                if !self.open_reward_menu(true, Vec::new()) {
++                    self.open_card_reward_phase();
++                }
+                 return ActionResult::Advanced;
+             }
+             // Act-1/2 boss kill: grant the combat card reward FIRST (3
+@@ -3004,7 +3123,12 @@ impl RunManager {
+             // `do_boss_relic_pick` (relic picked) consumes this flag and
+             // calls `advance_boss_act`.
+             self.pending_boss_act_advance = true;
+-            let card_options = self.enter_card_reward_phase();
++            let card_options = if self.run_state.reward_menu_enabled {
++                self.roll_card_reward_options();
++                self.card_reward_options.clone()
++            } else {
++                self.enter_card_reward_phase()
++            };
+             self.populate_fixed_extra_gold_rewards();
+             // LavaRock's two act-1 boss relics, Wongo's three (`LavaRock.cs:38`,
+             // `WongosMysteryTicket.cs:80`).
+@@ -3015,6 +3139,9 @@ impl RunManager {
+                 None,
+                 hook_relics,
+             );
++            if self.run_state.reward_menu_enabled && !self.open_reward_menu(true, Vec::new()) {
++                self.open_card_reward_phase();
++            }
+             return ActionResult::Advanced;
+         }
+         // Normal / Elite combat win → combat rewards + CardReward.
+@@ -3085,8 +3212,13 @@ impl RunManager {
+         } else {
+             Vec::new()
+         };
+-        self.collect_extra_combat_rewards(extra_rewards);
+-        self.open_card_reward_phase();
++        let special = if self.run_state.reward_menu_enabled {
++            self.stage_extra_menu_rewards(extra_rewards)
++        } else {
++            self.collect_extra_combat_rewards(extra_rewards);
++            self.open_card_reward_phase();
++            Vec::new()
++        };
+         let mut elite_relic = None;
+         // Elite rooms append a 5th reward: C# `RewardsSet.GenerateRewardsFor`
+         // (Elite case) adds `new RelicReward(player)` LAST, whose `Populate`
+@@ -3132,6 +3264,10 @@ impl RunManager {
+                 .iter()
+                 .map(|r| (extra_reward_set_index(r), RewardSlot::Other)),
+         );
++        // 取回被偷走的牌排在金币、药水、遗物之后，普通牌奖之前；它不抽随机数。
++        if self.has_stolen_card_rewards() {
++            reward_set.extend(self.run_state.pending_swipe_returns.iter().map(|_| (4, RewardSlot::Other)));
++        }
+         // The room's `ExtraRewards` populate after the base set (Elite relic
+         // included) and before the hook additions below.
+         reward_set.extend(self.populate_fixed_extra_gold_rewards());
+@@ -3169,6 +3305,9 @@ impl RunManager {
+             elite_relic,
+             hook_relics,
+         );
++        if self.run_state.reward_menu_enabled && !self.open_reward_menu(true, special) {
++            self.open_card_reward_phase();
++        }
+         ActionResult::Advanced
+     }
+ 
+@@ -3445,7 +3584,7 @@ impl RunManager {
+         // 7371, v0.107.1). `collect_relics` is set when the set holds an
+         // auto-collected relic reward (the Elite's, passed in, or one added
+         // above).
+-        if collect_relics {
++        if collect_relics && !self.run_state.reward_menu_enabled {
+             self.run_state.drain_relic_rewards_directly();
+         }
+         added_set
+@@ -4108,7 +4247,11 @@ impl RunManager {
+     }
+ 
+     fn advance_after_card_reward(&mut self) {
+-        if !self.card_reward_options.is_empty() {
++        if !self.reward_menus.is_empty() && (self.deck_pick_pending()
++            || !self.run_state.pending_card_grants.is_empty()) {
++            return;
++        }
++        if self.has_stolen_card_rewards() || !self.card_reward_options.is_empty() {
+             return;
+         }
+         if !self.run_state.relic_rewards.is_empty() {
+@@ -4152,11 +4295,11 @@ impl RunManager {
+         // `pending_rewards` (Lost Coffer / Orrery / event card+potion
+         // grants). Potions drain into the belt; a queued card opens a
+         // fresh offering and keeps us in CardReward.
+-        if self.drain_pending_rewards() {
++        if self.open_reward_menu(false, Vec::new()) || self.drain_pending_rewards() {
+             return;
+         }
+         // Scroll Boxes: surface the pending bundle pick (pick 1 of N packs).
+-        if self.surface_pending_bundle() {
++        if self.surface_pending_bundle() || !self.reward_menus.is_empty() {
+             return;
+         }
+         // Card/relic-reward queues are now drained — a relic grant that opened
+@@ -5042,6 +5185,7 @@ impl RunManager {
+     /// drains below.
+     fn grant_batch_settled(&self) -> bool {
+         !self.run_state.has_pending_grant_choice() && self.card_reward_options.is_empty()
++            && self.reward_menus.is_empty()
+     }
+ 
+     /// Grant the next relic a multi-grant listener deferred
+@@ -5093,6 +5237,10 @@ impl RunManager {
+     /// (`grant_batch_settled` gates the deck-card drain on
+     /// `card_reward_options`).
+     fn settle_after_deck_pick(&mut self) {
++        if !self.reward_menus.is_empty() {
++            self.advance_after_card_reward();
++            return;
++        }
+         self.drain_post_pick_relic_grants_if_settled();
+         // Surface a follow-up reward only once every interactive deck pick the
+         // grant batch queued has resolved — mid-batch picks keep their own
+@@ -5211,16 +5359,15 @@ impl RunManager {
+                 .map(|(_, (deck_idx, _))| *deck_idx)
+                 .collect();
+         }
+-        let basic_only = self
+-            .run_state
+-            .pending_deck_transforms
+-            .first()
+-            .is_some_and(|t| t.basic_only);
++        let front = self.run_state.pending_deck_transforms.first();
++        let basic_only = front.is_some_and(|t| t.basic_only);
++        let limit = front.and_then(|t| t.original_deck_limit).unwrap_or(usize::MAX);
+         let rank = crate::lookup_card_rarity_rank();
+         let removable = crate::lookup_card_removable();
+         self.run_state
+             .master_deck
+             .iter()
++            .take(limit)
+             .enumerate()
+             .filter(|(_, c)| {
+                 // CardSelectCmd.cs:488 (v0.111.0 :592): `c.Type != CardType.Quest`.
+@@ -5246,6 +5393,36 @@ impl RunManager {
+             .collect()
+     }
+ 
++    /// 木雕、螺旋漩涡、人形洞穴之地共用的牌组附魔资格。
++    #[must_use]
++    pub fn event_card_can_enchant(
++        card: &crate::cards::Card,
++        version: crate::GameVersion,
++        enchantment: crate::cards::EnchantmentId,
++    ) -> bool {
++        use crate::cards::{CardTag, CardType, EnchantmentId};
++        if matches!(card.card_type, CardType::Status | CardType::Curse)
++            || card.is_quest()
++            || !card.enchantments.is_empty()
++        {
++            return false;
++        }
++        let mut live = *card;
++        live.normalize_for_version(version);
++        if crate::card_effects::card_unplayable_inst(&live) {
++            return false;
++        }
++        match enchantment {
++            EnchantmentId::PerfectFit => true,
++            EnchantmentId::Slither => !card.is_x_cost(),
++            EnchantmentId::Spiral => {
++                crate::lookup_card_rarity_rank().is_some_and(|rank| rank(card.card_id, version) == 1)
++                    && (card.has_tag(CardTag::Strike) || card.has_tag(CardTag::Defend))
++            }
++            _ => false,
++        }
++    }
++
+     /// Master-deck positions eligible for the FRONT pending interactive
+     /// enchant. Mirrors C# `EnchantmentModel.CanEnchant` (type not
+     /// Status/Curse/Quest, no existing enchantment, not Unplayable) plus
+@@ -5266,6 +5443,10 @@ impl RunManager {
+         let front = self.run_state.pending_deck_enchants.first();
+         let restriction = front.and_then(|e| e.type_restriction);
+         let secondary = front.and_then(|e| e.secondary_type);
++        use crate::cards::EnchantmentId;
++        let event_enchantment = front.map(|e| e.enchantment).filter(|id| {
++            matches!(id, EnchantmentId::PerfectFit | EnchantmentId::Spiral | EnchantmentId::Slither)
++        });
+         let allow_x_cost =
+             front.is_some_and(|e| e.enchantment != crate::cards::EnchantmentId::Slither);
+         let requires_block =
+@@ -5293,6 +5474,10 @@ impl RunManager {
+             .iter()
+             .enumerate()
+             .filter(|(_, c)| {
++                if let Some(id) = event_enchantment {
++                    return Self::event_card_can_enchant(c, version, id)
++                        && restriction.is_none_or(|t| c.card_type == t || secondary == Some(c.card_type));
++                }
+                 // Rust `CardType` has no Quest variant (Quest cards are
+                 // identified by rarity); Status/Curse covers C#'s
+                 // `(uint)(type - 4) <= 2u` exclusion for the live decks.
+@@ -5343,7 +5528,9 @@ impl RunManager {
+             }
+             card
+         };
++        let mut transformed = false;
+         if let Some(replacement) = entry.fixed_target {
++            transformed = true;
+             self.run_state.master_deck.remove(deck_idx);
+             self.run_state.add_card_to_deck_with_hooks(
+                 finish(replacement),
+@@ -5354,6 +5541,7 @@ impl RunManager {
+             if let Some(replacement) = roll(&mut self.run_state, original, entry.event_stream_roll)
+             {
+                 let replacement = finish(replacement);
++                transformed = true;
+                 self.run_state.master_deck.remove(deck_idx);
+                 self.run_state.add_card_to_deck_with_hooks(
+                     replacement,
+@@ -5361,6 +5549,14 @@ impl RunManager {
+                 );
+             }
+         }
++        if let (Some(limit), Some(next)) = (
++            entry.original_deck_limit,
++            self.run_state.pending_deck_transforms.first_mut(),
++        ) {
++            if next.original_deck_limit.is_some() {
++                next.original_deck_limit = Some(limit - usize::from(transformed));
++            }
++        }
+         // C# applies the event's follow-up damage only after the picked
+         // card transforms (WhisperingHollow.Hug: `CreatureCmd.Damage`
+         // awaits the `TransformToRandom`), so the HP change lands on the
+@@ -5700,6 +5896,10 @@ impl RunManager {
+     /// [`Self::route_after_event_rewards`]: the same drains, but the event is
+     /// still open, so the fall-through is the event's next page, not the map.
+     fn route_mid_event_rewards(&mut self) -> ActionResult {
++        if self.open_reward_menu(false, Vec::new()) {
++            self.resume_event_after_rewards = true;
++            return ActionResult::Advanced;
++        }
+         let opened_card_reward = self.drain_pending_rewards();
+         let opened_bundle = self.surface_pending_bundle();
+         if self.run_state.direct_event_relic_grant {
+@@ -5726,6 +5926,9 @@ impl RunManager {
+     /// (single-page finish) and [`Self::finish_event_combat`] (post-combat
+     /// resume), so both reach the same post-event reward routing.
+     fn route_after_event_rewards(&mut self) -> ActionResult {
++        if self.open_reward_menu(false, Vec::new()) {
++            return ActionResult::Advanced;
++        }
+         // Bead sts2-rs-5pjsc: if the event resolver queued any
+         // relic / card rewards (Neow → state.relic_rewards,
+         // TheFutureOfPotions → potion grants on a future bead, …),
+@@ -5863,7 +6066,9 @@ impl RunManager {
+             self.run_state.combat_gold_bounds_override = None;
+             return result;
+         }
+-        self.grant_event_combat_outcome(&req, clean_victory);
++        if !self.run_state.reward_menu_enabled || req.resume {
++            self.grant_event_combat_outcome(&req, clean_victory);
++        }
+         // The extra gold `exit_combat` queued for a fight that grants its
+         // room rewards outside the base set (BattlewornDummy's
+         // `RewardsCmd.OfferCustom`).
+@@ -5884,6 +6089,13 @@ impl RunManager {
+         {
+             self.populate_fixed_extra_gold_rewards();
+         }
++        if self.run_state.reward_menu_enabled && clean_victory {
++            let special = if req.resume { Vec::new() } else { self.stage_extra_menu_rewards(&req.victory_rewards) };
++            self.run_state.exit_event_room();
++            if self.open_reward_menu(true, special) {
++                return ActionResult::Advanced;
++            }
++        }
+         // Tear down the parent event (C# `SetEventFinished` inside Resume /
+         // the no-resume combat room exit). `exit_event_room` clears
+         // `current_event` + `event_state`; `event_combat` is already taken.
+@@ -6315,6 +6527,7 @@ impl RunManager {
+             }
+             self.run_state.rooms_generated = true;
+         }
++        self.run_state.filter_excluded_events();
+ 
+         // Step 6: generate first ActMap. Use the per-act map RNG
+         // stream (1-based salt `act_<i>_map`) — pass `act_index - 1`
+diff --git a/sts2-rs/crates/sts2-core/src/runstate.rs b/sts2-rs/crates/sts2-core/src/runstate.rs
+index 3e86a4a..6fc93a5 100644
+--- a/sts2-rs/crates/sts2-core/src/runstate.rs
++++ b/sts2-rs/crates/sts2-core/src/runstate.rs
+@@ -827,6 +827,8 @@ pub struct PendingDeckTransform {
+     /// via the registered [`crate::lookup_card_rarity_rank`] fn; falls
+     /// back to the whole deck when unregistered, e.g. raw-core tests).
+     pub basic_only: bool,
++    /// 批量变化时只选原牌，排除已经追加到牌组末尾的替换牌。
++    pub original_deck_limit: Option<usize>,
+     /// `Some(card)` — the C# `TransformTo<T>` fixed replacement, applied
+     /// as remove-original + append-at-tail. `None` — roll via the content
+     /// callback (NewLeaf shape).
+@@ -1745,6 +1747,8 @@ pub struct RunState {
+     /// Tooth) and through the deck-add hooks (Lucky Fysh). Filled by the
+     /// combat exit write-back, drained by
+     /// `RunManager::exit_combat_and_transition`.
++    /// 自选奖励模式独立于旧的药水替换和取回开关。
++    pub reward_menu_enabled: bool,
+     pub pending_swipe_returns: Vec<crate::cards::Card>,
+ 
+     /// Count of `NeowsBones` curses whose `Niche` ROLL (not just the card-add)
+@@ -1943,6 +1947,10 @@ pub struct RunState {
+     /// independent, golden-test safe). Bead `sts2-rs-2c0ze`.
+     pub visited_event_ids: std::collections::BTreeSet<crate::events::EventId>,
+ 
++    /// 本局正常事件池的排除项；空集合完全保留原来的抽取行为。
++    /// 固定事件注入与先古事件不受影响，Clone 按值复制此集合。
++    pub excluded_events: std::collections::BTreeSet<crate::events::EventId>,
++
+     /// Per-run snapshot of the 3-act configuration registry. Initialized
+     /// to a fresh [`crate::acts::all_acts`] (events_visited = 0 across
+     /// the board) on construction; downstream code mutates
+@@ -2242,6 +2250,7 @@ impl Default for RunState {
+             pending_post_removal_gold_loss: 0,
+             pending_post_upgrade_hp_loss: 0,
+             pending_post_pick_cards: Vec::new(),
++            reward_menu_enabled: false,
+             pending_swipe_returns: Vec::new(),
+             pending_neows_bones_curses: 0,
+             pending_post_pick_relic_grants: Vec::new(),
+@@ -2257,6 +2266,7 @@ impl Default for RunState {
+             direct_event_relic_grant: false,
+             rooms_generated: false,
+             visited_event_ids: std::collections::BTreeSet::new(),
++            excluded_events: std::collections::BTreeSet::new(),
+             // Bead `sts2-rs-4aunm`: identity ascension + no map
+             // generated yet at construction; RunManager::with_ascension
+             // and Self::generate_map populate these.
+@@ -2345,6 +2355,40 @@ pub fn engine_total_floor(game_floor: i64, act: i64) -> i64 {
+ }
+ 
+ impl RunState {
++    /// 所有幕按原顺序完成 shuffle 后调用；不读取 RNG，不生成地图或遭遇。
++    /// 游标换算为过滤后已消费前缀的长度，耗尽后的整轮也按比例换算。
++    /// generated_rooms 是正常运行的权威来源，同时更新 acts 的镜像。
++    pub fn filter_excluded_events(&mut self) {
++        if self.excluded_events.is_empty() {
++            return;
++        }
++        let allowed = |name: &&str| {
++            crate::events::EventId::from_python_name(name)
++                .is_none_or(|id| !self.excluded_events.contains(&id))
++        };
++        for (index, act) in self.acts.iter_mut().enumerate() {
++            let pool = if let Some(rooms) = self.generated_rooms.get_mut(index) {
++                &mut rooms.events_shuffled
++            } else {
++                if act.event_ids_shuffled.is_empty() {
++                    act.event_ids_shuffled = act.event_ids.to_vec();
++                }
++                &mut act.event_ids_shuffled
++            };
++            let old_len = pool.len();
++            if old_len > 0 {
++                let cursor = act.events_visited as usize;
++                let kept_prefix = pool[..cursor % old_len]
++                    .iter()
++                    .filter(|n| allowed(n))
++                    .count();
++                pool.retain(allowed);
++                act.events_visited = ((cursor / old_len) * pool.len() + kept_prefix) as u32;
++            }
++            act.event_ids_shuffled = pool.clone();
++        }
++    }
++
+     /// Construct a fresh, empty `RunState`.
+     #[must_use]
+     pub fn new() -> Self {
+diff --git a/sts2-rs/crates/sts2-py/src/run_manager.rs b/sts2-rs/crates/sts2-py/src/run_manager.rs
+index 823f2a6..e304fcd 100644
+--- a/sts2-rs/crates/sts2-py/src/run_manager.rs
++++ b/sts2-rs/crates/sts2-py/src/run_manager.rs
+@@ -162,7 +162,7 @@ impl PyRunManager {
+ #[pymethods]
+ impl PyRunManager {
+     #[new]
+-    #[pyo3(signature = (seed = 0, character = "Ironclad", deck = None, max_hp = None, string_seed = None, ascension_level = 0, neow_start = false, interactive_card_removal = None, direct_event_relic_grant = None, interactive_card_upgrade = None, interactive_card_transform = None, interactive_potion_swap = false, act1 = "roll", game_version = None, mode = None))]
++    #[pyo3(signature = (seed = 0, character = "Ironclad", deck = None, max_hp = None, string_seed = None, ascension_level = 0, neow_start = false, interactive_card_removal = None, direct_event_relic_grant = None, interactive_card_upgrade = None, interactive_card_transform = None, interactive_potion_swap = false, act1 = "roll", game_version = None, mode = None, excluded_events = None, interactive_stolen_card_reward = false, player_choices = None))]
+     // A PyO3 constructor mirroring the optional-kwarg surface; the arg list
+     // tracks the run's configurable knobs (seed forms, deck/hp overrides,
+     // neow-start, C#-faithful UI toggles) rather than a bundled options struct.
+@@ -186,6 +186,9 @@ impl PyRunManager {
+         act1: &str,
+         game_version: Option<&str>,
+         mode: Option<&str>,
++        excluded_events: Option<&Bound<'_, PyAny>>,
++        interactive_stolen_card_reward: bool,
++        player_choices: Option<bool>,
+     ) -> PyResult<Self> {
+         // GH #981: `mode` names the whole deck-decision bundle at once, so a
+         // host cannot turn on three flags and forget the fourth. It and the
+@@ -323,6 +326,9 @@ impl PyRunManager {
+         // `DiscardPotionGameAction` flow. Default off keeps the historical
+         // (and headless-oracle) silent drop. GH #252.
+         inner.run_state.interactive_potion_swap = interactive_potion_swap;
++        inner.player_choices = player_choices.unwrap_or(mode == Some("agent"));
++        inner.interactive_stolen_card_reward = interactive_stolen_card_reward;
++        inner.run_state.reward_menu_enabled = agent_mode == Some(true) && player_choices == Some(true);
+         // Grant Neow blessing relics directly (no extra Take relic/Skip
+         // confirmation), matching C#. See `RunState::direct_event_relic_grant`.
+         inner.run_state.direct_event_relic_grant = direct_event_relic_grant.unwrap_or(false);
+@@ -357,7 +363,38 @@ impl PyRunManager {
+         // run-AI arena / labeler / exporter / calibrator) calls the one shared
+         // function so they cannot diverge. See `initialize_run_setup` for the
+         // verified `up_front` read order (beads mcesz / 7e04v / jenwp).
++        // 只影响正常事件池；先古开局和 force_event/debug 固定夹具仍可注入。
++        if let Some(events) = excluded_events {
++            for event in events.try_iter()? {
++                let name: String = event?.extract()?;
++                let id = sts2_wire::graft::resolve_event_id(&name).ok_or_else(|| {
++                    PyValueError::new_err(format!("unknown excluded event id {name:?}"))
++                })?;
++                inner.run_state.excluded_events.insert(id);
++            }
++        }
+         sts2_content::run_callbacks::initialize_run_setup(&mut inner);
++        if !inner.run_state.excluded_events.is_empty() {
++            // 拒绝开局即无合法项的组合；使用克隆检查每幕，不推进真实状态或 RNG。
++            let mut probe = inner.run_state.clone();
++            for index in 0..probe.generated_rooms.len() {
++                probe.act_index = (index + 1) as u8;
++                let has_allowed = probe.generated_rooms[index]
++                    .events_shuffled
++                    .iter()
++                    .any(|name| {
++                        sts2_core::EventId::from_python_name(name).is_some_and(|id| {
++                            (sts2_content::events::dispatch::spec_for(id).is_allowed)(&probe)
++                        })
++                    });
++                if !has_allowed {
++                    return Err(PyValueError::new_err(format!(
++                        "excluded_events leaves no allowed event in act {}",
++                        index + 1
++                    )));
++                }
++            }
++        }
+         Ok(Self {
+             inner,
+             seed: effective_seed,
+@@ -1107,6 +1144,12 @@ impl PyRunManager {
+         self.inner.run_state.ascension_level
+     }
+ 
++    /// 当前卡牌稀有概率修正值；只读，不消耗随机数。
++    #[getter]
++    fn card_rarity_offset(&self) -> f32 {
++        self.inner.run_state.card_rarity_odds.current_value
++    }
++
+     /// Debug/coverage override mirroring the C# headless `set_player`
+     /// scalar subset (HP / max-HP / gold). Used by the invincible-lockstep
+     /// act-2/3 sampling driver to pin both engines to identical HP so a
+@@ -1646,12 +1689,20 @@ impl PyRunManager {
+     ///
+     /// Returns the bound event's Python class name (e.g. "LostWisp"),
+     /// or `None` when no event is active and none could be picked.
+-    fn materialize_event(&mut self) -> Option<String> {
+-        sts2_content::events::dispatch::bind_pending_event_callback(&mut self.inner.run_state);
+-        self.inner
+-            .run_state
+-            .current_event
+-            .map(|id| id.python_name().to_string())
++    fn materialize_event(&mut self) -> PyResult<Option<String>> {
++        let state = &mut self.inner.run_state;
++        if state.excluded_events.is_empty() {
++            sts2_content::events::dispatch::bind_pending_event_callback(state);
++        } else if state.current_event.is_none() {
++            let id = sts2_content::events::dispatch::pick_event(state, None).ok_or_else(|| {
++                PyRuntimeError::new_err(format!(
++                    "event exclusion: no allowed event remains in act {}",
++                    state.act_index()
++                ))
++            })?;
++            sts2_content::events::dispatch::begin_event_in_entered_room(state, id);
++        }
++        Ok(state.current_event.map(|id| id.python_name().to_string()))
+     }
+ 
+     /// Python class name of the currently-bound event (e.g.
+@@ -1874,14 +1925,15 @@ impl PyRunManager {
+         // clones, merged root-child counters, argmax-Q best action — same
+         // selection rule as the single-threaded path, deterministic in
+         // (seed, threads, sims). `threads<=1` keeps the no-thread-pool path.
+-        let chosen = py.allow_threads(move || {
++        let legacy = !self.inner.player_choices;
++        let chosen = py.allow_threads(move || sts2_core::player_choices::with_potion_target_mode(legacy, || {
+             if threads <= 1 {
+                 let mut mcts = sts2_mcts::Mcts::new(root, cfg);
+                 mcts.search()
+             } else {
+                 sts2_mcts::par_search(root, cfg, threads).best_action
+             }
+-        });
++        }));
+         crate::value_to_py(
+             py,
+             &sts2_wire::emit::run_action::combat_action_to_run_action_value(&chosen),
+@@ -2127,8 +2179,54 @@ impl PyRunManager {
+         }
+     }
+ 
++    /// 当前专属奖励的牌 ID、升级状态和附魔；无此选择时返回 None。
++    fn stolen_card_reward(&self) -> Option<(String, bool, Option<(String, i64)>)> {
++        self.inner.stolen_card_reward().map(|card| {
++            (
++                format!("{:?}", card.card_id),
++                card.upgraded,
++                emit_rm::card_enchantment(&card.enchantments),
++            )
++        })
++    }
++
++    fn treasure_relic(&self) -> Option<String> {
++        self.inner.pending_treasure_relic.map(|id| format!("{id:?}"))
++    }
++
++    /// 当前同屏奖励；编号从零开始，领取后其余编号不动。
++    fn reward_menu<'py>(&self, py: Python<'py>) -> PyResult<Option<Bound<'py, PyList>>> {
++        use serde_json::json;
++        use sts2_core::run_manager::MenuReward;
++        let Some(menu) = self.inner.reward_menu() else { return Ok(None) };
++        let card = |id: CardId, upgraded: bool, enchantments: Option<&sts2_core::cards::CardEnchantments>| {
++            let ench = enchantments.and_then(emit_rm::card_enchantment);
++            json!({"id": id.to_python_name(), "upgraded": upgraded, "enchantment": ench})
++        };
++        let rows: Vec<_> = menu.iter().enumerate().filter_map(|(slot, item)| {
++            Some(match item.as_ref()? {
++                MenuReward::Potion(kind) => json!({"slot": slot, "kind": "potion", "id": format!("{kind:?}")}),
++                MenuReward::Relic(relic) => json!({"slot": slot, "kind": "relic", "id": format!("{:?}", relic.relic_id), "wax": relic.is_wax}),
++                MenuReward::Special(cards) => json!({"slot": slot, "kind": "special", "cards": cards.iter().map(|c| card(c.card_id, c.upgraded, Some(&c.enchantments))).collect::<Vec<_>>()}),
++                MenuReward::Cards(cards) => json!({"slot": slot, "kind": "cards", "cards": cards.options.iter().enumerate().map(|(i, &id)| card(id, cards.upgraded.get(i).copied().unwrap_or(false), cards.enchantments.get(i))).collect::<Vec<_>>()}),
++                MenuReward::Remove(count) => json!({"slot": slot, "kind": "remove", "count": count}),
++            })
++        }).collect();
++        crate::value_to_pylist(py, &json!(rows)).map(Some)
++    }
++
+     fn available_actions<'py>(&self, py: Python<'py>) -> PyResult<Bound<'py, PyList>> {
+-        crate::value_to_pylist(py, &emit_rm::available_actions(&self.inner))
++        let mut actions = emit_rm::available_actions(&self.inner);
++        if self.inner.stolen_card_reward().is_some() {
++            for action in actions.as_array_mut().expect("菜单必须是列表") {
++                if action["action"] == "pick_card_reward" {
++                    *action = serde_json::json!({"action": if action["idx"].is_null() {
++                        "skip_stolen_card"
++                    } else { "reclaim_stolen_card" }});
++                }
++            }
++        }
++        crate::value_to_pylist(py, &actions)
+     }
+ 
+     fn take_action(&mut self, action: &Bound<'_, PyAny>) -> PyResult<&'static str> {
+@@ -2156,7 +2254,21 @@ impl PyRunManager {
+             let r = self.inner.resolve_combat_choice_selection(selection);
+             return Ok(result_str(&r));
+         }
+-        let act = action_from_pydict(&d)?;
++        let stolen_reward_open = self.inner.stolen_card_reward().is_some();
++        let act = match kind.as_deref() {
++            Some("reclaim_stolen_card" | "skip_stolen_card") if stolen_reward_open => {
++                RunAction::PickCardReward {
++                    idx: (kind.as_deref() == Some("reclaim_stolen_card")).then_some(0),
++                }
++            }
++            Some("reclaim_stolen_card" | "skip_stolen_card") => {
++                return Ok(result_str(&ActionResult::InvalidForPhase));
++            }
++            Some("pick_card_reward") if stolen_reward_open => {
++                return Ok(result_str(&ActionResult::InvalidForPhase));
++            }
++            _ => action_from_pydict(&d)?,
++        };
+         self.ensure_play_log_flag();
+         let r = self.inner.take_action(act);
+         Ok(result_str(&r))

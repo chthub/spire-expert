@@ -1,0 +1,94 @@
+Source: spire-expert integration changes against https://github.com/hmty-CHEN/AlphaDefect-Public
+Upstream-base: 800db3039162647bf0ad13ed379f155cc5806f5f
+License: MIT; retain upstream attribution from LICENSES/.
+Purpose: alphadefect-v111-host
+
+--- a/Sts2Headless/Bootstrap.cs
++++ b/Sts2Headless/Bootstrap.cs
+@@ -39,0 +40 @@
++        CombatBridge.Install();
+--- a/Sts2Headless/Engine/CombatSpec.cs
++++ b/Sts2Headless/Engine/CombatSpec.cs
+@@ -37,0 +38,6 @@
++    public System.Text.Json.JsonElement? History { get; set; }
++    public int? Floor { get; set; }
++    public int? RoomId { get; set; }
++    public int? NextRoomId { get; set; }
++    public string? ParentEvent { get; set; }
++    public Dictionary<string, string>? EncounterState { get; set; }
+@@ -78,2 +84,4 @@
+-        var encounter = PickEncounter(state, spec);
+-        await RunManager.Instance.EnterRoomDebug(encounter.RoomType, model: encounter.ToMutable(), showTransition: false);
++        var encounter = (EncounterModel)PickEncounter(state, spec).ToMutable();
++        if (spec.EncounterState != null) encounter.LoadCustomState(spec.EncounterState);
++        CombatBridge.PreparePractice(spec);
++        await RunManager.Instance.EnterRoomDebug(encounter.RoomType, model: encounter, showTransition: false);
+--- a/Sts2Headless/Engine/RewardsFlow.cs
++++ b/Sts2Headless/Engine/RewardsFlow.cs
+@@ -119 +119 @@
+-            attempted.Add(choice);
++            if (!StrategicBridge.ToolsEnabled || choice is not CardReward) attempted.Add(choice);
+--- a/Sts2Headless/Engine/RunSession.cs
++++ b/Sts2Headless/Engine/RunSession.cs
+@@ -376,0 +377,12 @@
++        if (StrategicBridge.ToolsEnabled && d.Kind != DecisionKind.Combat && d.Kind != DecisionKind.GameOver)
++        {
++            int originalCount = d.Choices.Count;
++            AddPotionActions(d);
++            AddPotionDiscards(d);
++            var original = d.Choices.Take(originalCount).ToList();
++            var extra = d.Choices.Skip(originalCount).Where(ch => !original.Any(old => (old.Kind, old.A, old.B, old.Key) == (ch.Kind, ch.A, ch.B, ch.Key))).DistinctBy(ch => (ch.Kind, ch.A, ch.B, ch.Key)).ToList();
++            d.Choices.Clear();
++            d.Choices.AddRange(original);
++            d.Choices.AddRange(extra);
++        }
++        if (StrategicBridge.ToolsEnabled && d.Kind == DecisionKind.Combat) AddPotionDiscards(d);
+--- a/Sts2Headless/Server.cs
++++ b/Sts2Headless/Server.cs
+@@ -72,0 +73,40 @@
++                else if (op == "copy_snapshot")
++                {
++                    int slot = req.TryGetProperty("slot", out var slotElement) ? slotElement.GetInt32() : 0;
++                    var snapshot = HeapSnapshot.Capture(new ServeState(run, decision, labels, snapshots, inCombat, lastReset, tape, detailLogged));
++                    CloneSlots.Put(slot, snapshot);
++                    reply = JsonSerializer.SerializeToUtf8Bytes(new { slot, objects = snapshot.Objects, ms = snapshot.CaptureMs });
++                }
++                else if (op == "copy_restore")
++                {
++                    int slot = req.TryGetProperty("slot", out var slotElement) ? slotElement.GetInt32() : 0;
++                    var snapshot = CloneSlots.Get(slot);
++                    snapshot.Restore();
++                    ((ServeState)snapshot.Extra[0]!).Load(ref run, ref decision, ref labels, ref snapshots, ref inCombat, ref lastReset, ref tape, ref detailLogged);
++                    reply = Observation.Build(run!, decision!, labels).Serialize();
++                }
++                else if (op == "copy_drop")
++                {
++                    CloneSlots.Clear();
++                    reply = JsonSerializer.SerializeToUtf8Bytes(new { ok = true });
++                }
++                else if (op == "cs_copy_bench") reply = CopySolverBench.Run();
++                else if (op == "cs_rollout_bench") reply = CopySolverBench.Rollout();
++                else if (op == "capture_poll") reply = CombatBridge.Poll();
++                else if (op == "native_board") reply = CombatBridge.Board(run!, decision);
++                else if (op == "strategic_public") reply = StrategicBridge.Public(run!, decision);
++                else if (op == "strategic_observation") reply = Observation.Build(run!, decision!, labels).Serialize();
++                else if (op == "strategic_checkpoint") reply = StrategicBridge.Checkpoint();
++                else if (op == "strategic_tools_enable") { StrategicBridge.ToolsEnabled = true; RewardsFlow.AutoRelics = false; decision = run!.GetDecision(); reply = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(new { ok = true }); }
++                else if (op == "strategic_tools_disable") { StrategicBridge.ToolsEnabled = false; RewardsFlow.AutoRelics = true; decision = run!.GetDecision(); reply = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(new { ok = true }); }
++                else if (op == "native_status") reply = CombatBridge.Status();
++                else if (op == "dagger_rng")
++                {
++                    reply = JsonSerializer.SerializeToUtf8Bytes(MegaCrit.Sts2.Core.Random.Rng.Chaotic.ToSerializable(), MegaCrit.Sts2.Core.Saves.JsonSerializationUtility.Options);
++                }
++                else if (op == "dagger_rng_restore")
++                {
++                    var saved = JsonSerializer.Deserialize<MegaCrit.Sts2.Core.Saves.SerializableRng>(req.GetProperty("value").GetRawText(), MegaCrit.Sts2.Core.Saves.JsonSerializationUtility.Options)!;
++                    MegaCrit.Sts2.Core.Random.Rng.Chaotic.LoadFromSerializable(saved);
++                    reply = JsonSerializer.SerializeToUtf8Bytes(new { ok = true });
++                }
+@@ -111 +151,4 @@
+-                        run = null; decision = null;   // 开局失败时不能留着已释放的旧会话
++                        run = null; decision = null;
++                        // 分支重建从空发现记录开始；全解锁仍由HeadlessRun提供。
++                        MegaCrit.Sts2.Core.Saves.SaveManager.Instance.Progress = new MegaCrit.Sts2.Core.Saves.ProgressState();
++                        StrategicBridge.ToolsEnabled = false;   // 开局失败时不能留着已释放的旧会话

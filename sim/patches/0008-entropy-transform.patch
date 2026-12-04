@@ -1,0 +1,394 @@
+Source: spire-expert integration changes against https://github.com/tfriedel/spire-mentor
+Upstream-base: 66979787682481dfd0277900e15e64e37ff57afb
+License: MIT; retain upstream attribution from LICENSES/.
+Purpose: 0008-entropy-transform
+
+diff --git a/sts2-rs/crates/sts2-content/src/cards/colorless/helpers.rs b/sts2-rs/crates/sts2-content/src/cards/colorless/helpers.rs
+index e4f7341..2a1179a 100644
+--- a/sts2-rs/crates/sts2-content/src/cards/colorless/helpers.rs
++++ b/sts2-rs/crates/sts2-content/src/cards/colorless/helpers.rs
+@@ -852,7 +852,8 @@ pub(crate) fn card_is_multiplayer_only(id: CardId) -> bool {
+ /// applies the Common/Uncommon/Rare rarity filter ONLY when the original
+ /// is not Status/Curse (`(uint)(rarity - 8) > 1u`):
+ ///
+-/// * **Status original** (e.g. a Strangler-spat SLIMED picked by
++/// * 状态稀有度的原牌先按所属牌池区分，例如心灵腐化属于衍生牌池。
++/// * **Status-pool original** (e.g. a Strangler-spat SLIMED picked by
+ ///   Entropy): pool = `StatusCardPool.GenerateAllCards()` order
+ ///   [Beckon, Burn, Dazed, Debris, FranticEscape, Infection, Slimed,
+ ///   Soot, Toxic, Void, Wound], `CanBeGeneratedInCombat` drops
+@@ -942,29 +943,13 @@ pub fn transform_card_to_random_for_hook(
+             Some(CardRarity::Quest | CardRarity::Ancient | CardRarity::Event | CardRarity::Token)
+         );
+     let pool: SmallVec<[CardSpec; 96]> = if matches!(rarity, Some(CardRarity::Status)) {
+-        use crate::cards::status_specs_generated as st;
+-        // C# `StatusCardPool.GenerateAllCards()` order; FranticEscape and
+-        // Soot override `CanBeGeneratedInCombat => false` and are dropped
+-        // by the in-combat filter. Wither does NOT override it (Wither.cs),
+-        // so it stays in the in-combat pool — omitting it dropped the list
+-        // to length 9 vs C#'s 10, so `Rng.NextItem`'s length-dependent index
+-        // selected the wrong card (Entropy transforms: sweep seeds
+-        // 2763/3842/3965/4932).
+-        [
+-            st::beckon,
+-            st::burn,
+-            st::dazed,
+-            st::debris,
+-            st::infection,
+-            st::wither,
+-            st::slimed,
+-            st::toxic,
+-            st::void,
+-            st::wound,
+-        ]
+-        .iter()
+-        .map(|f| f())
+-        .filter(|s| s.id != original_id)
++        crate::cards::spec_index::status_rarity_transform_options(
++            original_id,
++            state.game_version,
++            true,
++            crate::cards::pool_order::is_multiplayer(state),
++        )
++        .filter_map(crate::cards::spec_index::spec_for_card_id)
+         .collect()
+     } else if matches!(rarity, Some(CardRarity::Curse)) {
+         use crate::cards::status_specs_generated as st;
+diff --git a/sts2-rs/crates/sts2-content/src/cards/pool_order.rs b/sts2-rs/crates/sts2-content/src/cards/pool_order.rs
+index 4d9ced1..fcd694e 100644
+--- a/sts2-rs/crates/sts2-content/src/cards/pool_order.rs
++++ b/sts2-rs/crates/sts2-content/src/cards/pool_order.rs
+@@ -103,6 +103,15 @@ pub fn in_colorless_pool(id: CardId) -> bool {
+         || V0113_COLORLESS_POOL_ADDITIONS.contains(&id)
+ }
+ 
++/// 实际衍生牌池（不是视觉上的无色牌池），保留候选原序。
++pub(crate) fn token_pool(version: GameVersion) -> &'static [CardId] {
++    if super::v0111::is_v0111(version) {
++        generated::TOKEN_V0111
++    } else {
++        generated::TOKEN_V0107
++    }
++}
++
+ /// Whether `id` overrides C# `VisualCardPool` with a pool whose
+ /// `IsColorless` is false (#1181): an Event card that wears a character's
+ /// color (`Caltrops.cs:17`, `HelloWorld.cs:12`, …). Generated from the
+diff --git a/sts2-rs/crates/sts2-core/src/combat_loop.rs b/sts2-rs/crates/sts2-core/src/combat_loop.rs
+index 4c0374f..e88644c 100644
+--- a/sts2-rs/crates/sts2-core/src/combat_loop.rs
++++ b/sts2-rs/crates/sts2-core/src/combat_loop.rs
+@@ -1591,9 +1591,7 @@ pub(crate) fn finish_player_turn_setup(state: &mut CombatState, side_fired: bool
+     //     its OWN `Amount` Unpowered to each hittable enemy in turn, then ramp
+     //     `Amount += DamageVar(5)`; IsInstanced, so each instance fires once in
+     //     power order.
+-    //   * Entropy (`EntropyPower.cs`, isooo / 3tder): transform the first
+-    //     `Amount` hand cards (deterministic select; RNG-faithful to
+-    //     `CardCmd.TransformToRandom`). Snapshot-gated by construction.
++    //   * 熵（EntropyPower.cs:20–32）：从当前手牌中选牌变化。
+     //   * Folded `AfterPlayerTurnStart` powers — Inferno self-damage, Loop
+     //     orb-passive, SummonNextTurn, CrimsonMantle (`is_folded_after_player_turn_start_kind`,
+     //     beads r2ixj / ho3qq). The `after_side_turn_start` walk below SKIPS
+@@ -1765,7 +1763,7 @@ fn run_after_player_turn_start_cluster(
+     snapshot: smallvec::SmallVec<[crate::PowerUid; 8]>,
+     start_idx: usize,
+     resume_autoplay: Option<crate::PendingAutoplay>,
+-    side_turn_start_fired: bool,
++    mut side_turn_start_fired: bool,
+     mayhem_resume: Option<crate::PendingAutoplay>,
+ ) -> StepResult {
+     let ctx = hooks::TurnSideCtx::default();
+@@ -1866,27 +1864,53 @@ fn run_after_player_turn_start_cluster(
+                 }
+             }
+             crate::PowerKind::Entropy => {
+-                // C# selects via `CardSelectCmd.FromHand`, which returns
+-                // nothing once the combat `IsOverOrEnding`
+-                // (`CardSelectCmd.cs:822-827`, v0.107.1 `:697-702`): an
+-                // earlier turn-start power (Inferno, CrimsonMantle >
+-                // Juggernaut) that killed the last enemy leaves Entropy
+-                // with no pick and no `CombatCardSelection` draw (act23
+-                // Ironclad-2095). The walk's `is_over` break only trips
+-                // later, at `check_combat_end`.
+                 let amount = state.powers.get_by_id(uid.0).map_or(0, |p| p.amount);
+-                if amount > 0 && !combat_is_ending(state) {
+-                    let targets: smallvec::SmallVec<[crate::CardUid; 8]> = state
+-                        .player
+-                        .hand
+-                        .iter()
+-                        .take(amount as usize)
+-                        .copied()
+-                        .collect();
+-                    for t in targets {
+-                        let _ = crate::card_effects::transform_card_to_random(state, t);
++                if amount <= 0 || combat_is_ending(state) {
++                    i += 1;
++                    continue;
++                }
++                // FromHand 在检查手牌张数前就让出执行权；即使自动全选，
++                // 阵营回合开始和等离子充能球效果也先于取样。
++                side_turn_start_fired =
++                    fire_side_turn_start_on_setup_pause(state, side_turn_start_fired);
++                if combat_is_ending(state) {
++                    return setup_pause_or_combat_end(state);
++                }
++                if state.player.hand.len() <= amount as usize {
++                    let hand = state.player.hand.clone();
++                    for card_uid in hand {
++                        let _ = crate::card_effects::transform_card_to_random(state, card_uid);
+                     }
++                    i += 1;
++                    continue;
+                 }
++                let options = state
++                    .player
++                    .hand
++                    .iter()
++                    .map(|&card_uid| {
++                        let card = crate::card_by_uid(&state.cards, card_uid).expect("手牌引用有效");
++                        crate::ChoiceOption {
++                            card_id: card.card_id,
++                            upgraded: card.upgraded,
++                            card_uid: Some(card_uid),
++                            source_pile: Some(crate::cards::PileKind::Hand),
++                        }
++                    })
++                    .collect();
++                let count = amount as u8;
++                state.request_card_choice(
++                    crate::ChoiceKind::EntropyTransform, options, count, count, false,
++                );
++                state.pending_cluster_resume = Some(crate::PendingClusterResume {
++                    snapshot,
++                    idx: i,
++                    autoplay: crate::PendingAutoplay::default(),
++                    side_turn_start_fired,
++                    mayhem_phase: false,
++                    relic_start: None,
++                });
++                return setup_pause_or_combat_end(state);
+             }
+             crate::PowerKind::Tyranny => {
+                 // C# `TyrannyPower.AfterPlayerTurnStart` (TyrannyPower.cs:32-42):
+diff --git a/sts2-rs/crates/sts2-core/src/lib.rs b/sts2-rs/crates/sts2-core/src/lib.rs
+index 3a4c8aa..3ae9f11 100644
+--- a/sts2-rs/crates/sts2-core/src/lib.rs
++++ b/sts2-rs/crates/sts2-core/src/lib.rs
+@@ -158,6 +158,7 @@ pub use potions::{
+ // `sts2-content::potions::dispatch`; consumers look up via
+ // [`potion_effects::dispatch`].
+ pub mod potion_effects;
++pub mod player_choices;
+ 
+ // Bead sts2-rs-62t (P7-surf): RunState reward queue + Room / RoomType
+ // / Reward / CardReward / RelicReward PODs. Hosts the
+@@ -2596,6 +2597,8 @@ pub enum ChoiceKind {
+     /// auto-plays it — mirroring C# `CardCmd.AutoPlay` taking the `CardModel`
+     /// reference directly and replaying it regardless of pile.
+     AutoPlaySkillFromHand,
++    /// 熵：按选中顺序随机变化指定的手牌。
++    EntropyTransform,
+ }
+ 
+ impl ChoiceKind {
+@@ -2639,6 +2642,7 @@ impl ChoiceKind {
+         Self::CloneChosenCardNextTurn,
+         Self::RetainAtTurnEnd,
+         Self::AutoPlaySkillFromHand,
++        Self::EntropyTransform,
+     ];
+ 
+     /// This variant's position in [`Self::ALL`].
+@@ -2679,6 +2683,7 @@ impl ChoiceKind {
+             Self::CloneChosenCardNextTurn => 28,
+             Self::RetainAtTurnEnd => 29,
+             Self::AutoPlaySkillFromHand => 30,
++            Self::EntropyTransform => 31,
+         }
+     }
+ }
+@@ -11365,48 +11370,23 @@ fn drink_potion(
+     }) {
+         return StepResult::InvalidTarget;
+     }
+-    // Resolve a default target for targeted (`AnyEnemy`) potions
+-    // when none was supplied. `legal_actions` emits DrinkPotion
+-    // with `target: None` for every slot (per-enemy fan-out is
+-    // deferred, sts2-rs-h9u), so a targeted potion such as
+-    // FirePotion would otherwise no-op (drink_fire_potion needs a
+-    // target). The C# game resolves a null potion target to the
+-    // first alive enemy (`RunSimulator.DoUsePotion`), so mirror
+-    // that here. Self / no-target potions ignore the argument, so
+-    // defaulting it is harmless for them.
+-    let resolved_target = target.or_else(|| {
+-        state.enemy_uids.iter().enumerate().find_map(|(i, uid)| {
+-            let alive = state
+-                .creatures
+-                .iter()
+-                .any(|c| c.id == uid.0 && c.current_hp > 0);
+-            #[allow(clippy::cast_possible_truncation)]
+-            alive.then_some(i as u8)
+-        })
+-    });
+-    // Bead `sts2-rs-ybtmu`: `SurroundedPower.BeforePotionUsed` — a
+-    // single-enemy-targeted potion re-faces the surrounded player
+-    // toward its victim before the potion resolves (exposing the
+-    // OTHER KaiserCrab arm at the player's back). C# fires
+-    // `UpdateDirection(target)` with the potion's resolved enemy
+-    // target; Self / AllEnemies potions carry no single target and
+-    // never flip. We key off the potion's `AnyEnemy` target type
+-    // (not the harness-supplied explicit `target`, which
+-    // `legal_actions` emits as `None` for every slot — the
+-    // per-enemy fan-out is deferred, sts2-rs-h9u) applied to the
+-    // same `resolved_target` the effect uses, so a `VULNERABLE_POTION`
+-    // aimed at the first alive enemy flips facing exactly as C# does.
+-    let kind_peek = state.player.potions[slot];
+-    if matches!(
+-        crate::potion_effects::lookup_target_type(kind_peek),
+-        Some(crate::potions::PotionTargetType::AnyEnemy)
+-    ) {
+-        if let Some(t_slot) = resolved_target {
+-            if let Some(t_uid) = state.enemy_uids.get(t_slot as usize).copied() {
+-                crate::hooks::update_surrounded_facing(state, t_uid);
++    let resolved_target = if player_choices::targets_enemy(state.player.potions[slot]) {
++        let selected = {
++            let mut eligible = player_choices::potion_targets(state);
++            match target {
++                Some(t) => eligible.find(|&i| i == t),
++                None => eligible.next(),
+             }
++        };
++        if let Some(index) = selected {
++            crate::hooks::update_surrounded_facing(state, state.enemy_uids[index as usize]);
++        } else if target.is_some() || !state.enemy_uids.is_empty() {
++            return StepResult::InvalidTarget;
+         }
+-    }
++        selected
++    } else {
++        target.or_else(|| player_choices::potion_targets(state).next())
++    };
+     // Leaves the physical belt slot empty (C# RemovePotionInternal)
+     // so a later drop refills THIS slot, listing before later slots.
+     let kind = state.player.remove_potion_at(slot);
+@@ -11640,6 +11620,16 @@ pub(crate) fn resolve_choice_action(
+         // the engine remains crash-free.
+         return StepResult::Advanced;
+     };
++    // 熵只能选满；不能用空动作提前确认，也不能重复选同一张。
++    if pc.kind == ChoiceKind::EntropyTransform
++        && (selection.is_empty()
++            || (selection.len() == 1
++                && (usize::from(selection[0]) >= pc.options.len()
++                    || pc.picked.contains(&selection[0]))))
++    {
++        state.pending_choice = Some(pc);
++        return StepResult::PendingChoice;
++    }
+     // Bead `sts2-rs-sopgf`: SEQUENTIAL multi-pick accumulation. Only a
+     // single-index incremental pick on a `max_select > 1` choice re-opens; a
+     // full set (len >= 2) is atomic for back-compat, and the single-pick /
+@@ -11845,8 +11835,28 @@ fn resolve_choice_atomic(
+     selection: &[u8],
+     flush_played: bool,
+ ) -> StepResult {
++    // 一次提交多张牌的回放接口也必须选满，并保持已确认的顺序。
++    if pc.kind == ChoiceKind::EntropyTransform
++        && (selection.len() != usize::from(pc.max_select)
++            || !selection.starts_with(&pc.picked)
++            || !selection.iter().enumerate().all(|(i, pick)| {
++                usize::from(*pick) < pc.options.len() && !selection[..i].contains(pick)
++            }))
++    {
++        state.pending_choice = Some(pc);
++        return StepResult::PendingChoice;
++    }
+     match pc.kind {
+         ChoiceKind::PutBack => resolve_putback_choice(state, &pc, selection),
++        ChoiceKind::EntropyTransform => {
++            for &index in selection {
++                if let Some(uid) = pc.options[usize::from(index)].card_uid {
++                    if state.player.hand.contains(&uid) {
++                        let _ = crate::card_effects::transform_card_to_random(state, uid);
++                    }
++                }
++            }
++        }
+                 ChoiceKind::AddGeneratedToHand => {
+                     resolve_add_generated_choice(state, &pc, selection, false, false);
+                 }
+@@ -16625,12 +16635,7 @@ pub fn legal_actions(state: &CombatState) -> SmallVec<[Action; 16]> {
+ 
+     push_card_play_actions(state, &mut out);
+ 
+-    // Potions. Bead sts2-rs-13q (P7-6) emits Action::DrinkPotion per
+-    // occupied slot in `state.player.potions`, gated by the per-potion
+-    // `character_lock` predicate. Targeted-potion predicate (per-enemy
+-    // fan-out for `AnyEnemy` potions like FirePotion) is deferred to
+-    // P7-8 / `sts2-rs-h9u`; for now every action is emitted with
+-    // `target: None` and the dispatcher resolves targets internally.
++    // 药水按槽位和目标分别列为原子动作。
+     // A joint search's teammate plays their cards only, as `play_teammates`
+     // does.
+     let potions = if state.coop.joint_acting.is_some() {
+@@ -16658,24 +16663,20 @@ pub fn legal_actions(state: &CombatState) -> SmallVec<[Action; 16]> {
+         if kind.is_automatic() {
+             continue;
+         }
+-        // An `AnyEnemy` potion needs a living enemy to aim at: with the only
+-        // enemy a mid-revive corpse (Adaptable), the game has nothing to
+-        // click, and C#'s `UsePotionAction` with no target is cancelled
+-        // without drinking (loadout Regent 1078 v0.111.0: Rust drank
+-        // Powdered Demise and Reptile Trinket fired).
+-        if !any_enemy_alive
+-            && matches!(
+-                crate::potion_effects::lookup_target_type(*kind),
+-                Some(crate::potions::PotionTargetType::AnyEnemy)
+-            )
+-        {
+-            continue;
++        if player_choices::targets_enemy(*kind) {
++            if !player_choices::legacy_potion_targets() {
++                out.extend(player_choices::potion_targets(state).map(|target| Action::DrinkPotion {
++                    potion_slot: slot as u8,
++                    target: Some(target),
++                }));
++                continue;
++            }
++            if !any_enemy_alive {
++                continue;
++            }
+         }
+         #[allow(clippy::cast_possible_truncation)]
+-        out.push(Action::DrinkPotion {
+-            potion_slot: slot as u8,
+-            target: None,
+-        });
++        out.push(Action::DrinkPotion { potion_slot: slot as u8, target: None });
+         // Co-op: an `AnyPlayer` potion can go to a living teammate instead.
+         for ally in crate::coop::potion_throw_targets(state, *kind) {
+             #[allow(clippy::cast_possible_truncation)]
+diff --git a/sts2-rs/crates/sts2-core/src/parity.rs b/sts2-rs/crates/sts2-core/src/parity.rs
+index 7ea0a95..2058025 100644
+--- a/sts2-rs/crates/sts2-core/src/parity.rs
++++ b/sts2-rs/crates/sts2-core/src/parity.rs
+@@ -296,6 +296,7 @@ pub fn pending_choice_to_bridge_value(pc: &PendingChoice, cards: &[Card]) -> Val
+         crate::ChoiceKind::AddFromDiscardFree => "add_from_discard_free",
+         crate::ChoiceKind::DiscardFromHand => "discard_from_hand",
+         crate::ChoiceKind::ExhaustFromHand => "exhaust_from_hand",
++        crate::ChoiceKind::EntropyTransform => "entropy_transform",
+         crate::ChoiceKind::DiscardFromHandAndDraw => "discard_from_hand_and_draw",
+         crate::ChoiceKind::MakeFreeInHand => "make_free_in_hand",
+         crate::ChoiceKind::MonsterCurseSelect => "monster_curse_select",
+diff --git a/sts2-rs/crates/sts2-wire/src/emit/names.rs b/sts2-rs/crates/sts2-wire/src/emit/names.rs
+index d18d62a..b16568f 100644
+--- a/sts2-rs/crates/sts2-wire/src/emit/names.rs
++++ b/sts2-rs/crates/sts2-wire/src/emit/names.rs
+@@ -123,6 +123,7 @@ pub const fn choice_kind_python_name(k: ChoiceKind) -> &'static str {
+         ChoiceKind::AddFromDiscardFree => "add_from_discard_free",
+         ChoiceKind::DiscardFromHand => "discard_from_hand",
+         ChoiceKind::ExhaustFromHand => "exhaust_from_hand",
++        ChoiceKind::EntropyTransform => "entropy_transform",
+         ChoiceKind::DiscardFromHandAndDraw => "discard_from_hand_and_draw",
+         ChoiceKind::MakeFreeInHand => "make_free_in_hand",
+         ChoiceKind::MonsterCurseSelect => "monster_curse_select",

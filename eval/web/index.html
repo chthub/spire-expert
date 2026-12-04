@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Qwen 真实整局日志的只读聊天阅读器。模型负责战略决策，战斗由 MCTS 执行。">
+  <title>尖塔对局 · 历史日志</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#conversation">跳到对局记录</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="历史对局">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">♜</span><div><strong>尖塔对局</strong><span>LLM 战略 · 真实日志</span></div></div>
+      <div class="sidebar-heading"><h2>历史对局</h2><span class="count-pill" id="run-count">—</span></div>
+      <p class="sidebar-hint" id="run-hint">正在读取已有对局…</p>
+      <nav class="run-list" id="run-list" aria-label="选择一局历史记录" aria-busy="true"></nav>
+      <div class="sidebar-footer"><span class="readonly-dot" aria-hidden="true"></span>仅查看本地历史记录<br><span>不会创建对局或发送模型请求</span></div>
+    </aside>
+    <div class="sidebar-scrim" id="sidebar-scrim" hidden></div>
+    <main class="main">
+      <header class="topbar">
+        <div class="topbar-left"><button class="icon-button mobile-menu" id="menu-toggle" aria-label="打开对局列表" aria-controls="sidebar" aria-expanded="false">☰</button><span class="eyebrow">对局阅读器</span><span class="header-divider" aria-hidden="true">/</span><span id="header-run">历史记录</span></div>
+        <span class="readonly-badge"><span class="readonly-dot" aria-hidden="true"></span>历史只读</span>
+      </header>
+      <section class="overview" aria-labelledby="run-title">
+        <div class="overview-heading"><div><div class="model-label" id="model-label">Qwen · 战略决策回放</div><h1 id="run-title">读取历史对局</h1><p class="overview-description" id="run-description">局面、模型回复与实际执行，按原始时间顺序呈现。</p></div><span class="status-badge" id="run-status" hidden></span></div>
+        <div class="metrics" id="metrics" aria-label="本局概况"></div>
+        <p class="dataset-notice" id="dataset-notice" hidden></p>
+      </section>
+      <section class="toolbar" aria-label="搜索与决策导航">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="搜索本局理由、牌名或动作…" autocomplete="off" aria-label="搜索当前对局的理由、牌名或动作" disabled><kbd aria-hidden="true">/</kbd></label>
+        <div class="decision-nav"><span id="decision-position" role="status" aria-live="polite">— / —</span><button class="icon-button" id="previous-decision" aria-label="上一个决策" title="上一个决策" disabled>↑</button><button class="icon-button" id="next-decision" aria-label="下一个决策" title="下一个决策" disabled>↓</button></div>
+      </section>
+      <p class="search-summary" id="search-summary" role="status" hidden></p>
+      <div class="timeline-key"><span><i class="key-dot input-dot"></i>局面输入</span><span><i class="key-dot model-dot"></i>模型回复</span><span><i class="key-dot execution-dot"></i>实际执行</span></div>
+      <section class="system-context" id="system-context" aria-label="固定系统提示" hidden></section>
+      <div class="conversation" id="conversation" tabindex="-1" aria-label="按时间排列的对局记录" aria-busy="true"></div>
+      <footer class="page-footer"><strong>历史只读</strong><span>模型只做战略决策，战斗由 MCTS 执行。界面按钮仅筛选、导航与展开已有记录，不会发送给模型。</span></footer>
+    </main>
+  </div>
+</body>
+</html>

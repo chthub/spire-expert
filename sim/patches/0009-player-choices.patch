@@ -1,0 +1,370 @@
+Source: spire-expert integration changes against https://github.com/tfriedel/spire-mentor
+Upstream-base: 66979787682481dfd0277900e15e64e37ff57afb
+License: MIT; retain upstream attribution from LICENSES/.
+Purpose: 0009-player-choices
+
+diff --git a/sts2-rs/crates/sts2-core/src/player_choices.rs b/sts2-rs/crates/sts2-core/src/player_choices.rs
+new file mode 100644
+index 0000000..4ff0d5d
+--- /dev/null
++++ b/sts2-rs/crates/sts2-core/src/player_choices.rs
+@@ -0,0 +1,42 @@
++//! 药水目标枚举及冻结协议兼容范围。
++use std::cell::Cell;
++
++use crate::potions::{PotionKind, PotionTargetType};
++use crate::{CombatState, creature_by_id, potion_effects::lookup_target_type};
++
++thread_local! {
++    static LEGACY: Cell<bool> = const { Cell::new(false) };
++}
++
++pub fn legacy_potion_targets() -> bool {
++    LEGACY.get()
++}
++
++/// 只影响当次枚举或搜索，不改变局面；并行搜索显式传给各工作线程。
++pub fn with_potion_target_mode<T>(legacy: bool, work: impl FnOnce() -> T) -> T {
++    struct Restore(bool);
++    impl Drop for Restore {
++        fn drop(&mut self) {
++            LEGACY.set(self.0);
++        }
++    }
++    let _restore = Restore(LEGACY.replace(legacy));
++    work()
++}
++
++pub(crate) fn targets_enemy(kind: PotionKind) -> bool {
++    lookup_target_type(kind) == Some(PotionTargetType::AnyEnemy)
++}
++
++pub(crate) fn potion_targets(state: &CombatState) -> impl Iterator<Item = u8> + '_ {
++    state
++        .enemy_uids
++        .iter()
++        .enumerate()
++        .filter_map(|(index, uid)| {
++            let index = u8::try_from(index).ok()?;
++            creature_by_id(&state.creatures, uid.0)
++                .is_some_and(|enemy| enemy.current_hp > 0)
++                .then_some(index)
++        })
++}
+diff --git a/sts2-rs/crates/sts2-core/src/run_manager/player_choices.rs b/sts2-rs/crates/sts2-core/src/run_manager/player_choices.rs
+new file mode 100644
+index 0000000..0758fbd
+--- /dev/null
++++ b/sts2-rs/crates/sts2-core/src/run_manager/player_choices.rs
+@@ -0,0 +1,118 @@
++//! 整局药水栏的可选动作。补充动作不会推进当前页面。
++use super::{ActionResult, Phase, RunAction, RunManager};
++use crate::{CombatPhase, events::EventId, potions::PotionKind};
++
++impl RunManager {
++    fn may_change_belt(&self) -> bool {
++        if !self.player_choices || self.phase == Phase::RunOver {
++            return false;
++        }
++        if self.phase == Phase::Combat {
++            return self.combat.as_ref().is_some_and(|combat| {
++                !combat.is_over
++                    && combat.phase == CombatPhase::PlayerPlayPhase
++                    && combat.pending_choice.is_none()
++            });
++        }
++        self.run_state.current_hp > 0
++            && !((self.phase == Phase::Event || self.resume_event_after_rewards)
++                && matches!(
++                    self.run_state.current_event,
++                    Some(
++                        EventId::RanwidTheElder
++                            | EventId::StoneOfAllTime
++                            | EventId::TheFutureOfPotions
++                    )
++                ))
++    }
++
++    fn can_use_outside_combat(&self, kind: PotionKind) -> bool {
++        match kind {
++            PotionKind::BloodPotion | PotionKind::FruitJuice | PotionKind::Ambergris => true,
++            PotionKind::EntropicBrew => self.callbacks.roll_brew_potion_kind.is_some(),
++            // 整局商店合并柜台和货架；假商人用原事件动作结算。
++            PotionKind::FoulPotion => self.phase == Phase::Shop,
++            _ => false,
++        }
++    }
++
++    pub(super) fn supplemental_potion_actions(&self) -> Vec<RunAction> {
++        if !self.may_change_belt() {
++            return Vec::new();
++        }
++        if self.phase == Phase::Combat {
++            let n = self.combat.as_ref().map_or(0, |c| c.player.potions.len());
++            return (0..n)
++                .map(|potion_slot| RunAction::DiscardPotion { potion_slot })
++                .collect();
++        }
++        let mut actions = Vec::new();
++        for (potion_slot, &kind) in self.run_state.potions.iter().enumerate() {
++            if self.can_use_outside_combat(kind) {
++                actions.push(RunAction::UsePotionOutsideCombat { potion_slot });
++            }
++            actions.push(RunAction::DiscardPotion { potion_slot });
++        }
++        actions
++    }
++
++    pub(super) fn take_supplemental_potion_action(&mut self, action: RunAction) -> ActionResult {
++        if !self.supplemental_potion_actions().contains(&action) {
++            return ActionResult::InvalidForPhase;
++        }
++        match action {
++            RunAction::DiscardPotion { potion_slot } => {
++                if self.phase == Phase::Combat {
++                    let combat = self.combat.as_mut().expect("战斗页必须有战斗状态");
++                    combat.player.remove_potion_at(potion_slot);
++                    // 丢弃只触发腰带扣，不触发爬虫饰品等使用钩子。
++                    if combat.player.potions.is_empty() {
++                        if let Some(relic) = combat.relics.iter_mut().find(|r| {
++                            !r.is_melted && r.kind == crate::RelicKind::BeltBuckle && r.counter == 0
++                        }) {
++                            relic.counter = 1;
++                            if let Some(uid) = combat.player.creature_uid {
++                                crate::card_effects::apply_power_to_creature(
++                                    combat,
++                                    uid,
++                                    crate::PowerKind::Dexterity,
++                                    crate::BELT_BUCKLE_DEXTERITY,
++                                );
++                            }
++                        }
++                    }
++                } else {
++                    self.run_state.remove_potion_from_belt(potion_slot);
++                }
++            }
++            RunAction::UsePotionOutsideCombat { potion_slot } => {
++                let kind = self.run_state.remove_potion_from_belt(potion_slot);
++                let rs = &mut self.run_state;
++                match kind {
++                    PotionKind::BloodPotion => {
++                        rs.heal(rs.max_hp / 5);
++                    }
++                    PotionKind::Ambergris => {
++                        rs.heal(rs.max_hp / 2);
++                    }
++                    PotionKind::FruitJuice => rs.gain_max_hp(5),
++                    PotionKind::FoulPotion => rs.gain_gold(100),
++                    PotionKind::EntropicBrew => {
++                        let roll = self
++                            .callbacks
++                            .roll_brew_potion_kind
++                            .expect("只在已注册时可用");
++                        while rs.potions.len() < rs.max_potion_slots.max(0) as usize {
++                            if !roll(rs).is_some_and(|kind| rs.claim_direct_potion(kind)) {
++                                break;
++                            }
++                        }
++                    }
++                    _ => unreachable!("不在战斗外用药菜单中"),
++                }
++            }
++            _ => unreachable!("不是药水栏补充动作"),
++        }
++        ActionResult::Advanced
++    }
++}
+diff --git a/sts2-rs/crates/sts2-mcts/src/lib.rs b/sts2-rs/crates/sts2-mcts/src/lib.rs
+index 978905d..77bcd76 100644
+--- a/sts2-rs/crates/sts2-mcts/src/lib.rs
++++ b/sts2-rs/crates/sts2-mcts/src/lib.rs
+@@ -7966,6 +7966,7 @@ where
+     let base = total / workers;
+     let extra = total % workers;
+ 
++    let legacy = sts2_core::player_choices::legacy_potion_targets();
+     let per_worker: Vec<(Vec<RootOutcome>, Option<Action>)> = (0..workers)
+         .into_par_iter()
+         .map(|w| {
+@@ -7978,12 +7979,14 @@ where
+             // distinct workers re-sample identical determinizations.
+             cfg.seed = splitmix64_seed(config.seed, u64::from(w));
+             cfg.max_simulations = sims;
+-            let mut m = Mcts::with_policy(root_state.clone(), cfg, policy.clone())
+-                .with_leaf_eval(leaf_eval.clone());
+-            if sims > 0 {
+-                let _ = m.search();
+-            }
+-            (m.root_outcomes(), m.root_proven_win_action())
++            sts2_core::player_choices::with_potion_target_mode(legacy, || {
++                let mut m = Mcts::with_policy(root_state.clone(), cfg, policy.clone())
++                    .with_leaf_eval(leaf_eval.clone());
++                if sims > 0 {
++                    let _ = m.search();
++                }
++                (m.root_outcomes(), m.root_proven_win_action())
++            })
+         })
+         .collect();
+ 
+diff --git a/sts2-rs/crates/sts2-py/src/lib.rs b/sts2-rs/crates/sts2-py/src/lib.rs
+index de1dccf..c037ffb 100644
+--- a/sts2-rs/crates/sts2-py/src/lib.rs
++++ b/sts2-rs/crates/sts2-py/src/lib.rs
+@@ -4191,6 +4191,7 @@ pub(crate) fn action_score_pydict<'py>(
+     dominance_pruning = false,
+     win_hp_carry = None,
+     win_potion_carry = None,
++    legacy_potion_targets = false,
+ ))]
+ #[allow(clippy::too_many_arguments)]
+ fn mcts_recommend<'py>(
+@@ -4212,6 +4213,7 @@ fn mcts_recommend<'py>(
+     dominance_pruning: bool,
+     win_hp_carry: Option<f32>,
+     win_potion_carry: Option<f32>,
++    legacy_potion_targets: bool,
+ ) -> PyResult<Bound<'py, PyDict>> {
+     // The search config, the ranking and the dict shape all live in
+     // `sts2_wire::emit::mcts` — the same code the browser workbench runs, so
+@@ -4274,7 +4276,9 @@ fn mcts_recommend<'py>(
+     // All MCTS work happens off-GIL so concurrent Python threads can
+     // actually parallelize.
+     let out = py.allow_threads(move || {
+-        sts2_wire::emit::mcts::recommend_value(&root_state, &params, intent_damage_known)
++        sts2_core::player_choices::with_potion_target_mode(legacy_potion_targets, || {
++            sts2_wire::emit::mcts::recommend_value(&root_state, &params, intent_damage_known)
++        })
+     });
+     crate::value_to_pydict(py, &out)
+ }
+diff --git a/sts2-rs/crates/sts2-runai/src/arena.rs b/sts2-rs/crates/sts2-runai/src/arena.rs
+index b1c6b66..30a536e 100644
+--- a/sts2-rs/crates/sts2-runai/src/arena.rs
++++ b/sts2-rs/crates/sts2-runai/src/arena.rs
+@@ -494,6 +494,8 @@ pub fn run_action_variant_name(action: &RunAction) -> &'static str {
+         RunAction::SmithCard { .. } => "SmithCard",
+         RunAction::EventChoice { .. } => "EventChoice",
+         RunAction::CollectTreasure => "CollectTreasure",
++        RunAction::DiscardPotion { .. } => "DiscardPotion",
++        RunAction::UsePotionOutsideCombat { .. } => "UsePotionOutsideCombat",
+         RunAction::SacrificeCardReward => "SacrificeCardReward",
+         RunAction::RemoveDeckCard { .. } => "RemoveDeckCard",
+         RunAction::UpgradeDeckCard { .. } => "UpgradeDeckCard",
+diff --git a/sts2-rs/crates/sts2-runai/src/ppo/policy.rs b/sts2-rs/crates/sts2-runai/src/ppo/policy.rs
+index 2a235b5..8c1c7bb 100644
+--- a/sts2-rs/crates/sts2-runai/src/ppo/policy.rs
++++ b/sts2-rs/crates/sts2-runai/src/ppo/policy.rs
+@@ -153,22 +153,17 @@ pub fn classify_surface(phase: Phase, actions: &[RunAction]) -> Option<&'static
+ /// unfiltered `actions`, matching Python's `masked or actions`).
+ #[cfg(feature = "ppo")]
+ pub fn mask_rejectable(rm: &RunManager, phase: Phase, actions: &[RunAction]) -> Vec<RunAction> {
+-    if phase != Phase::Shop {
+-        return actions.to_vec();
++    let mut kept: Vec<_> = actions.iter().copied().filter(|a| {
++        !matches!(a, RunAction::DiscardPotion { .. } | RunAction::UsePotionOutsideCombat { .. })
++    }).collect();
++    if phase == Phase::Treasure && rm.pending_treasure_relic.is_some() {
++        kept.retain(|a| *a == RunAction::PickRelicReward);
+     }
+-    if rm.run_state.potions.len() < rm.run_state.max_potion_slots as usize {
+-        return actions.to_vec();
+-    }
+-    let masked: Vec<RunAction> = actions
+-        .iter()
+-        .copied()
+-        .filter(|a| !matches!(a, RunAction::ShopBuyPotion { .. }))
+-        .collect();
+-    if masked.is_empty() {
+-        actions.to_vec()
+-    } else {
+-        masked
++    if phase == Phase::Shop && rm.run_state.potions.len() >= rm.run_state.max_potion_slots as usize {
++        let masked: Vec<_> = kept.iter().copied().filter(|a| !matches!(a, RunAction::ShopBuyPotion { .. })).collect();
++        if !masked.is_empty() { return masked; }
+     }
++    kept
+ }
+ 
+ /// `single_boss_for_act` mirror (`sts2-py::run_manager.rs` ~:138): Act 1
+@@ -1286,6 +1281,9 @@ impl RunPolicy for PpoPolicy {
+         // (`STS2_RUNAI_POTION_SWAP=0`, `arena::run_cell`) and only compare
+         // arms once a campaign has run with the flag on.
+         let masked = mask_rejectable(rm, phase, actions);
++        if masked.is_empty() {
++            return None;
++        }
+         if masked.len() == 1 {
+             // Single-remaining-candidate auto-take: no inference, per
+             // env.py::_advance's `len(actions) == 1` branch.
+diff --git a/sts2-rs/crates/sts2-wire/src/emit/run_action.rs b/sts2-rs/crates/sts2-wire/src/emit/run_action.rs
+index 3347c16..355863f 100644
+--- a/sts2-rs/crates/sts2-wire/src/emit/run_action.rs
++++ b/sts2-rs/crates/sts2-wire/src/emit/run_action.rs
+@@ -32,6 +32,22 @@ pub fn run_action_to_value(a: &RunAction) -> Value {
+             set(&mut d, "action", "pick_card_reward");
+             set(&mut d, "idx", *idx);
+         }
++        RunAction::ClaimReward { slot, idx } => {
++            set(&mut d, "action", "claim_reward");
++            set(&mut d, "slot", *slot);
++            set(&mut d, "idx", *idx);
++        }
++        RunAction::SkipReward { slot } => {
++            set(&mut d, "action", "skip_reward");
++            set(&mut d, "slot", *slot);
++        }
++        RunAction::SacrificeReward { slot } => {
++            set(&mut d, "action", "sacrifice_reward");
++            set(&mut d, "slot", *slot);
++        }
++        RunAction::LeaveRewards => {
++            set(&mut d, "action", "leave_rewards");
++        }
+         RunAction::PickRelicReward => {
+             set(&mut d, "action", "pick_relic_reward");
+         }
+@@ -96,6 +112,10 @@ pub fn run_action_to_value(a: &RunAction) -> Value {
+             set(&mut d, "action", "event_choice");
+             set(&mut d, "idx", *idx);
+         }
++        RunAction::DiscardPotion { potion_slot } | RunAction::UsePotionOutsideCombat { potion_slot } => {
++            set(&mut d, "action", if matches!(a, RunAction::DiscardPotion { .. }) { "discard_potion" } else { "use_potion" });
++            set(&mut d, "potion_slot", *potion_slot);
++        }
+         RunAction::CollectTreasure => {
+             set(&mut d, "action", "collect_treasure");
+         }
+@@ -198,6 +218,10 @@ pub fn run_action_from_value(v: &Value) -> Result<RunAction, EmitError> {
+         "pick_card_reward" => RunAction::PickCardReward {
+             idx: opt_usize(d, "idx")?,
+         },
++        "claim_reward" => RunAction::ClaimReward { slot: req_usize(d, "slot")?, idx: opt_usize(d, "idx")? },
++        "skip_reward" => RunAction::SkipReward { slot: req_usize(d, "slot")? },
++        "sacrifice_reward" => RunAction::SacrificeReward { slot: req_usize(d, "slot")? },
++        "leave_rewards" => RunAction::LeaveRewards,
+         "pick_relic_reward" => RunAction::PickRelicReward,
+         "skip_relic" => RunAction::SkipRelic,
+         "pick_boss_relic" => RunAction::PickBossRelic {
+@@ -264,6 +288,8 @@ pub fn run_action_from_value(v: &Value) -> Result<RunAction, EmitError> {
+         // Drink a held potion in combat (workbench `use_potion`). `target`
+         // is an optional enemy index for `AnyEnemy` potions; self/no-target
+         // potions ignore it.
++        "discard_potion" => RunAction::DiscardPotion { potion_slot: req_usize(d, "potion_slot")? },
++        "use_potion" => RunAction::UsePotionOutsideCombat { potion_slot: req_usize(d, "potion_slot")? },
+         "drink_potion" => RunAction::DrinkPotion {
+             potion_slot: req_usize(d, "potion_slot")?,
+             target: opt_u32(d, "target_index")?,
+@@ -348,6 +374,11 @@ mod tests {
+             RunAction::EndTurn,
+             RunAction::PickCardReward { idx: Some(2) },
+             RunAction::PickCardReward { idx: None },
++            RunAction::ClaimReward { slot: 2, idx: Some(1) },
++            RunAction::ClaimReward { slot: 3, idx: None },
++            RunAction::SkipReward { slot: 2 },
++            RunAction::SacrificeReward { slot: 3 },
++            RunAction::LeaveRewards,
+             RunAction::PickRelicReward,
+             RunAction::SkipRelic,
+             RunAction::PickBossRelic { idx: 1 },

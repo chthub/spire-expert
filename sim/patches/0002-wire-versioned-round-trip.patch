@@ -1,0 +1,319 @@
+Source: spire-expert integration changes against https://github.com/tfriedel/spire-mentor
+Upstream-base: 66979787682481dfd0277900e15e64e37ff57afb
+License: MIT; retain upstream attribution from LICENSES/.
+Purpose: 0002-wire-versioned-round-trip
+
+diff --git a/sts2-rs/crates/sts2-wire/src/emit/combat.rs b/sts2-rs/crates/sts2-wire/src/emit/combat.rs
+index aa7f1d9..76c78e2 100644
+--- a/sts2-rs/crates/sts2-wire/src/emit/combat.rs
++++ b/sts2-rs/crates/sts2-wire/src/emit/combat.rs
+@@ -764,6 +764,14 @@ pub fn combat_state_to_value(state: &CombatState) -> Result<Value, EmitError> {
+     set(&mut d, "phase", phase_str);
+     set(&mut d, "round", i32::from(state.round));
+     set(&mut d, "side", side_to_str(state.side));
++    // 暴露熵选择的公开进度；此输出不用于重建暂停中的战斗。
++    if let Some(pc) = state
++        .pending_choice
++        .as_ref()
++        .filter(|pc| pc.kind == sts2_core::ChoiceKind::EntropyTransform)
++    {
++        d.insert("pending_choice".to_owned(), pending_choice_to_value(pc, state));
++    }
+     set(&mut d, "is_elite", state.is_elite);
+     // Only off their defaults, so a fight's wire without them is unchanged.
+     if state.act_index != 1 {
+@@ -930,6 +938,19 @@ pub fn combat_state_to_value(state: &CombatState) -> Result<Value, EmitError> {
+             play_buckets_wire(&state.player.cards_played_this_turn),
+         );
+     }
++    // Combat-wide counters (sts2-llm patch 0002), emitted only when non-zero
++    // so a fresh combat keeps the historical shape: Murder reads the draws,
++    // Gold Axe the plays.
++    if state.cards_drawn > 0 {
++        set(&mut player, "cards_drawn_this_combat", u32::from(state.cards_drawn));
++    }
++    if state.combat_log.player_card_plays_this_combat > 0 {
++        set(
++            &mut player,
++            "card_plays_this_combat",
++            state.combat_log.player_card_plays_this_combat,
++        );
++    }
+     // ChainsOfBinding's once-per-turn Bound gate — same rationale as the
+     // buckets above: dropping it re-opens vetoed plays on round-trip.
+     if state.combat_log.chains_bound_card_played_this_turn {
+@@ -1612,6 +1633,12 @@ pub fn pending_choice_to_value(pc: &PendingChoice, state: &CombatState) -> Value
+     set(&mut d, "min_select", pc.min_select);
+     set(&mut d, "max_select", pc.max_select);
+     set(&mut d, "can_skip", pc.can_skip);
++    if pc.kind == sts2_core::ChoiceKind::EntropyTransform {
++        d.insert(
++            "picked".to_owned(),
++            Value::Array(pc.picked.iter().copied().map(Value::from).collect()),
++        );
++    }
+     Value::Object(d)
+ }
+ 
+diff --git a/sts2-rs/crates/sts2-wire/src/state_dict.rs b/sts2-rs/crates/sts2-wire/src/state_dict.rs
+index 03778e2..e830a29 100644
+--- a/sts2-rs/crates/sts2-wire/src/state_dict.rs
++++ b/sts2-rs/crates/sts2-wire/src/state_dict.rs
+@@ -387,6 +387,13 @@ pub struct ParsedPlayer {
+     pub stars: Option<i32>,
+     pub osty: Option<ParsedOsty>,
+     pub cards_played_this_turn: Option<[u32; 6]>,
++    /// Cards the player drew this combat (`CombatState::cards_drawn`; Murder
++    /// scales on it). Optional wire field (sts2-llm patch 0002); absent → 0.
++    pub cards_drawn_this_combat: Option<u16>,
++    /// Card plays this combat (`CombatLog::player_card_plays_this_combat`;
++    /// Gold Axe scales on it). Optional wire field (sts2-llm patch 0002);
++    /// absent → 0.
++    pub card_plays_this_combat: Option<u32>,
+     /// Run gold. Optional — older producers omit it. Gates in-combat relic
+     /// hooks (SealOfGold spends 5 gold for +1 energy at every player turn
+     /// start); rebuilt without it the hook could never fire — 90 of the 178
+@@ -1570,6 +1577,20 @@ fn parse_player<V: WireValue>(d: &V) -> WireResult<ParsedPlayer> {
+     // (rung-3 stall vs Ceremonial Beast, 2026-07-12). Absent → zeros, so
+     // wire producers that don't track it (bridge) stay valid.
+     let cards_played_this_turn = parse_play_buckets(d, "$.player")?;
++    // Combat-wide counters (sts2-llm patch 0002): Murder / Gold Axe read
++    // them, and a rebuild that zeroes them under-deals both cards.
++    let cards_drawn_this_combat = match extract_optional(d, "cards_drawn_this_combat") {
++        Some(_) => Some(
++            u16::try_from(extract_u32(d, "$.player", "cards_drawn_this_combat")?).map_err(
++                |_| schema_err("$.player.cards_drawn_this_combat", "out of range"),
++            )?,
++        ),
++        None => None,
++    };
++    let card_plays_this_combat = match extract_optional(d, "card_plays_this_combat") {
++        Some(_) => Some(extract_u32(d, "$.player", "card_plays_this_combat")?),
++        None => None,
++    };
+ 
+     let bound_card_played_this_turn = match extract_optional(d, "bound_card_played_this_turn") {
+         Some(v) => v.as_bool().ok_or_else(|| {
+@@ -1616,6 +1637,8 @@ fn parse_player<V: WireValue>(d: &V) -> WireResult<ParsedPlayer> {
+         stars,
+         osty,
+         cards_played_this_turn,
++        cards_drawn_this_combat,
++        card_plays_this_combat,
+         gold,
+         bound_card_played_this_turn,
+         hp_lost_this_turn,
+@@ -2739,7 +2762,12 @@ fn side_from_str(s: &str) -> Side {
+ ///
+ /// Bead `sts2-rs-osyf` (T2). The status-card path is intentionally
+ /// loose so unmodelled card flavors don't crash the adapter.
+-fn build_card(parsed: &ParsedCard, uid: CardUid, path: &str) -> WireResult<Card> {
++fn build_card(
++    parsed: &ParsedCard,
++    uid: CardUid,
++    path: &str,
++    version: sts2_core::GameVersion,
++) -> WireResult<Card> {
+     // Resolve `card_id` → CardSpec via the content registry. Falls back
+     // to a synthetic AscendersBane curse for status/curse paths whose
+     // raw_id doesn't resolve (e.g. `status:Burn`).
+@@ -2884,6 +2912,29 @@ fn build_card(parsed: &ParsedCard, uid: CardUid, path: &str) -> WireResult<Card>
+         }
+     }
+ 
++    // Build-specific keywords (sts2-llm patch 0002). The wire carries no
++    // Exhaust flag and the override above comes from the default (v0.107.1)
++    // factory, so a v0.111.0 card whose keyword set changed between builds
++    // (Eidolon / Shatter gain Exhaust; LegionOfBone / Synchronize / TimesUp /
++    // Mirage+ lose it) came back with its v0.107.1 keywords. Move ONLY the
++    // keyword override onto `version`'s factory value, and only while it still
++    // equals the v0.107.1 value — the same rule `Card::normalize_for_version`
++    // applies at every native entry point. Cost / damage / block are left
++    // alone: the wire already carries the instance's own values. Runs before
++    // the flag fold below so folded bits land on the build's keyword set.
++    if !version.is_default() {
++        if let Some(factory) = sts2_core::lookup_card_factory_for_version() {
++            if let (Some(old), Some(new)) = (
++                factory(card_id, parsed.upgraded, sts2_core::GameVersion::V0_107_1),
++                factory(card_id, parsed.upgraded, version),
++            ) {
++                if card.keyword_override == old.keyword_override {
++                    card.keyword_override = new.keyword_override;
++                }
++            }
++        }
++    }
++
+     // Wire card flags. Parsed and validated since the field landed, but never
+     // READ — the world's GhostSeed runs ship `flags: ["ethereal"]` on every
+     // basic Strike/Defend and the reconstruction dropped it, so the mirror
+@@ -3957,6 +4008,12 @@ pub fn state_from_dict_impl(parsed: &ParsedState) -> WireResult<CoreCombatState>
+     if let Some(buckets) = parsed.player.cards_played_this_turn {
+         state.player.cards_played_this_turn = buckets;
+     }
++    if let Some(n) = parsed.player.cards_drawn_this_combat {
++        state.cards_drawn = n;
++    }
++    if let Some(n) = parsed.player.card_plays_this_combat {
++        state.combat_log.player_card_plays_this_combat = n;
++    }
+     // GH #370. `card_plays_started_this_turn` gates card LEGALITY, not damage:
+     // `SlothPower.ShouldPlay` returns `_cardsPlayedThisTurn < Amount` and
+     // `RingingPower.ShouldPlay` refuses an afflicted card once any play has
+@@ -4096,7 +4153,7 @@ pub fn state_from_dict_impl(parsed: &ParsedState) -> WireResult<CoreCombatState>
+         let raw = next_card_id;
+         next_card_id += 1;
+         let uid = CardUid::new(raw).ok_or_else(|| schema_err(path, "uid overflow"))?;
+-        let card = build_card(parsed_card, uid, path)?;
++        let card = build_card(parsed_card, uid, path, parsed.game_version)?;
+         state.cards.push(card);
+         Ok(uid)
+     };
+@@ -4972,7 +5029,7 @@ pub fn state_from_dict_impl(parsed: &ParsedState) -> WireResult<CoreCombatState>
+                 .ok()
+                 .and_then(CardUid::new)
+                 .ok_or_else(|| schema_err(&path, "uid overflow"))?;
+-            let card = build_card(pc, uid, &path)?;
++            let card = build_card(pc, uid, &path, parsed.game_version)?;
+             state.cards.push(card);
+             state.allies[i].hand.push(uid);
+         }
+@@ -4990,7 +5047,7 @@ pub fn state_from_dict_impl(parsed: &ParsedState) -> WireResult<CoreCombatState>
+                     .ok()
+                     .and_then(CardUid::new)
+                     .ok_or_else(|| schema_err(&path, "uid overflow"))?;
+-                state.cards.push(build_card(pc, uid, &path)?);
++                state.cards.push(build_card(pc, uid, &path, parsed.game_version)?);
+                 let seat = &mut state.allies[i];
+                 match key {
+                     "draw_pile" => seat.draw.push(uid),
+diff --git a/sts2-rs/crates/sts2-wire/tests/sts2_llm_0002_versioned_round_trip.rs b/sts2-rs/crates/sts2-wire/tests/sts2_llm_0002_versioned_round_trip.rs
+new file mode 100644
+index 0000000..5311f21
+--- /dev/null
++++ b/sts2-rs/crates/sts2-wire/tests/sts2_llm_0002_versioned_round_trip.rs
+@@ -0,0 +1,124 @@
++//! sts2-llm patch 0002: a v0.111.0 combat survives `state_to_dict` →
++//! `state_from_dict` with its build-specific card keywords and the
++//! combat-wide draw / play counters.
++//!
++//! Before the patch the parse rebuilt every card with the default (v0.107.1)
++//! keyword set — Eidolon / Shatter lost Exhaust, LegionOfBone / Synchronize /
++//! TimesUp / Mirage+ regained it — and zeroed `cards_drawn` (Murder) and
++//! `player_card_plays_this_combat` (Gold Axe).
++
++use sts2_core::card_effects::{card_ethereal_inst, card_exhausts_inst, card_retain_inst};
++use sts2_core::{CombatState, GameVersion};
++use sts2_wire::emit::combat_state_to_value;
++use sts2_wire::scenario::build_scenario_state_for_version;
++use sts2_wire::state_from_json;
++
++const CHANGED: &[&str] = &[
++    "EIDOLON",
++    "SHATTER",
++    "LEGION_OF_BONE",
++    "SYNCHRONIZE",
++    "TIMES_UP",
++    "TIMES_UP+1",
++    "MIRAGE+1",
++    "EIDOLON+1",
++    "SHATTER+1",
++];
++
++fn scenario(version: GameVersion, deck: &[&str]) -> CombatState {
++    let deck: Vec<String> = deck.iter().map(|s| (*s).to_string()).collect();
++    build_scenario_state_for_version(
++        version,
++        1000,
++        "Necrobinder",
++        &deck,
++        80,
++        80,
++        &[],
++        &[],
++        "NIBBITS_WEAK",
++        0,
++        None,
++        None,
++    )
++    .expect("scenario builds")
++}
++
++fn keyword_view(state: &CombatState) -> Vec<(String, bool, bool, bool, bool)> {
++    let piles: [&[sts2_core::CardUid]; 4] = [
++        &state.player.hand,
++        &state.player.draw,
++        &state.player.discard,
++        &state.player.exhaust,
++    ];
++    let mut out = Vec::new();
++    for pile in piles {
++        for uid in pile {
++            let card = sts2_core::card_by_uid(&state.cards, *uid).expect("card in arena");
++            out.push((
++                format!("{:?}", card.card_id),
++                card.upgraded,
++                card_exhausts_inst(card),
++                card_retain_inst(card),
++                card_ethereal_inst(card),
++            ));
++        }
++    }
++    out
++}
++
++fn round_trip(state: &CombatState) -> CombatState {
++    let v = combat_state_to_value(state).expect("emits");
++    state_from_json(&v).expect("re-parses")
++}
++
++#[test]
++fn v0111_keywords_survive_the_round_trip() {
++    let native = scenario(GameVersion::V0_111_0, CHANGED);
++    let rebuilt = round_trip(&native);
++    assert_eq!(rebuilt.game_version, GameVersion::V0_111_0);
++    assert_eq!(keyword_view(&native), keyword_view(&rebuilt));
++}
++
++#[test]
++fn v0107_keywords_are_unchanged() {
++    let native = scenario(GameVersion::V0_107_1, CHANGED);
++    let rebuilt = round_trip(&native);
++    assert_eq!(keyword_view(&native), keyword_view(&rebuilt));
++}
++
++#[test]
++fn combat_counters_survive_the_round_trip() {
++    let mut native = scenario(
++        GameVersion::V0_111_0,
++        &["STRIKE_NECROBINDER", "STRIKE_NECROBINDER", "DEFEND_NECROBINDER", "DEFEND_NECROBINDER", "DEFEND_NECROBINDER"],
++    );
++    // Play one card so both counters are non-zero.
++    let legal = sts2_core::legal_actions(&native);
++    let play = legal
++        .iter()
++        .find(|a| matches!(a, sts2_core::Action::PlayCard { .. }))
++        .cloned()
++        .expect("a playable card");
++    sts2_core::apply(&mut native, play);
++    assert!(native.cards_drawn > 0);
++    assert!(native.combat_log.player_card_plays_this_combat > 0);
++    let rebuilt = round_trip(&native);
++    assert_eq!(rebuilt.cards_drawn, native.cards_drawn);
++    assert_eq!(
++        rebuilt.combat_log.player_card_plays_this_combat,
++        native.combat_log.player_card_plays_this_combat
++    );
++}
++
++#[test]
++fn absent_counters_default_to_zero() {
++    let native = scenario(GameVersion::V0_111_0, &["STRIKE_NECROBINDER"; 5]);
++    let mut v = combat_state_to_value(&native).expect("emits");
++    let player = v["player"].as_object_mut().expect("player dict");
++    player.remove("cards_drawn_this_combat");
++    player.remove("card_plays_this_combat");
++    let rebuilt = state_from_json(&v).expect("re-parses");
++    assert_eq!(rebuilt.cards_drawn, 0);
++    assert_eq!(rebuilt.combat_log.player_card_plays_this_combat, 0);
++}

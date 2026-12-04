@@ -1,0 +1,38 @@
+{
+ "schema": "spire-expert-numeric-tables-v1",
+ "source_file": "COMBAT_LLM.md",
+ "source_sha256": "c3d47685f3f81f38d965fed5b4b3809b46bf5aeadaa38e52b336fae63dab34ea",
+ "date": "2026-12-01",
+ "note": "300 seeds (100 per ascension). Measured with the earlier combat integration, which hands the rest of a fight back to the network when state conversion fails; a rerun on the native integration is pending.",
+ "tables": [
+  {
+   "name": "whole_run_wins_by_combat_player",
+   "columns": [
+    "who_fights",
+    "A0",
+    "A5",
+    "A10"
+   ],
+   "rows": [
+    [
+     "AlphaDefect network",
+     "92/100",
+     "91/100",
+     "51/100"
+    ],
+    [
+     "The model",
+     "32/100",
+     "21/100",
+     "3/100"
+    ],
+    [
+     "Model proposes, program simulates",
+     "54/100",
+     "47/100",
+     "3/100"
+    ]
+   ]
+  }
+ ]
+}

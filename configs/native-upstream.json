@@ -1,0 +1,25 @@
+{
+  "repository": "https://github.com/hmty-CHEN/AlphaDefect-Public",
+  "commit": "800db3039162647bf0ad13ed379f155cc5806f5f",
+  "engine": "game-v0.111.0/engine",
+  "overlay_from_engine": [
+    "Sts2Headless/Engine/Clone/ClonePolicy.cs",
+    "Sts2Headless/Engine/Clone/HeapSnapshot.cs",
+    "Sts2Headless/Engine/Clone/ServeState.cs",
+    "Sts2Headless/Engine/Clone/TypeInit.cs"
+  ],
+  "patch": "runtime/native/patches/alphadefect-v111-host.patch",
+  "patched_files": [
+    "Sts2Headless/Bootstrap.cs",
+    "Sts2Headless/Engine/CombatSpec.cs",
+    "Sts2Headless/Engine/RewardsFlow.cs",
+    "Sts2Headless/Engine/RunSession.cs",
+    "Sts2Headless/Server.cs"
+  ],
+  "license": "MIT",
+  "excluded_from_compilation": [
+    "Sts2Headless/MapGenPatch.cs"
+  ],
+  "replacement": "runtime/native/MapGenPatch.cs",
+  "patch_sha256": "5696c692b1a3df8dda68fa1614ab7c59175b34652b69db0a808a2397e1695bd9"
+}

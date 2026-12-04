@@ -1,0 +1,1388 @@
+[
+  {
+    "id": "AMBERGRIS",
+    "name": {
+      "eng": "Ambergris",
+      "zhs": "龙涎香"
+    },
+    "desc": {
+      "eng": "Heal for 50% of your Max HP. If used in combat, take an extra turn.",
+      "zhs": "回复你最大生命值的50%。在战斗中使用时，额外进行一个回合。"
+    },
+    "template": {
+      "eng": "Heal for [green]{HealPercent}%[/green] of your Max HP. If used in combat, take an extra turn.",
+      "zhs": "回复你最大生命值的[green]{HealPercent}%[/green]。在战斗中使用时，额外进行一个回合。"
+    },
+    "rarity": "Event",
+    "rarity_zhs": "事件",
+    "pool": [
+      "EVENT_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "ASHWATER",
+    "name": {
+      "eng": "Ashwater",
+      "zhs": "灰水"
+    },
+    "desc": {
+      "eng": "Exhaust any number of cards in your Hand.",
+      "zhs": "消耗你手牌中的任意张牌。"
+    },
+    "template": {
+      "eng": "[gold]Exhaust[/gold] any number of cards in your [gold]Hand[/gold].",
+      "zhs": "[gold]消耗[/gold]你[gold]手牌[/gold]中的任意张牌。"
+    },
+    "rarity": "Uncommon",
+    "rarity_zhs": "罕见",
+    "pool": [
+      "IRONCLAD_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "ATTACK_POTION",
+    "name": {
+      "eng": "Attack Potion",
+      "zhs": "攻击药水"
+    },
+    "desc": {
+      "eng": "Choose 1 of 3 random Attack cards to add into your Hand. It's free to play this turn.",
+      "zhs": "从3张随机攻击牌中选择1张加入你的手牌。这张牌在本回合可以免费打出。"
+    },
+    "template": {
+      "eng": "Choose [blue]1[/blue] of [blue]3[/blue] random Attack cards to add into your [gold]Hand[/gold]. It's free to play this turn.",
+      "zhs": "从[blue]3[/blue]张随机攻击牌中选择[blue]1[/blue]张加入你的[gold]手牌[/gold]。这张牌在本回合可以免费打出。"
+    },
+    "rarity": "Common",
+    "rarity_zhs": "普通",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "BEETLE_JUICE",
+    "name": {
+      "eng": "Beetle Juice",
+      "zhs": "甲虫汁"
+    },
+    "desc": {
+      "eng": "Enemy's attacks deal 30% less damage for the next 4 turns.",
+      "zhs": "敌人的攻击在下4个回合中造成的伤害减少30%。"
+    },
+    "template": {
+      "eng": "Enemy's attacks deal [blue]{DamageDecrease}%[/blue] less damage {Repeat:plural:next turn|for the next [blue]{}[/blue] turns}.",
+      "zhs": "敌人的攻击在下[blue]{Repeat}[/blue]个回合中造成的伤害减少[blue]{DamageDecrease}%[/blue]。"
+    },
+    "rarity": "Rare",
+    "rarity_zhs": "稀有",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "BLESSING_OF_THE_FORGE",
+    "name": {
+      "eng": "Blessing of the Forge",
+      "zhs": "熔炉的祝福"
+    },
+    "desc": {
+      "eng": "Upgrade all cards in your Hand for the rest of combat.",
+      "zhs": "在本场战斗中升级你手牌中的所有牌。"
+    },
+    "template": {
+      "eng": "[gold]Upgrade[/gold] all cards in your [gold]Hand[/gold] for the rest of combat.",
+      "zhs": "在本场战斗中[gold]升级[/gold]你[gold]手牌[/gold]中的所有牌。"
+    },
+    "rarity": "Uncommon",
+    "rarity_zhs": "罕见",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "BLOCK_POTION",
+    "name": {
+      "eng": "Block Potion",
+      "zhs": "格挡药水"
+    },
+    "desc": {
+      "eng": "Gain 12 Block.",
+      "zhs": "获得12点格挡。"
+    },
+    "template": {
+      "eng": "Gain [blue]{Block}[/blue] [gold]Block[/gold].",
+      "zhs": "获得[blue]{Block}[/blue]点[gold]格挡[/gold]。"
+    },
+    "rarity": "Common",
+    "rarity_zhs": "普通",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "BLOOD_POTION",
+    "name": {
+      "eng": "Blood Potion",
+      "zhs": "鲜血药水"
+    },
+    "desc": {
+      "eng": "Heal for 20% of your Max HP.",
+      "zhs": "回复你最大生命值的20%。"
+    },
+    "template": {
+      "eng": "Heal for [green]{HealPercent}%[/green] of your Max HP.",
+      "zhs": "回复你最大生命值的[green]{HealPercent}%[/green]。"
+    },
+    "rarity": "Common",
+    "rarity_zhs": "普通",
+    "pool": [
+      "IRONCLAD_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "BONE_BREW",
+    "name": {
+      "eng": "Bone Brew",
+      "zhs": "骨头酿"
+    },
+    "desc": {
+      "eng": "Summon 15.",
+      "zhs": "召唤15。"
+    },
+    "template": {
+      "eng": "[gold]Summon[/gold] [blue]{Summon}[/blue].",
+      "zhs": "[gold]召唤[/gold][blue]{Summon}[/blue]。"
+    },
+    "rarity": "Uncommon",
+    "rarity_zhs": "罕见",
+    "pool": [
+      "NECROBINDER_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "BOTTLED_POTENTIAL",
+    "name": {
+      "eng": "Bottled Potential",
+      "zhs": "瓶装潜能"
+    },
+    "desc": {
+      "eng": "Shuffle ALL your cards into your Draw Pile. Draw 5 cards.",
+      "zhs": "将你的所有牌洗入你的抽牌堆。抽5张牌。"
+    },
+    "template": {
+      "eng": "Shuffle ALL your cards into your [gold]Draw Pile[/gold]. Draw [blue]{Cards}[/blue] {Cards:plural:card|cards}.",
+      "zhs": "将你的所有牌洗入你的[gold]抽牌堆[/gold]。抽[blue]{Cards}[/blue]张牌。"
+    },
+    "rarity": "Rare",
+    "rarity_zhs": "稀有",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "CLARITY",
+    "name": {
+      "eng": "Clarity Extract",
+      "zhs": "明晰提取物"
+    },
+    "desc": {
+      "eng": "Draw 1 card. At the start of your next 3 turns, draw 1 additional card.",
+      "zhs": "抽1张牌。在你的下3个回合开始时，额外抽1张牌。"
+    },
+    "template": {
+      "eng": "Draw [blue]{Cards}[/blue] {Cards:plural:card|cards}. At the start of your next {ClarityPower:plural:turn|[blue]{}[/blue] turns}, draw [blue]1[/blue] additional card.",
+      "zhs": "抽[blue]{Cards}[/blue]张牌。在你的下[blue]{ClarityPower}[/blue]个回合开始时，额外抽[blue]1[/blue]张牌。"
+    },
+    "rarity": "Uncommon",
+    "rarity_zhs": "罕见",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "COLORLESS_POTION",
+    "name": {
+      "eng": "Colorless Potion",
+      "zhs": "无色药水"
+    },
+    "desc": {
+      "eng": "Choose 1 of 3 random Colorless cards to add into your Hand. It's free to play this turn.",
+      "zhs": "从3张随机无色牌中选择1张加入你的手牌。这张牌在本回合可以免费打出。"
+    },
+    "template": {
+      "eng": "Choose [blue]1[/blue] of [blue]3[/blue] random Colorless cards to add into your [gold]Hand[/gold]. It's free to play this turn.",
+      "zhs": "从[blue]3[/blue]张随机无色牌中选择[blue]1[/blue]张加入你的[gold]手牌[/gold]。这张牌在本回合可以免费打出。"
+    },
+    "rarity": "Common",
+    "rarity_zhs": "普通",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "COSMIC_CONCOCTION",
+    "name": {
+      "eng": "Cosmic Concoction",
+      "zhs": "宇宙药剂"
+    },
+    "desc": {
+      "eng": "Add 3 Upgraded Colorless cards into your Hand.",
+      "zhs": "将3张升级的无色牌加入你的手牌。"
+    },
+    "template": {
+      "eng": "Add [blue]{Cards}[/blue] [gold]Upgraded[/gold] Colorless {Cards:plural:card|cards} into your [gold]Hand[/gold].",
+      "zhs": "将[blue]{Cards}[/blue]张[gold]升级[/gold]的无色牌加入你的[gold]手牌[/gold]。"
+    },
+    "rarity": "Rare",
+    "rarity_zhs": "稀有",
+    "pool": [
+      "REGENT_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "CUNNING_POTION",
+    "name": {
+      "eng": "Cunning Potion",
+      "zhs": "狡诈药水"
+    },
+    "desc": {
+      "eng": "Add 3 Upgraded Shivs into your Hand.",
+      "zhs": "将3张小刀+加入你的手牌。"
+    },
+    "template": {
+      "eng": "Add [blue]{Cards}[/blue] [gold]Upgraded {Cards:plural:Shiv|Shivs}[/gold] into your [gold]Hand[/gold].",
+      "zhs": "将[blue]{Cards}[/blue]张[gold]小刀+[/gold]加入你的[gold]手牌[/gold]。"
+    },
+    "rarity": "Uncommon",
+    "rarity_zhs": "罕见",
+    "pool": [
+      "SILENT_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "CURE_ALL",
+    "name": {
+      "eng": "Cure All",
+      "zhs": "痊愈药水"
+    },
+    "desc": {
+      "eng": "Gain 1 Energy. Draw 2 cards.",
+      "zhs": "获得1点能量。抽2张牌。"
+    },
+    "template": {
+      "eng": "Gain {Energy:energyIcons()}. Draw [blue]{Cards}[/blue] {Cards:plural:card|cards}.",
+      "zhs": "获得{Energy:energyIcons()}。抽[blue]{Cards}[/blue]张牌。"
+    },
+    "rarity": "Uncommon",
+    "rarity_zhs": "罕见",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "DEPRECATED_POTION",
+    "name": {
+      "eng": "Deprecated Potion",
+      "zhs": "废弃药水"
+    },
+    "desc": {
+      "eng": "This potion has been removed from the game.",
+      "zhs": "这瓶药水已经从游戏中移除。"
+    },
+    "template": {
+      "eng": "This potion has been removed from the game.",
+      "zhs": "这瓶药水已经从游戏中移除。"
+    },
+    "rarity": "None",
+    "rarity_zhs": null,
+    "pool": [
+      "DEPRECATED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "DEXTERITY_POTION",
+    "name": {
+      "eng": "Dexterity Potion",
+      "zhs": "敏捷药水"
+    },
+    "desc": {
+      "eng": "Gain 2 Dexterity.",
+      "zhs": "获得2点敏捷。"
+    },
+    "template": {
+      "eng": "Gain [blue]{DexterityPower}[/blue] [gold]Dexterity[/gold].",
+      "zhs": "获得[blue]{DexterityPower}[/blue]点[gold]敏捷[/gold]。"
+    },
+    "rarity": "Common",
+    "rarity_zhs": "普通",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "DISTILLED_CHAOS",
+    "name": {
+      "eng": "Distilled Chaos",
+      "zhs": "精炼混沌"
+    },
+    "desc": {
+      "eng": "Play the top 3 cards of your Draw Pile.",
+      "zhs": "打出你抽牌堆顶部的3张牌。"
+    },
+    "template": {
+      "eng": "Play the top [blue]{Repeat}[/blue] cards of your [gold]Draw Pile[/gold].",
+      "zhs": "打出你[gold]抽牌堆[/gold]顶部的[blue]{Repeat}[/blue]张牌。"
+    },
+    "rarity": "Rare",
+    "rarity_zhs": "稀有",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "DROPLET_OF_PRECOGNITION",
+    "name": {
+      "eng": "Droplet of Precognition",
+      "zhs": "预知之滴"
+    },
+    "desc": {
+      "eng": "Choose a card in your Draw Pile and add it into your Hand.",
+      "zhs": "选择你抽牌堆中的一张牌加入你的手牌。"
+    },
+    "template": {
+      "eng": "Choose a card in your [gold]Draw Pile[/gold] and add it into your [gold]Hand[/gold].",
+      "zhs": "选择你[gold]抽牌堆[/gold]中的一张牌加入你的[gold]手牌[/gold]。"
+    },
+    "rarity": "Rare",
+    "rarity_zhs": "稀有",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "DUPLICATOR",
+    "name": {
+      "eng": "Duplicator",
+      "zhs": "复制药水"
+    },
+    "desc": {
+      "eng": "This turn, your next card is played an extra time.",
+      "zhs": "本回合，你打出的下一张牌会额外打出一次。"
+    },
+    "template": {
+      "eng": "This turn, your next card is played an extra time.",
+      "zhs": "本回合，你打出的下一张牌会额外打出一次。"
+    },
+    "rarity": "Uncommon",
+    "rarity_zhs": "罕见",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "ENERGY_POTION",
+    "name": {
+      "eng": "Energy Potion",
+      "zhs": "能量药水"
+    },
+    "desc": {
+      "eng": "Gain 2 Energy.",
+      "zhs": "获得2点能量。"
+    },
+    "template": {
+      "eng": "Gain {Energy:energyIcons()}.",
+      "zhs": "获得{Energy:energyIcons()}。"
+    },
+    "rarity": "Common",
+    "rarity_zhs": "普通",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "ENTROPIC_BREW",
+    "name": {
+      "eng": "Entropic Brew",
+      "zhs": "混沌药水"
+    },
+    "desc": {
+      "eng": "Fill all your empty potion slots with random potions.",
+      "zhs": "在所有空药水栏位中获得随机药水。"
+    },
+    "template": {
+      "eng": "Fill all your empty potion slots with random potions.",
+      "zhs": "在所有空药水栏位中获得随机药水。"
+    },
+    "rarity": "Rare",
+    "rarity_zhs": "稀有",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "ESSENCE_OF_DARKNESS",
+    "name": {
+      "eng": "Essence of Darkness",
+      "zhs": "黑暗精华"
+    },
+    "desc": {
+      "eng": "Channel a Dark for each of your Orb Slots.",
+      "zhs": "生成你充能球栏位数量个黑暗充能球。"
+    },
+    "template": {
+      "eng": "[gold]Channel[/gold] a [gold]Dark[/gold] for each of your [gold]Orb Slots[/gold].",
+      "zhs": "[gold]生成[/gold]你[gold]充能球栏位[/gold]数量个[gold]黑暗[/gold]充能球。"
+    },
+    "rarity": "Rare",
+    "rarity_zhs": "稀有",
+    "pool": [
+      "DEFECT_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "EXPLOSIVE_AMPOULE",
+    "name": {
+      "eng": "Explosive Ampoule",
+      "zhs": "爆炸安瓿"
+    },
+    "desc": {
+      "eng": "Deal 10 damage to ALL enemies.",
+      "zhs": "对所有敌人造成10点伤害。"
+    },
+    "template": {
+      "eng": "Deal [blue]{Damage}[/blue] damage to ALL enemies.",
+      "zhs": "对所有敌人造成[blue]{Damage}[/blue]点伤害。"
+    },
+    "rarity": "Common",
+    "rarity_zhs": "普通",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "FAIRY_IN_A_BOTTLE",
+    "name": {
+      "eng": "Fairy in a Bottle",
+      "zhs": "瓶中精灵"
+    },
+    "desc": {
+      "eng": "When your HP would be reduced to 0, instead this potion is discarded and you heal to 30% of your Max HP.",
+      "zhs": "当你的生命值将被减少至0或以下时，改为丢弃这瓶药水，然后将你回复到你最大生命值的30%。"
+    },
+    "template": {
+      "eng": "When your HP would be reduced to [blue]0[/blue], instead this potion is discarded and you heal to [blue]30%[/blue] of your Max HP.",
+      "zhs": "当你的生命值将被减少至[blue]0[/blue]或以下时，改为丢弃这瓶药水，然后将你回复到你最大生命值的[blue]30%[/blue]。"
+    },
+    "rarity": "Rare",
+    "rarity_zhs": "稀有",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "FIRE_POTION",
+    "name": {
+      "eng": "Fire Potion",
+      "zhs": "火焰药水"
+    },
+    "desc": {
+      "eng": "Deal 20 damage.",
+      "zhs": "造成20点伤害。"
+    },
+    "template": {
+      "eng": "Deal [blue]{Damage}[/blue] damage.",
+      "zhs": "造成[blue]{Damage}[/blue]点伤害。"
+    },
+    "rarity": "Common",
+    "rarity_zhs": "普通",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "FLEX_POTION",
+    "name": {
+      "eng": "Flex Potion",
+      "zhs": "肌肉药水"
+    },
+    "desc": {
+      "eng": "Gain 5 Strength. At the end of your turn, lose 5 Strength.",
+      "zhs": "获得5点力量。在你的这个回合结束时，失去5点力量。"
+    },
+    "template": {
+      "eng": "Gain [blue]{StrengthPower}[/blue] [gold]Strength[/gold]. At the end of your turn, lose [blue]{StrengthPower}[/blue] [gold]Strength[/gold].",
+      "zhs": "获得[blue]{StrengthPower}[/blue]点[gold]力量[/gold]。在你的这个回合结束时，失去[blue]{StrengthPower}[/blue]点[gold]力量[/gold]。"
+    },
+    "rarity": "Common",
+    "rarity_zhs": "普通",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "FOCUS_POTION",
+    "name": {
+      "eng": "Focus Potion",
+      "zhs": "集中药水"
+    },
+    "desc": {
+      "eng": "Gain 2 Focus.",
+      "zhs": "获得2点集中。"
+    },
+    "template": {
+      "eng": "Gain [blue]{FocusPower}[/blue] [gold]Focus[/gold].",
+      "zhs": "获得[blue]{FocusPower}[/blue]点[gold]集中[/gold]。"
+    },
+    "rarity": "Common",
+    "rarity_zhs": "普通",
+    "pool": [
+      "DEFECT_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "FORTIFIER",
+    "name": {
+      "eng": "Fortifier",
+      "zhs": "固化药水"
+    },
+    "desc": {
+      "eng": "Triple your Block.",
+      "zhs": "将你的格挡变为三倍。"
+    },
+    "template": {
+      "eng": "Triple your [gold]Block[/gold].",
+      "zhs": "将你的[gold]格挡[/gold]变为三倍。"
+    },
+    "rarity": "Uncommon",
+    "rarity_zhs": "罕见",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "FOUL_POTION",
+    "name": {
+      "eng": "Foul Potion",
+      "zhs": "污浊药水"
+    },
+    "desc": {
+      "eng": "Deal 12 damage to ALL players and enemies.\nCan be thrown at the Merchant for 100 Gold instead.",
+      "zhs": "对所有玩家和敌人造成12点伤害。\n也可以投掷给商人换取100金币。"
+    },
+    "template": {
+      "eng": "Deal [blue]{Damage}[/blue] damage to ALL players and enemies.\nCan be thrown at the [gold]Merchant[/gold] for [blue]{Gold}[/blue] [gold]Gold[/gold] instead.",
+      "zhs": "对所有玩家和敌人造成[blue]{Damage}[/blue]点伤害。\n也可以投掷给[gold]商人[/gold]换取[blue]{Gold}[/blue][gold]金币[/gold]。"
+    },
+    "rarity": "Event",
+    "rarity_zhs": "事件",
+    "pool": [
+      "EVENT_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "FRUIT_JUICE",
+    "name": {
+      "eng": "Fruit Juice",
+      "zhs": "果汁"
+    },
+    "desc": {
+      "eng": "Gain 5 Max HP.",
+      "zhs": "获得5点最大生命值。"
+    },
+    "template": {
+      "eng": "Gain [blue]{MaxHp}[/blue] Max HP.",
+      "zhs": "获得[blue]{MaxHp}[/blue]点最大生命值。"
+    },
+    "rarity": "Rare",
+    "rarity_zhs": "稀有",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "FYSH_OIL",
+    "name": {
+      "eng": "Fysh Oil",
+      "zhs": "异鱼之油"
+    },
+    "desc": {
+      "eng": "Gain 1 Strength and 1 Dexterity.",
+      "zhs": "获得1点力量和1点敏捷。"
+    },
+    "template": {
+      "eng": "Gain [blue]{StrengthPower}[/blue] [gold]Strength[/gold] and [blue]{DexterityPower}[/blue] [gold]Dexterity[/gold].",
+      "zhs": "获得[blue]{StrengthPower}[/blue]点[gold]力量[/gold]和[blue]{DexterityPower}[/blue]点[gold]敏捷[/gold]。"
+    },
+    "rarity": "Uncommon",
+    "rarity_zhs": "罕见",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "GAMBLERS_BREW",
+    "name": {
+      "eng": "Gambler's Brew",
+      "zhs": "赌徒特酿"
+    },
+    "desc": {
+      "eng": "Discard any number of cards, then draw that many.",
+      "zhs": "丢弃任意张牌，然后抽相同数量的牌。"
+    },
+    "template": {
+      "eng": "Discard any number of cards, then draw that many.",
+      "zhs": "丢弃任意张牌，然后抽相同数量的牌。"
+    },
+    "rarity": "Uncommon",
+    "rarity_zhs": "罕见",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "GHOST_IN_A_JAR",
+    "name": {
+      "eng": "Ghost in a Jar",
+      "zhs": "罐装幽灵"
+    },
+    "desc": {
+      "eng": "Gain 1 Intangible.",
+      "zhs": "获得1层无实体。"
+    },
+    "template": {
+      "eng": "Gain [blue]1[/blue] [gold]Intangible[/gold].",
+      "zhs": "获得[blue]1[/blue]层[gold]无实体[/gold]。"
+    },
+    "rarity": "Rare",
+    "rarity_zhs": "稀有",
+    "pool": [
+      "SILENT_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "GIGANTIFICATION_POTION",
+    "name": {
+      "eng": "Gigantification Potion",
+      "zhs": "超巨化药水"
+    },
+    "desc": {
+      "eng": "The next Attack you play deals triple damage.",
+      "zhs": "你打出的下一张攻击牌将会造成三倍伤害。"
+    },
+    "template": {
+      "eng": "The next Attack you play deals triple damage.",
+      "zhs": "你打出的下一张攻击牌将会造成三倍伤害。"
+    },
+    "rarity": "Rare",
+    "rarity_zhs": "稀有",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "GLOWWATER_POTION",
+    "name": {
+      "eng": "Glowwater Potion",
+      "zhs": "发光水"
+    },
+    "desc": {
+      "eng": "Exhaust your Hand. Draw 10 cards.",
+      "zhs": "消耗你的手牌。抽10张牌。"
+    },
+    "template": {
+      "eng": "[gold]Exhaust[/gold] your [gold]Hand[/gold]. Draw [blue]{Cards}[/blue] cards.",
+      "zhs": "[gold]消耗[/gold]你的[gold]手牌[/gold]。抽[blue]{Cards}[/blue]张牌。"
+    },
+    "rarity": "Event",
+    "rarity_zhs": "事件",
+    "pool": [
+      "EVENT_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "HEART_OF_IRON",
+    "name": {
+      "eng": "Heart of Iron",
+      "zhs": "铁心药水"
+    },
+    "desc": {
+      "eng": "Gain 7 Plating.",
+      "zhs": "获得7层覆甲。"
+    },
+    "template": {
+      "eng": "Gain [blue]{PlatingPower}[/blue] [gold]Plating[/gold].",
+      "zhs": "获得[blue]{PlatingPower}[/blue]层[gold]覆甲[/gold]。"
+    },
+    "rarity": "Uncommon",
+    "rarity_zhs": "罕见",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "KINGS_COURAGE",
+    "name": {
+      "eng": "King's Courage",
+      "zhs": "王之勇气"
+    },
+    "desc": {
+      "eng": "Forge 15.",
+      "zhs": "铸造15。"
+    },
+    "template": {
+      "eng": "[gold]Forge[/gold] [blue]{Forge}[/blue].",
+      "zhs": "[gold]铸造[/gold][blue]{Forge}[/blue]。"
+    },
+    "rarity": "Uncommon",
+    "rarity_zhs": "罕见",
+    "pool": [
+      "REGENT_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "LIQUID_BRONZE",
+    "name": {
+      "eng": "Liquid Bronze",
+      "zhs": "流动铜液"
+    },
+    "desc": {
+      "eng": "Gain 3 Thorns.",
+      "zhs": "获得3点荆棘。"
+    },
+    "template": {
+      "eng": "Gain [blue]{ThornsPower}[/blue] [gold]Thorns[/gold].",
+      "zhs": "获得[blue]{ThornsPower}[/blue]点[gold]荆棘[/gold]。"
+    },
+    "rarity": "Uncommon",
+    "rarity_zhs": "罕见",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "LIQUID_MEMORIES",
+    "name": {
+      "eng": "Liquid Memories",
+      "zhs": "液态记忆"
+    },
+    "desc": {
+      "eng": "Put a card from your Discard Pile into your Hand. It's free to play this turn.",
+      "zhs": "将你弃牌堆中的一张牌放入你的手牌。这张牌在本回合可以免费打出。"
+    },
+    "template": {
+      "eng": "Put a card from your [gold]Discard Pile[/gold] into your [gold]Hand[/gold]. It's free to play this turn.",
+      "zhs": "将你[gold]弃牌堆[/gold]中的一张牌放入你的[gold]手牌[/gold]。这张牌在本回合可以免费打出。"
+    },
+    "rarity": "Rare",
+    "rarity_zhs": "稀有",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "LUCKY_TONIC",
+    "name": {
+      "eng": "Lucky Tonic",
+      "zhs": "幸运补剂"
+    },
+    "desc": {
+      "eng": "Gain 1 Buffer.",
+      "zhs": "获得1层缓冲。"
+    },
+    "template": {
+      "eng": "Gain [blue]{BufferPower}[/blue] [gold]Buffer[/gold].",
+      "zhs": "获得[blue]{BufferPower}[/blue]层[gold]缓冲[/gold]。"
+    },
+    "rarity": "Rare",
+    "rarity_zhs": "稀有",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "MAZALETHS_GIFT",
+    "name": {
+      "eng": "Mazaleth's Gift",
+      "zhs": "马萨雷斯的赠礼"
+    },
+    "desc": {
+      "eng": "Gain 1 Ritual.",
+      "zhs": "获得1层仪式。"
+    },
+    "template": {
+      "eng": "Gain [blue]{RitualPower}[/blue] [gold]Ritual[/gold].",
+      "zhs": "获得[blue]{RitualPower}[/blue]层[gold]仪式[/gold]。"
+    },
+    "rarity": "Rare",
+    "rarity_zhs": "稀有",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "MOCK_DISCARD_AND_ADD_SHIVS_POTION",
+    "name": {
+      "eng": "Mock Discard and Add Shivs Potion",
+      "zhs": "试用弃牌与小刀药水"
+    },
+    "desc": {
+      "eng": "",
+      "zhs": ""
+    },
+    "template": {
+      "eng": "",
+      "zhs": ""
+    },
+    "rarity": "None",
+    "rarity_zhs": null,
+    "pool": [
+      "MOCK_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "OROBIC_ACID",
+    "name": {
+      "eng": "Orobic Acid",
+      "zhs": "欧洛巴斯之酸"
+    },
+    "desc": {
+      "eng": "Add a random Attack, Skill, and Power into your Hand. They're free to play this turn.",
+      "zhs": "往你的手牌中加入一张随机攻击牌、一张随机技能牌和一张随机能力牌。这些牌在本回合免费。"
+    },
+    "template": {
+      "eng": "Add a random Attack, Skill, and Power into your [gold]Hand[/gold]. They're free to play this turn.",
+      "zhs": "往你的[gold]手牌[/gold]中加入一张随机攻击牌、一张随机技能牌和一张随机能力牌。这些牌在本回合免费。"
+    },
+    "rarity": "Rare",
+    "rarity_zhs": "稀有",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "POISON_POTION",
+    "name": {
+      "eng": "Poison Potion",
+      "zhs": "毒药水"
+    },
+    "desc": {
+      "eng": "Apply 6 Poison.",
+      "zhs": "给予6层中毒。"
+    },
+    "template": {
+      "eng": "Apply [blue]{PoisonPower}[/blue] [gold]Poison[/gold].",
+      "zhs": "给予[blue]{PoisonPower}[/blue]层[gold]中毒[/gold]。"
+    },
+    "rarity": "Common",
+    "rarity_zhs": "普通",
+    "pool": [
+      "SILENT_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "POTION_OF_BINDING",
+    "name": {
+      "eng": "Potion of Binding",
+      "zhs": "缚魂药水"
+    },
+    "desc": {
+      "eng": "Apply 1 Weak and 1 Vulnerable to ALL enemies.",
+      "zhs": "给予所有敌人1层虚弱和1层易伤。"
+    },
+    "template": {
+      "eng": "Apply [blue]{WeakPower:diff()}[/blue] [gold]Weak[/gold] and [blue]{VulnerablePower:diff()}[/blue] [gold]Vulnerable[/gold] to ALL enemies.",
+      "zhs": "给予所有敌人[blue]{WeakPower:diff()}[/blue]层[gold]虚弱[/gold]和[blue]{VulnerablePower:diff()}[/blue]层[gold]易伤[/gold]。"
+    },
+    "rarity": "Uncommon",
+    "rarity_zhs": "罕见",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "POTION_OF_CAPACITY",
+    "name": {
+      "eng": "Potion of Capacity",
+      "zhs": "扩容药水"
+    },
+    "desc": {
+      "eng": "Gain 2 Orb Slots.",
+      "zhs": "获得2个充能球栏位。"
+    },
+    "template": {
+      "eng": "Gain [blue]{Repeat}[/blue] [gold]Orb {Repeat:plural:Slot|Slots}[/gold].",
+      "zhs": "获得[blue]{Repeat}[/blue]个[gold]充能球栏位[/gold]。"
+    },
+    "rarity": "Uncommon",
+    "rarity_zhs": "罕见",
+    "pool": [
+      "DEFECT_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "POTION_OF_DOOM",
+    "name": {
+      "eng": "Potion of Doom",
+      "zhs": "灾厄药水"
+    },
+    "desc": {
+      "eng": "Apply 33 Doom.",
+      "zhs": "给予33层灾厄。"
+    },
+    "template": {
+      "eng": "Apply [blue]{DoomPower}[/blue] [gold]Doom[/gold].",
+      "zhs": "给予[blue]{DoomPower}[/blue]层[gold]灾厄[/gold]。"
+    },
+    "rarity": "Common",
+    "rarity_zhs": "普通",
+    "pool": [
+      "NECROBINDER_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "POTION_SHAPED_ROCK",
+    "name": {
+      "eng": "Potion-Shaped Rock",
+      "zhs": "药水形状的石头"
+    },
+    "desc": {
+      "eng": "Deal 15 damage.",
+      "zhs": "造成15点伤害。"
+    },
+    "template": {
+      "eng": "Deal [blue]{Damage}[/blue] damage.",
+      "zhs": "造成[blue]{Damage}[/blue]点伤害。"
+    },
+    "rarity": "Token",
+    "rarity_zhs": "衍生",
+    "pool": [
+      "TOKEN_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "POT_OF_GHOULS",
+    "name": {
+      "eng": "Pot of Ghouls",
+      "zhs": "尸鬼瓮"
+    },
+    "desc": {
+      "eng": "Add 2 Souls into your Hand.",
+      "zhs": "将2张灵魂加入你的手牌。"
+    },
+    "template": {
+      "eng": "Add [blue]{Cards}[/blue] [gold]{Cards:plural:Soul|Souls}[/gold] into your [gold]Hand[/gold].",
+      "zhs": "将[blue]{Cards}[/blue]张[gold]灵魂[/gold]加入你的[gold]手牌[/gold]。"
+    },
+    "rarity": "Rare",
+    "rarity_zhs": "稀有",
+    "pool": [
+      "NECROBINDER_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "POWDERED_DEMISE",
+    "name": {
+      "eng": "Powdered Demise",
+      "zhs": "消亡粉末"
+    },
+    "desc": {
+      "eng": "Enemy loses 9 HP at the end of each of its turns.",
+      "zhs": "敌人在自身的每个回合结束时，失去9点生命。"
+    },
+    "template": {
+      "eng": "Enemy loses [blue]{Demise}[/blue] HP at the end of each of its turns.",
+      "zhs": "敌人在自身的每个回合结束时，失去[blue]{Demise}[/blue]点生命。"
+    },
+    "rarity": "Uncommon",
+    "rarity_zhs": "罕见",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "POWER_POTION",
+    "name": {
+      "eng": "Power Potion",
+      "zhs": "能力药水"
+    },
+    "desc": {
+      "eng": "Choose 1 of 3 random Power cards to add into your Hand. It's free to play this turn.",
+      "zhs": "从3张随机能力牌中选择1张加入你的手牌。这张牌在本回合可以免费打出。"
+    },
+    "template": {
+      "eng": "Choose [blue]1[/blue] of [blue]3[/blue] random Power cards to add into your [gold]Hand[/gold]. It's free to play this turn.",
+      "zhs": "从[blue]3[/blue]张随机能力牌中选择[blue]1[/blue]张加入你的[gold]手牌[/gold]。这张牌在本回合可以免费打出。"
+    },
+    "rarity": "Common",
+    "rarity_zhs": "普通",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "RADIANT_TINCTURE",
+    "name": {
+      "eng": "Radiant Tincture",
+      "zhs": "明耀酊剂"
+    },
+    "desc": {
+      "eng": "Gain 1 Energy. Gain an additional Energy at the start of your next 3 turns.",
+      "zhs": "获得1点能量。在你的下3个回合开始时，额外获得能量。"
+    },
+    "template": {
+      "eng": "Gain {Energy:energyIcons()}. Gain an additional {energyPrefix:energyIcons(1)} at the start of your next [blue]{RadiancePower}[/blue] {RadiancePower:plural:turn|turns}.",
+      "zhs": "获得{Energy:energyIcons()}。在你的下[blue]{RadiancePower}[/blue]个回合开始时，额外获得{energyPrefix:energyIcons(1)}。"
+    },
+    "rarity": "Uncommon",
+    "rarity_zhs": "罕见",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "REGEN_POTION",
+    "name": {
+      "eng": "Regen Potion",
+      "zhs": "再生药水"
+    },
+    "desc": {
+      "eng": "Gain 5 Regen.",
+      "zhs": "获得5层再生。"
+    },
+    "template": {
+      "eng": "Gain [green]{RegenPower}[/green] [gold]Regen[/gold].",
+      "zhs": "获得[green]{RegenPower}[/green]层[gold]再生[/gold]。"
+    },
+    "rarity": "Uncommon",
+    "rarity_zhs": "罕见",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "SHACKLING_POTION",
+    "name": {
+      "eng": "Shackling Potion",
+      "zhs": "镣铐药水"
+    },
+    "desc": {
+      "eng": "ALL enemies lose 7 Strength this turn.",
+      "zhs": "所有敌人在这个回合失去7点力量。"
+    },
+    "template": {
+      "eng": "ALL enemies lose [blue]{StrengthPower}[/blue] [gold]Strength[/gold] this turn.",
+      "zhs": "所有敌人在这个回合失去[blue]{StrengthPower}[/blue]点[gold]力量[/gold]。"
+    },
+    "rarity": "Rare",
+    "rarity_zhs": "稀有",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "SHIP_IN_A_BOTTLE",
+    "name": {
+      "eng": "Ship in a Bottle",
+      "zhs": "瓶中船"
+    },
+    "desc": {
+      "eng": "Gain 10 Block. Next turn, gain 10 Block.",
+      "zhs": "获得10点格挡。在下个回合开始时获得10点格挡。"
+    },
+    "template": {
+      "eng": "Gain [blue]{Block:diff()}[/blue] [gold]Block[/gold]. Next turn, gain [blue]{Block:diff()}[/blue] [gold]Block[/gold].",
+      "zhs": "获得[blue]{Block:diff()}[/blue]点[gold]格挡[/gold]。在下个回合开始时获得[blue]{Block:diff()}[/blue]点[gold]格挡[/gold]。"
+    },
+    "rarity": "Rare",
+    "rarity_zhs": "稀有",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "SKILL_POTION",
+    "name": {
+      "eng": "Skill Potion",
+      "zhs": "技能药水"
+    },
+    "desc": {
+      "eng": "Choose 1 of 3 random Skill cards to add into your Hand. It's free to play this turn.",
+      "zhs": "从3张随机技能牌中选择1张加入你的手牌。这张牌在本回合可以免费打出。"
+    },
+    "template": {
+      "eng": "Choose [blue]1[/blue] of [blue]3[/blue] random Skill cards to add into your [gold]Hand[/gold]. It's free to play this turn.",
+      "zhs": "从[blue]3[/blue]张随机技能牌中选择[blue]1[/blue]张加入你的[gold]手牌[/gold]。这张牌在本回合可以免费打出。"
+    },
+    "rarity": "Common",
+    "rarity_zhs": "普通",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "SNECKO_OIL",
+    "name": {
+      "eng": "Snecko Oil",
+      "zhs": "异蛇之油"
+    },
+    "desc": {
+      "eng": "Draw 7 cards. Randomize the cost of cards in your Hand this turn.",
+      "zhs": "抽7张牌。在本回合随机化你手牌中所有牌的耗能。"
+    },
+    "template": {
+      "eng": "Draw [blue]{Cards}[/blue] cards. Randomize the cost of cards in your [gold]Hand[/gold] this turn.",
+      "zhs": "抽[blue]{Cards}[/blue]张牌。在本回合随机化你[gold]手牌[/gold]中所有牌的耗能。"
+    },
+    "rarity": "Rare",
+    "rarity_zhs": "稀有",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "SOLDIERS_STEW",
+    "name": {
+      "eng": "Soldier's Stew",
+      "zhs": "士兵炖汤"
+    },
+    "desc": {
+      "eng": "All cards containing Strike gain 1 Replay this combat.",
+      "zhs": "在本场战斗中，所有名字中有“打击”的牌获得重放：1。"
+    },
+    "template": {
+      "eng": "All cards containing [gold]Strike[/gold] gain [blue]1[/blue] [gold]Replay[/gold] this combat.",
+      "zhs": "在本场战斗中，所有名字中有“[gold]打击[/gold]”的牌获得[gold]重放[/gold]：[blue]1[/blue]。"
+    },
+    "rarity": "Rare",
+    "rarity_zhs": "稀有",
+    "pool": [
+      "IRONCLAD_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "SPEED_POTION",
+    "name": {
+      "eng": "Speed Potion",
+      "zhs": "速度药水"
+    },
+    "desc": {
+      "eng": "Gain 5 Dexterity. At the end of your turn, lose 5 Dexterity.",
+      "zhs": "获得5点敏捷。在你的这个回合结束时，失去5点敏捷。"
+    },
+    "template": {
+      "eng": "Gain [blue]{DexterityPower}[/blue] [gold]Dexterity[/gold]. At the end of your turn, lose [blue]{DexterityPower}[/blue] [gold]Dexterity[/gold].",
+      "zhs": "获得[blue]{DexterityPower}[/blue]点[gold]敏捷[/gold]。在你的这个回合结束时，失去[blue]{DexterityPower}[/blue]点[gold]敏捷[/gold]。"
+    },
+    "rarity": "Common",
+    "rarity_zhs": "普通",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "STABLE_SERUM",
+    "name": {
+      "eng": "Stable Serum",
+      "zhs": "稳定血清"
+    },
+    "desc": {
+      "eng": "Retain your Hand for 2 turns.",
+      "zhs": "保留你的手牌2回合。"
+    },
+    "template": {
+      "eng": "[gold]Retain[/gold] your [gold]Hand[/gold] for [blue]{Repeat}[/blue] {Repeat:plural:turn|turns}.",
+      "zhs": "[gold]保留[/gold]你的[gold]手牌[/gold][blue]{Repeat}[/blue]回合。"
+    },
+    "rarity": "Uncommon",
+    "rarity_zhs": "罕见",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "STAR_POTION",
+    "name": {
+      "eng": "Star Potion",
+      "zhs": "星星药水"
+    },
+    "desc": {
+      "eng": "Gain 3★.",
+      "zhs": "获得3★。"
+    },
+    "template": {
+      "eng": "Gain {Stars:starIcons()}.",
+      "zhs": "获得{Stars:starIcons()}。"
+    },
+    "rarity": "Common",
+    "rarity_zhs": "普通",
+    "pool": [
+      "REGENT_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "STRENGTH_POTION",
+    "name": {
+      "eng": "Strength Potion",
+      "zhs": "力量药水"
+    },
+    "desc": {
+      "eng": "Gain 2 Strength.",
+      "zhs": "获得2点力量。"
+    },
+    "template": {
+      "eng": "Gain [blue]{StrengthPower}[/blue] [gold]Strength[/gold].",
+      "zhs": "获得[blue]{StrengthPower}[/blue]点[gold]力量[/gold]。"
+    },
+    "rarity": "Common",
+    "rarity_zhs": "普通",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "SWIFT_POTION",
+    "name": {
+      "eng": "Swift Potion",
+      "zhs": "迅捷药水"
+    },
+    "desc": {
+      "eng": "Draw 3 cards.",
+      "zhs": "抽3张牌。"
+    },
+    "template": {
+      "eng": "Draw [blue]{Cards}[/blue] {Cards:plural:card|cards}.",
+      "zhs": "抽[blue]{Cards}[/blue]张牌。"
+    },
+    "rarity": "Common",
+    "rarity_zhs": "普通",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "TOUCH_OF_INSANITY",
+    "name": {
+      "eng": "Touch of Insanity",
+      "zhs": "癫狂之触"
+    },
+    "desc": {
+      "eng": "Choose a card in your Hand. It is free to play this combat.",
+      "zhs": "选择你手牌中的一张牌，使其在本场战斗可以免费打出。"
+    },
+    "template": {
+      "eng": "Choose a card in your [gold]Hand[/gold]. It is free to play this combat.",
+      "zhs": "选择你[gold]手牌[/gold]中的一张牌，使其在本场战斗可以免费打出。"
+    },
+    "rarity": "Uncommon",
+    "rarity_zhs": "罕见",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "VULNERABLE_POTION",
+    "name": {
+      "eng": "Vulnerable Potion",
+      "zhs": "易伤药水"
+    },
+    "desc": {
+      "eng": "Apply 3 Vulnerable.",
+      "zhs": "给予3层易伤。"
+    },
+    "template": {
+      "eng": "Apply [blue]{VulnerablePower}[/blue] [gold]Vulnerable[/gold].",
+      "zhs": "给予[blue]{VulnerablePower}[/blue]层[gold]易伤[/gold]。"
+    },
+    "rarity": "Common",
+    "rarity_zhs": "普通",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  },
+  {
+    "id": "WEAK_POTION",
+    "name": {
+      "eng": "Weak Potion",
+      "zhs": "虚弱药水"
+    },
+    "desc": {
+      "eng": "Apply 3 Weak.",
+      "zhs": "给予3层虚弱。"
+    },
+    "template": {
+      "eng": "Apply [blue]{WeakPower}[/blue] [gold]Weak[/gold].",
+      "zhs": "给予[blue]{WeakPower}[/blue]层[gold]虚弱[/gold]。"
+    },
+    "rarity": "Common",
+    "rarity_zhs": "普通",
+    "pool": [
+      "SHARED_POTION_POOL"
+    ],
+    "text_status": "steam"
+  }
+]

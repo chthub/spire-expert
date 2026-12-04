@@ -1,0 +1,9 @@
+# 按顺序应用到上游固定提交；build_sts2_rs.sh 与 tests/test_gamedb.py 读取本清单。
+0001-event-exclusions.patch
+0002-wire-versioned-round-trip.patch
+0003-search-knob-overrides.patch
+0006-reward-parity-fixes.patch
+0007-event-eligibility.patch
+0008-entropy-transform.patch
+0009-player-choices.patch
+0011-reward-menu.patch

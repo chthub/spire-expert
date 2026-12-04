@@ -1,0 +1,563 @@
+Source: spire-expert integration changes against https://github.com/tfriedel/spire-mentor
+Upstream-base: 66979787682481dfd0277900e15e64e37ff57afb
+License: MIT; retain upstream attribution from LICENSES/.
+Purpose: 0007-event-eligibility
+
+diff --git a/sts2-rs/crates/sts2-content/src/events/act2_hive.rs b/sts2-rs/crates/sts2-content/src/events/act2_hive.rs
+index 60639de..2d0ef35 100644
+--- a/sts2-rs/crates/sts2-content/src/events/act2_hive.rs
++++ b/sts2-rs/crates/sts2-content/src/events/act2_hive.rs
+@@ -1090,69 +1090,13 @@ pub const FAKE_MERCHANT: EventSpec = EventSpec {
+ // ── FieldOfManSizedHoles ─────────────────────────────────────────────
+ 
+ fn field_of_man_sized_holes_resist(state: &mut RunState) -> EventOutcome {
+-    // C# `FieldOfManSizedHoles.Resist`: `FromDeckForRemoval(CardsVar=2)` →
+-    // remove, THEN `AddCursesToDeck<Normality>`. Normality lands after the
+-    // removal, so defer it past the batch (interactive) / append after the auto
+-    // front-removal — same shape as `wellspring_bathe` / `luminous_choir_reach`.
+-    use sts2_core::cards::CardId;
+-    let normality = crate::cards::spec_index::card_pod_from_id(CardId::Normality, false);
+-    if state.interactive_card_removal {
+-        state.pending_deck_removals += 2;
+-        if let Some(card) = normality {
+-            state.pending_post_removal_cards.push(card);
+-        }
+-    } else {
+-        let _ = state.remove_cards_from_deck(2);
+-        if let Some(card) = normality {
+-            state.add_card_to_deck_with_hooks(card, sts2_core::relic_effects::AddSource::EventGain);
+-        }
+-    }
++    super::remove_two_then_add_curse(state, sts2_core::cards::CardId::Normality);
+     EventOutcome::finished("Resisted — removed 2 cards and gained a Normality curse.")
+ }
+ 
+-/// Base `EnchantmentModel.CanEnchant` (PerfectFit has no override): not
+-/// Status/Curse, unenchanted, concrete cost (`cost >= 0` folds Unplayable /
+-/// X-cost). Mirrors [`super::any_enchantable_deck_card`]'s per-card filter.
+-fn field_of_man_can_enchant(c: &sts2_core::cards::Card) -> bool {
+-    use sts2_core::cards::CardType;
+-    !matches!(c.card_type, CardType::Status | CardType::Curse)
+-        && !c.is_quest()
+-        && c.enchantments.is_empty()
+-        && c.base_cost() >= 0
+-}
+-
+ fn field_of_man_sized_holes_enter(state: &mut RunState) -> EventOutcome {
+-    // C# `FieldOfManSizedHoles.EnterYourHole`: `FromDeckForEnchantment(PerfectFit,
+-    // 1)` pick-1 → `Enchant<PerfectFit>(card, 1)`. Interactive host queues a
+-    // `pending_deck_enchants`; the grid auto-takes at <=1 eligible — same shape
+-    // as `sapphire_seed_plant`.
+-    use sts2_core::cards::EnchantmentId;
+-    let eligible = state
+-        .master_deck
+-        .iter()
+-        .filter(|c| field_of_man_can_enchant(c))
+-        .count();
+-    if state.interactive_card_transform && eligible > 1 {
+-        state
+-            .pending_deck_enchants
+-            .push(sts2_core::PendingDeckEnchant {
+-                enchantment: EnchantmentId::PerfectFit,
+-                amount: 1,
+-                type_restriction: None,
+-                secondary_type: None,
+-                optional: false,
+-            });
+-        EventOutcome::finished("Pick a card to enchant with Perfect Fit.")
+-    } else {
+-        if let Some(card) = state
+-            .master_deck
+-            .iter_mut()
+-            .find(|c| field_of_man_can_enchant(c))
+-        {
+-            card.enchantments.push((EnchantmentId::PerfectFit, 1));
+-        }
+-        EventOutcome::finished("Enchanted a card with Perfect Fit.")
+-    }
++    super::enchant_event_card(state, sts2_core::cards::EnchantmentId::PerfectFit);
++    EventOutcome::finished("Enchanted a card with Perfect Fit.")
+ }
+ 
+ const FIELD_OF_MAN_SIZED_HOLES_OPTIONS: &[EventOptionSpec] = &[
+@@ -1398,31 +1342,7 @@ fn luminous_choir_generate_options(state: &RunState, _spec: &EventSpec) -> Vec<E
+ }
+ 
+ fn luminous_choir_reach(state: &mut RunState) -> EventOutcome {
+-    // C# `LuminousChoir.ReachIntoTheFlesh` (`LuminousChoir.cs:60-66`):
+-    //   1. `CardSelectCmd.FromDeckForRemoval(count: 2)` — pick 2 cards to remove,
+-    //   2. `CardPileCmd.RemoveFromDeck(cards)`,
+-    //   3. `AddCurseToDeck<SporeMind>` — add Spore Mind AFTER the removal.
+-    // Spore Mind is added LAST, so it must NOT be in the removal pool — defer it
+-    // via `pending_post_removal_cards` (drained when the removal batch resolves).
+-    // Mirrors `wellspring_bathe` (shared_wave_b.rs).
+-    use sts2_core::cards::CardId;
+-    let spore_mind = crate::cards::spec_index::card_pod_from_id(CardId::SporeMind, false);
+-    if state.interactive_card_removal {
+-        // Surface a removal `card_select` (the run loop offers RemoveDeckCard per
+-        // deck card while `pending_deck_removals > 0`); the deferred Spore Mind
+-        // lands once both picks complete.
+-        state.pending_deck_removals += 2;
+-        if let Some(card) = spore_mind {
+-            state.pending_post_removal_cards.push(card);
+-        }
+-    } else {
+-        // Parity-fuzz / headless auto mode: remove from the deck front + add the
+-        // curse immediately.
+-        let _ = state.remove_cards_from_deck(2);
+-        if let Some(card) = spore_mind {
+-            state.add_card_to_deck_with_hooks(card, sts2_core::relic_effects::AddSource::EventGain);
+-        }
+-    }
++    super::remove_two_then_add_curse(state, sts2_core::cards::CardId::SporeMind);
+     EventOutcome::finished("Reached into the flesh — removed 2 cards and gained Spore Mind.")
+ }
+ 
+@@ -1465,7 +1385,6 @@ const LUMINOUS_CHOIR_OPTIONS: &[EventOptionSpec] = &[
+     },
+ ];
+ 
+-/// `is_allowed`: `luminous_choir_allowed` (`gold >= 149`) — wired.
+ pub const LUMINOUS_CHOIR: EventSpec = EventSpec {
+     id: EventId::LuminousChoir,
+     python_name: "LuminousChoir",
+@@ -1510,6 +1429,7 @@ fn morphic_grove_group(state: &mut RunState) -> EventOutcome {
+     let picks: Vec<sts2_core::PendingDeckTransform> = (0..MORPHIC_GROVE_TRANSFORM_COUNT)
+         .map(|skip_reads| sts2_core::PendingDeckTransform {
+             event_stream_roll: Some((MORPHIC_GROVE_STREAM, skip_reads as u32)),
++            original_deck_limit: Some(state.master_deck.len()),
+             ..Default::default()
+         })
+         .collect();
+@@ -2519,6 +2439,11 @@ mod tests {
+         use sts2_core::cards::CardId;
+         let mut rs = RunState::new();
+         rs.interactive_card_removal = true;
++        for _ in 0..3 {
++            rs.master_deck.push(
++                crate::cards::spec_index::card_pod_from_id(CardId::StrikeIronclad, false).unwrap(),
++            );
++        }
+         let deck_before = rs.master_deck.len();
+         let outcome = (LUMINOUS_CHOIR.options[0].handler)(&mut rs);
+         assert!(outcome.finished);
+diff --git a/sts2-rs/crates/sts2-content/src/events/act2_hive_wave_b.rs b/sts2-rs/crates/sts2-content/src/events/act2_hive_wave_b.rs
+index b95a453..59eda77 100644
+--- a/sts2-rs/crates/sts2-content/src/events/act2_hive_wave_b.rs
++++ b/sts2-rs/crates/sts2-content/src/events/act2_hive_wave_b.rs
+@@ -48,7 +48,7 @@ use sts2_core::{
+ };
+ 
+ use super::{
+-    allowed_act_2_plus, any_enchantable_deck_card, default_option_info_from_spec,
++    allowed_act_2_plus, default_option_info_from_spec,
+     future_of_potions_allowed, relic_trader_allowed, slippery_bridge_allowed,
+     stone_of_all_time_allowed, EventOptionSpec, EventSpec,
+ };
+@@ -528,11 +528,8 @@ pub const SLIPPERY_BRIDGE: EventSpec = EventSpec {
+ pub const SPIRALING_WHIRLPOOL_HEAL_PCT: i32 = 33;
+ 
+ fn spiraling_whirlpool_observe(state: &mut RunState) -> EventOutcome {
+-    // Python enchants a deck card with Spiral. Enchant + card-choice
+-    // deferred; queue a card-reward placeholder so the run-loop sees
+-    // the intent.
+-    queue_card_reward(state);
+-    EventOutcome::finished("Queued enchant-with-Spiral reward.")
++    super::enchant_event_card(state, sts2_core::cards::EnchantmentId::Spiral);
++    EventOutcome::finished("Enchanted a card with Spiral.")
+ }
+ 
+ /// The Drink heal the option advertises: `SPIRALING_WHIRLPOOL_HEAL_PCT`% of
+@@ -597,8 +594,7 @@ const SPIRALING_WHIRLPOOL_OPTIONS: &[EventOptionSpec] = &[
+ pub const SPIRALING_WHIRLPOOL: EventSpec = EventSpec {
+     id: EventId::SpiralingWhirlpool,
+     python_name: "SpiralingWhirlpool",
+-    // C# `deck.Any(Spiral.CanEnchant)` — base enchant filter approximation.
+-    is_allowed: any_enchantable_deck_card,
++    is_allowed: |state| super::can_enchant_any(state, sts2_core::cards::EnchantmentId::Spiral),
+     generate_options: spiraling_whirlpool_options,
+     options: SPIRALING_WHIRLPOOL_OPTIONS,
+ };
+@@ -2553,19 +2549,18 @@ mod tests {
+         assert_eq!(render(&rs), "Take 12 damage, reroll card.");
+     }
+ 
+-    /// Kills `spiraling_whirlpool_observe -> Default::default()` (line 191):
+-    /// observe queues a card-reward placeholder AND finishes; the default
+-    /// outcome would skip the reward and leave `finished` false.
+     #[test]
+-    fn spiraling_whirlpool_observe_queues_reward_and_finishes() {
++    fn spiraling_whirlpool_observe_enchants_only_basic_strike_or_defend() {
++        crate::cards::dispatch::ensure_installed();
++        use sts2_core::cards::{CardId, EnchantmentId};
+         let mut rs = fresh();
+-        let outcome = spiraling_whirlpool_observe(&mut rs);
+-        assert!(outcome.finished);
+-        assert_eq!(
+-            rs.pending_rewards.len(),
+-            1,
+-            "observe queues one card-reward placeholder"
+-        );
++        rs.master_deck = [CardId::Bash, CardId::DefendIronclad].map(|id| {
++            crate::cards::spec_index::card_pod_from_id(id, false).unwrap()
++        }).into();
++        assert!(spiraling_whirlpool_observe(&mut rs).finished);
++        assert!(rs.pending_rewards.is_empty());
++        assert!(rs.master_deck[0].enchantments.is_empty());
++        assert!(rs.master_deck[1].has_enchantment(EnchantmentId::Spiral));
+     }
+ 
+     /// Kills `wongo_featured -> Default::default()`: featured spends 200g AND
+diff --git a/sts2-rs/crates/sts2-content/src/events/mod.rs b/sts2-rs/crates/sts2-content/src/events/mod.rs
+index af28289..0206626 100644
+--- a/sts2-rs/crates/sts2-content/src/events/mod.rs
++++ b/sts2-rs/crates/sts2-content/src/events/mod.rs
+@@ -205,39 +205,69 @@ pub fn legends_were_true_allowed(state: &RunState) -> bool {
+ // family — e.g. Ironclad RP7: Rust offered act-2-gated ThisOrThat at the
+ // act-1 cursor slot C# skipped through to WoodCarvings).
+ 
+-/// `WoodCarvings`: any Basic-rarity deck card (C# `c.Rarity == Basic &&
+-/// c.IsRemovable`; `IsRemovable` ≈ true for POD deck cards). Rarity via
+-/// the registered rank fn (C# discriminant `Basic == 1`); unregistered
+-/// (raw-core tests) ⇒ allowed.
++/// 木雕：至少一张可移除的基础牌。牌组内的基础牌也用同一条件判断变化资格。
+ #[must_use]
+ pub fn deck_has_basic_card(state: &RunState) -> bool {
+-    match sts2_core::lookup_card_rarity_rank() {
+-        Some(f) => state
+-            .master_deck
+-            .iter()
+-            .any(|c| f(c.card_id, state.game_version) == 1),
+-        None => true,
+-    }
++    state.master_deck.iter().any(|c| basic_card_can_transform(c, state.game_version))
+ }
+ 
+-/// Generic enchant-pool gate (`FieldOfManSizedHoles` /
+-/// `SpiralingWhirlpool`): any deck card the C# base
+-/// `EnchantmentModel.CanEnchant` accepts — not Status/Curse-typed, no
+-/// existing enchantment, concrete cost (`cost >= 0` folds Unplayable and
+-/// X-cost). PerfectFit has no override; Spiral's Basic Strike/Defend extra
+-/// is approximated by the base filter. `GraveOfTheForgotten` has its own
+-/// gate ([`grave_of_the_forgotten_allowed`]).
++fn basic_card_can_transform(card: &sts2_core::cards::Card, version: sts2_core::GameVersion) -> bool {
++    use crate::cards::{CardRarity, spec_index};
++    spec_index::rarity_for_card_id_in(card.card_id, version) == Some(CardRarity::Basic)
++        && spec_index::card_is_removable_instance(card)
++}
++
++/// 人形洞穴之地：牌组里至少一张可附魔的牌。
+ #[must_use]
+ pub fn any_enchantable_deck_card(state: &RunState) -> bool {
+-    use sts2_core::cards::CardType;
++    can_enchant_any(state, sts2_core::cards::EnchantmentId::PerfectFit)
++}
++
++fn can_enchant_any(state: &RunState, enchantment: sts2_core::cards::EnchantmentId) -> bool {
+     state.master_deck.iter().any(|c| {
+-        !matches!(c.card_type, CardType::Status | CardType::Curse)
+-            && !c.is_quest()
+-            && c.enchantments.is_empty()
+-            && c.base_cost() >= 0
++        sts2_core::RunManager::event_card_can_enchant(c, state.game_version, enchantment)
+     })
+ }
+ 
++/// 入池和选牌使用同一资格。恰有一张合格牌时直接附魔。
++fn enchant_event_card(state: &mut RunState, enchantment: sts2_core::cards::EnchantmentId) {
++    let version = state.game_version;
++    let mut eligible = state.master_deck.iter_mut().filter(|c| {
++        sts2_core::RunManager::event_card_can_enchant(c, version, enchantment)
++    });
++    let Some(first) = eligible.next() else { return };
++    if state.interactive_card_transform && eligible.next().is_some() {
++        state.pending_deck_enchants.push(sts2_core::PendingDeckEnchant {
++            enchantment,
++            amount: 1,
++            type_restriction: None,
++            secondary_type: None,
++            optional: false,
++        });
++    } else {
++        first.set_enchantment(enchantment, 1);
++    }
++}
++
++/// 先移除最多两张可移除的牌，再加入诅咒。无须选择时直接结算。
++fn remove_two_then_add_curse(state: &mut RunState, curse: sts2_core::cards::CardId) {
++    let curse = crate::cards::spec_index::card_pod_from_id(curse, false);
++    let mut targets = state.removal_offer_order();
++    if state.interactive_card_removal && targets.len() > 2 {
++        state.pending_deck_removals += 2;
++        state.pending_post_removal_cards.extend(curse);
++    } else {
++        targets.truncate(2);
++        targets.sort_unstable();
++        for index in targets.into_iter().rev() {
++            state.master_deck.remove(index);
++        }
++        if let Some(card) = curse {
++            state.add_card_to_deck_with_hooks(card, sts2_core::relic_effects::AddSource::EventGain);
++        }
++    }
++}
++
+ /// `GraveOfTheForgotten`: C# `IsAllowed => Players.All(HasEnchantableCards)`
+ /// with `HasEnchantableCards => deck.Any(SoulsPower.CanEnchant)`
+ /// (`GraveOfTheForgotten.cs:36-39,73-77`). `SoulsPower.CanEnchant` is the
+@@ -342,21 +372,18 @@ pub fn punch_off_allowed(state: &RunState) -> bool {
+ /// and `RunManager` pulls the event inside `CreateRoom` BEFORE
+ /// `AppendToMapPointHistory` adds the room being entered (v0.111.0
+ /// `Runs/RunManager.cs:925-929`, v0.107.1 :844-848), so the gate counts the
+-/// rooms already left behind. Rust bumps `total_floor` in `enter_room` before
+-/// the lazy `pick_event`, and its count is one below C#'s (Neow uncounted), so
+-/// the two offsets cancel: the value is `total_floor` itself. Both builds
+-/// (GH #806; the old `+ 1` let SlipperyBridge in one floor early).
++/// rooms already left behind. Rust increments its floor on entry but omits
++/// each act's ancient from its count.
+ #[must_use]
+ pub fn event_pick_total_floor(state: &RunState) -> i32 {
+-    state.total_floor
++    state.csharp_total_floor() - 1
+ }
+ 
+-/// `SlipperyBridge`: C# `TotalFloor > 6 && deck.Any(IsRemovable)` (the
+-/// deck is never empty of removable cards in practice). Same pick-time floor
+-/// as [`punch_off_allowed`].
++/// 滑脚木桥只检查已走完的楼层和是否存在可移除牌。
+ #[must_use]
+ pub fn slippery_bridge_allowed(state: &RunState) -> bool {
+-    event_pick_total_floor(state) > 6 && !state.master_deck.is_empty()
++    event_pick_total_floor(state) > 6
++        && state.master_deck.iter().any(crate::cards::spec_index::card_is_removable_instance)
+ }
+ 
+ /// `EndlessConveyor`: C# `Gold >= 120`.
+@@ -365,19 +392,26 @@ pub fn endless_conveyor_allowed(state: &RunState) -> bool {
+     state.gold >= 120
+ }
+ 
+-/// `LuminousChoir`: C# `Gold >= GoldVar(149) && RelicGrabBag.
+-/// HasAvailableRelics` (the shared bag is never exhausted in practice —
+-/// approximated true).
++/// 冷光合唱团：检查玩家袋（含商店桶及备用队列），不取遗物也不掷随机数。
+ #[must_use]
+ pub fn luminous_choir_allowed(state: &RunState) -> bool {
+-    state.gold >= 149
++    state.gold >= act2_hive::LUMINOUS_CHOIR_TRIBUTE_BASE_COST
++        && state.relic_grab_bag_by_rarity.values().flatten()
++            .chain(&state.relic_grab_bag_fallback)
++            .any(|&id| {
++                !state.relics.contains(&id)
++                    && sts2_core::runstate::relic_is_allowed_at(id, event_pick_total_floor(state))
++            })
+ }
+ 
+-/// `MorphicGrove`: C# `Gold >= 100 && deck.Count(IsTransformable) >= 2`
+-/// (every POD deck card counts as transformable).
++/// 变形灵林谷的入池条件检查牌组内 IsTransformable；选牌指令另排除任务牌。
+ #[must_use]
+ pub fn morphic_grove_allowed(state: &RunState) -> bool {
+-    state.gold >= 100 && state.master_deck.len() >= 2
++    state.gold >= act2_hive::MORPHIC_GROVE_GROUP_COST
++        && state.master_deck.iter()
++            .filter(|c| crate::cards::spec_index::card_is_removable_instance(c))
++            .take(act2_hive::MORPHIC_GROVE_TRANSFORM_COUNT).count()
++            == act2_hive::MORPHIC_GROVE_TRANSFORM_COUNT
+ }
+ 
+ /// `FakeMerchant`: C# act 2+ (`CurrentActIndex < 1 → false`), single
+@@ -757,12 +791,6 @@ mod tests {
+ 
+     // --- deck-content gates ---
+     //
+-    // `deck_has_basic_card` / `amalgamator_allowed` resolve rarity via the
+-    // registered C#-discriminant rank fn. With the registry INSTALLED a
+-    // basic-rarity card ranks 1; a Common ranks 2. The `None` (unregistered)
+-    // branch of `deck_has_basic_card` is pinned by its own process-isolated
+-    // test below (nextest runs each test in a fresh process, so installing
+-    // the registry in one test does not leak into the other).
+ 
+     #[test]
+     fn deck_has_basic_card_distinguishes_basic_from_common() {
+@@ -785,14 +813,7 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn deck_has_basic_card_unregistered_is_allowed() {
+-        // No `install_default_registry()` in this process → `None` branch.
+-        let rs = RunState::new();
+-        assert!(deck_has_basic_card(&rs)); // empty deck still allowed via None arm
+-    }
+-
+-    #[test]
+-    fn any_enchantable_deck_card_filters_type_enchant_and_cost() {
++    fn any_enchantable_deck_card_filters_type_enchantment_and_unplayable_keyword() {
+         let mut rs = RunState::new();
+         // Plain attack, no enchant, cost 1 → enchantable.
+         rs.master_deck.push(deck_card(
+@@ -834,7 +855,7 @@ mod tests {
+         rs.master_deck.push(enchanted);
+         assert!(!any_enchantable_deck_card(&rs));
+ 
+-        // Negative cost (Unplayable/X) is rejected (kills second `&&`→`||`, `>=`→`<`).
++        // 检查关键词；X 费本身不妨碍附魔。
+         rs.master_deck.clear();
+         let mut unplayable = deck_card(
+             CardId::StrikeIronclad,
+@@ -843,6 +864,8 @@ mod tests {
+         );
+         unplayable.cost = sts2_core::CardEnergyCost::new(-1);
+         rs.master_deck.push(unplayable);
++        assert!(any_enchantable_deck_card(&rs));
++        rs.master_deck[0].keyword_override = Some(sts2_core::cards::KeywordOverride::UNPLAYABLE);
+         assert!(!any_enchantable_deck_card(&rs));
+ 
+         // cost == 0 is the boundary case and IS enchantable.
+@@ -1092,12 +1115,49 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn luminous_choir_needs_149_gold() {
++    fn luminous_choir_needs_149_gold_and_an_available_relic() {
++        use sts2_core::{RelicId, runstate::RelicRarity};
+         let mut rs = RunState::new();
++        rs.act_index = 3;
++        rs.total_floor = 39;
++        rs.gold = 149;
++        assert!(!luminous_choir_allowed(&rs));
++        rs.relic_grab_bag_by_rarity.insert(RelicRarity::Rare, vec![RelicId::OldCoin]);
++        assert!(!luminous_choir_allowed(&rs));
++        rs.total_floor = 38;
++        assert!(luminous_choir_allowed(&rs));
++        rs.relic_grab_bag_by_rarity.clear();
++        rs.relic_grab_bag_fallback.push(RelicId::Anchor);
+         rs.gold = 148;
+         assert!(!luminous_choir_allowed(&rs));
+         rs.gold = 149;
+-        assert!(luminous_choir_allowed(&rs)); // boundary (kills `>=`→`<`)
++        assert!(luminous_choir_allowed(&rs));
++        assert_eq!(rs.relic_grab_bag_fallback, [RelicId::Anchor]);
++        rs.relics.push(RelicId::Anchor);
++        assert!(!luminous_choir_allowed(&rs));
++        rs.relic_grab_bag_by_rarity.insert(RelicRarity::Shop, vec![RelicId::ChemicalX]);
++        assert!(luminous_choir_allowed(&rs));
++    }
++
++    #[test]
++    fn rejected_event_advances_the_cursor_without_consuming_rng_or_visiting_it() {
++        for excluded in [false, true] {
++            let mut rs = RunState::new();
++            rs.acts[0].event_ids_shuffled = vec!["LuminousChoir", "SelfHelpBook", "RoomFullOfCheese"];
++            if excluded {
++                rs.excluded_events.insert(EventId::WoodCarvings);
++            }
++            let rng = rs.rng.up_front.counter();
++            assert_eq!(dispatch::pick_event(&mut rs, None), Some(EventId::SelfHelpBook));
++            assert_eq!(rs.acts[0].events_visited, 2);
++            assert!(!rs.visited_event_ids.contains(&EventId::LuminousChoir));
++            rs.gold = 149;
++            rs.relic_grab_bag_fallback.push(sts2_core::RelicId::Anchor);
++            assert_eq!(dispatch::pick_event(&mut rs, None), Some(EventId::RoomFullOfCheese));
++            assert_eq!(dispatch::pick_event(&mut rs, None), Some(EventId::LuminousChoir));
++            assert_eq!(rs.acts[0].events_visited, 4);
++            assert_eq!(rs.rng.up_front.counter(), rng);
++        }
+     }
+ 
+     #[test]
+diff --git a/sts2-rs/crates/sts2-content/src/events/shared_wave_b.rs b/sts2-rs/crates/sts2-content/src/events/shared_wave_b.rs
+index b26cf91..5c002f1 100644
+--- a/sts2-rs/crates/sts2-content/src/events/shared_wave_b.rs
++++ b/sts2-rs/crates/sts2-content/src/events/shared_wave_b.rs
+@@ -2488,7 +2488,11 @@ fn wood_carvings_transform(
+     let Some(target) = crate::cards::spec_index::card_pod_from_id(target_id, false) else {
+         return EventOutcome::finished(finished.to_owned());
+     };
+-    if state.interactive_card_transform {
++    let version = state.game_version;
++    let mut eligible = state.master_deck.iter().enumerate()
++        .filter(|(_, card)| super::basic_card_can_transform(card, version));
++    let Some((first, _)) = eligible.next() else { return EventOutcome::finished(finished.to_owned()) };
++    if state.interactive_card_transform && eligible.next().is_some() {
+         state
+             .pending_deck_transforms
+             .push(sts2_core::PendingDeckTransform {
+@@ -2497,21 +2501,8 @@ fn wood_carvings_transform(
+                 ..Default::default()
+             });
+     } else {
+-        // Auto mode (parity-fuzz / headless): transform the first Basic
+-        // deck card (rarity via the C#-discriminant rank fn; Basic == 1).
+-        let rank = sts2_core::lookup_card_rarity_rank();
+-        let version = state.game_version;
+-        let idx = state.master_deck.iter().position(|c| match rank {
+-            Some(f) => f(c.card_id, version) == 1,
+-            None => true,
+-        });
+-        if let Some(idx) = idx {
+-            state.master_deck.remove(idx);
+-            state.add_card_to_deck_with_hooks(
+-                target,
+-                sts2_core::relic_effects::AddSource::EventGain,
+-            );
+-        }
++        state.master_deck.remove(first);
++        state.add_card_to_deck_with_hooks(target, sts2_core::relic_effects::AddSource::EventGain);
+     }
+     EventOutcome::finished(finished.to_owned())
+ }
+@@ -2521,34 +2512,19 @@ fn wood_carvings_bird(state: &mut RunState) -> EventOutcome {
+ }
+ 
+ fn wood_carvings_snake(state: &mut RunState) -> EventOutcome {
+-    // C# `Snake` (`WoodCarvings.cs:67`): `CardSelectCmd.FromDeckForEnchantment(
+-    // Slither, 1)` then `CardCmd.Enchant<Slither>(card, 1m)`.
+-    use sts2_core::cards::EnchantmentId;
+-    if state.interactive_card_transform {
+-        state
+-            .pending_deck_enchants
+-            .push(sts2_core::PendingDeckEnchant {
+-                enchantment: EnchantmentId::Slither,
+-                amount: 1,
+-                type_restriction: None,
+-                secondary_type: None,
+-                optional: false,
+-            });
+-    } else {
+-        // Auto mode: enchant the first eligible card (mirror of
+-        // `RunManager::enchant_eligible_deck_indices`'s filter).
+-        use sts2_core::cards::CardType;
+-        if let Some(card) = state.master_deck.iter_mut().find(|c| {
+-            !matches!(c.card_type, CardType::Status | CardType::Curse)
+-                && c.enchantments.is_empty()
+-                && c.base_cost() >= 0
+-        }) {
+-            card.enchantments.push((EnchantmentId::Slither, 1));
+-        }
+-    }
++    super::enchant_event_card(state, sts2_core::cards::EnchantmentId::Slither);
+     EventOutcome::finished("Enchanted a card with Slither.")
+ }
+ 
++fn wood_carvings_options(state: &RunState, spec: &EventSpec) -> Vec<EventOptionInfo> {
++    let mut options = default_option_info_from_spec(state, spec);
++    if !super::can_enchant_any(state, sts2_core::cards::EnchantmentId::Slither) {
++        options[1].enabled = false;
++        options[1].loc_key = "WOOD_CARVINGS.pages.INITIAL.options.SNAKE_LOCKED";
++    }
++    options
++}
++
+ fn wood_carvings_torus(state: &mut RunState) -> EventOutcome {
+     wood_carvings_transform(
+         state,
+@@ -2594,7 +2570,7 @@ pub const WOOD_CARVINGS: EventSpec = EventSpec {
+     id: EventId::WoodCarvings,
+     python_name: "WoodCarvings",
+     is_allowed: deck_has_basic_card,
+-    generate_options: default_option_info_from_spec,
++    generate_options: wood_carvings_options,
+     options: WOOD_CARVINGS_OPTIONS,
+ };
+ 

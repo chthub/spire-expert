@@ -1,0 +1,485 @@
+Source: spire-expert integration changes against https://github.com/tfriedel/spire-mentor
+Upstream-base: 66979787682481dfd0277900e15e64e37ff57afb
+License: MIT; retain upstream attribution from LICENSES/.
+Purpose: 0006-reward-parity-fixes
+
+diff --git a/sts2-rs/crates/sts2-content/src/cards/spec_index.rs b/sts2-rs/crates/sts2-content/src/cards/spec_index.rs
+index 4fc05b2..806f835 100644
+--- a/sts2-rs/crates/sts2-content/src/cards/spec_index.rs
++++ b/sts2-rs/crates/sts2-content/src/cards/spec_index.rs
+@@ -1811,6 +1811,28 @@ const CURSE_CARD_POOL: &[CardId] = &[
+     CardId::Writhe,
+ ];
+ 
++/// 状态稀有度跳过普通、罕见、稀有筛选，但不决定用哪个牌池。
++pub(crate) fn status_rarity_transform_options(
++    original: CardId,
++    version: sts2_core::GameVersion,
++    in_combat: bool,
++    multiplayer: bool,
++) -> impl Iterator<Item = CardId> {
++    // StatusCardPool.cs:17–33；衍生池名单独立于状态池。
++    const STATUS_POOL: &[CardId] = &[
++        CardId::Beckon, CardId::Burn, CardId::Dazed, CardId::Debris,
++        CardId::FranticEscape, CardId::Infection, CardId::Wither, CardId::Slimed,
++        CardId::Soot, CardId::Toxic, CardId::Void, CardId::Wound,
++    ];
++    let tokens = super::pool_order::token_pool(version);
++    let pool = if tokens.contains(&original) { tokens } else { STATUS_POOL };
++    pool.iter().copied().filter(move |&id| {
++        id != original
++            && (!in_combat || super::colorless::helpers::card_can_be_generated_in_combat(id))
++            && (multiplayer || !is_multiplayer_only(id))
++    })
++}
++
+ /// Shared candidate pool for an out-of-combat card transform: the
+ /// candidate slice filtered to `{Common, Uncommon, Rare}`, minus
+ /// multiplayer-only entries and the original card (see
+@@ -1840,6 +1862,9 @@ fn transform_replacement_pool(
+     // (CardModel.cs:273-281) + the Event/Ancient/Token/Quest → ColorlessCardPool
+     // override (CardFactory.cs:126-131).
+     let original_rarity = rarity_for_card_id_in(original_id, version);
++    if original_rarity == Some(CardRarity::Status) {
++        return status_rarity_transform_options(original_id, version, false, false).collect();
++    }
+     // A Curse original's `Pool` is `CurseCardPool`, and
+     // `GetFilteredTransformationOptions` skips the Common/Uncommon/Rare band
+     // for Status/Curse originals (`(uint)(rarity - 8) > 1u`,
+@@ -1862,8 +1887,8 @@ fn transform_replacement_pool(
+         COLORLESS_SPECS
+     } else {
+         // `original.Pool`: the colour pool that OWNS the card, independent of
+-        // which deck currently holds it. `None` => colorless / status / curse
+-        // / unported => ColorlessCardPool (colorless originals land here).
++        // which deck currently holds it. `None` => colorless / unported.
++        // 状态与诅咒已在上方各自按原牌池处理。
+         match character_for_card_id(original_id) {
+             Some(owner) => specs_for_character(owner),
+             None => COLORLESS_SPECS,
+@@ -2786,32 +2811,34 @@ pub fn roll_card_reward_cards(
+         let rarity = rs
+             .card_rarity_odds
+             .roll_with_dotnet(&mut rs.rng.rewards, context);
+-        let cr = reward_rarity_to_card_rarity(rarity);
+-        // 2. Candidates for the rolled rarity, minus already-picked.
+-        let mut candidates: Vec<CardId> = if has_custom {
+-            custom_ids
+-                .iter()
+-                .copied()
+-                .filter(|&id| rarity_for_card_id_in(id, version) == Some(cr))
+-                .collect()
+-        } else {
+-            eligible_ids_for_rarity_in(&character_ids, include_colorless, cr, version)
+-        };
+-        candidates.retain(|id| !chosen_ids.contains(id));
+-        if candidates.is_empty() {
++        // 替补只换候选池，不再判定稀有度，也不改写刚更新的保底。
++        let Some((picked_rarity, candidates)) = reward_rarity_with_candidates(rarity, |r| {
++            let cr = reward_rarity_to_card_rarity(r);
++            let mut candidates: Vec<CardId> = if has_custom {
++                custom_ids
++                    .iter()
++                    .copied()
++                    .filter(|&id| rarity_for_card_id_in(id, version) == Some(cr))
++                    .collect()
++            } else {
++                eligible_ids_for_rarity_in(&character_ids, include_colorless, cr, version)
++            };
++            candidates.retain(|id| !chosen_ids.contains(id));
++            candidates
++        }) else {
+             continue;
+-        }
++        };
+         let idx = rs
+             .rng
+             .rewards
+             .next_int_exclusive(0, candidates.len() as i32) as usize;
+         let pick = candidates[idx];
+         chosen_ids.insert(pick);
+-        // 3. Upgrade roll AFTER the pick (consumes Rewards).
++        // 升级率取实际抽到的牌的稀有度。
+         let upgraded = roll_upgrade
+             && roll_for_upgrade_with_dotnet(
+                 &mut rs.rng.rewards,
+-                rarity,
++                picked_rarity,
+                 act_index,
+                 ascension_level,
+                 upgrade_base,
+@@ -3158,12 +3185,24 @@ fn append_lasting_candy_power_reward_v0111(
+     }
+ }
+ 
+-/// Next-highest reward rarity for the merchant card-rarity escalation
+-/// loop (`CardFactory.CreateForMerchant`'s `while list.Count == 0:
+-/// rolledRarity = rolledRarity.GetNextHighestRarity()`). Common →
+-/// Uncommon → Rare → exhausted (`None`). Mirrors C#
+-/// `CardRarityExtensions.GetNextHighestRarity` for the three reachable
+-/// shop rarities.
++/// 从原判定开始，按普通→罕见→稀有→普通筛候选，每档最多检查一次。
++fn reward_rarity_with_candidates(
++    rolled: sts2_core::card_rewards::RewardRarity,
++    mut candidates_for: impl FnMut(sts2_core::card_rewards::RewardRarity) -> Vec<CardId>,
++) -> Option<(sts2_core::card_rewards::RewardRarity, Vec<CardId>)> {
++    use sts2_core::card_rewards::RewardRarity as RR;
++    let mut rarity = rolled;
++    for _ in 0..3 {
++        let candidates = candidates_for(rarity);
++        if !candidates.is_empty() {
++            return Some((rarity, candidates));
++        }
++        rarity = next_highest_reward_rarity(rarity).unwrap_or(RR::Common);
++    }
++    None
++}
++
++/// 只查更高一档；需要回绕的调用者从普通档继续。
+ const fn next_highest_reward_rarity(
+     r: sts2_core::card_rewards::RewardRarity,
+ ) -> Option<sts2_core::card_rewards::RewardRarity> {
+@@ -3267,28 +3306,20 @@ fn merchant_roll_character_card_slot(
+     use sts2_core::shop::{card_price, ShopCardEntry};
+     // v0.113.0 rolls the rarity and the upgrade on `Shops`
+     // (`CardFactory.CreateForMerchant`, `CardRarityOdds` rng override).
+-    let mut rarity = rs
++    let rolled = rs
+         .card_rarity_odds
+         .roll_without_changing_odds_with_dotnet(rs.rng.shops_or_rewards(), RarityContext::Shop);
+     let version = rs.game_version;
+-    let mut candidates =
+-        merchant_character_candidates_in(character, rarity, want_type, chosen, version);
+-    while candidates.is_empty() {
+-        match next_highest_reward_rarity(rarity) {
+-            Some(next) => {
+-                rarity = next;
+-                candidates =
+-                    merchant_character_candidates_in(character, rarity, want_type, chosen, version);
+-            }
+-            None => break,
+-        }
+-    }
+-    let pick = if candidates.is_empty() {
+-        None
+-    } else {
+-        let idx = rs.rng.shops.next_int_exclusive(0, candidates.len() as i32) as usize;
+-        Some(candidates[idx])
+-    };
++    let (rarity, pick) = reward_rarity_with_candidates(rolled, |r| {
++        merchant_character_candidates_in(character, r, want_type, chosen, version)
++    })
++    .map_or(
++        (sts2_core::card_rewards::RewardRarity::Rare, None),
++        |(r, candidates)| {
++            let idx = rs.rng.shops.next_int_exclusive(0, candidates.len() as i32) as usize;
++            (r, Some(candidates[idx]))
++        },
++    );
+     let _ = rs.rng.shops_or_rewards().next_float(1.0);
+     let price = if on_sale {
+         let _discard = card_price(rarity, &mut rs.rng.shops, false, false);
+@@ -3377,15 +3408,15 @@ fn merchant_roll_relic_slot(
+         sts2_core::shop::is_relic_allowed_in_shops(id) && !extra_exclude.contains(&id)
+     });
+     let jitter = sts2_core::shop::merchant_relic_jitter(&mut rs.rng.shops);
+-    let (relic_id, cost_rarity) = match pulled {
+-        Some((id, bucket_rarity)) => (Some(id), bucket_rarity),
+-        None => (None, slot_rarity),
++    // 袋中没有合格遗物时，头环不受上架或补货黑名单限制，基础价为 1。
++    let (id, base_cost) = match pulled {
++        Some((id, bucket_rarity)) => (id, merchant_relic_cost(bucket_rarity)),
++        None => (sts2_core::relics::RelicId::Circlet, 1),
+     };
+-    // `(float)MerchantCost * jitter`, banker's — single precision as in C#.
+-    let price = sts2_core::shop::merchant_round(merchant_relic_cost(cost_rarity), jitter);
++    let price = sts2_core::shop::merchant_round(base_cost, jitter);
+     ShopRelicEntry {
+         relic_rarity: relic_rarity_to_shop(slot_rarity),
+-        relic_id,
++        relic_id: Some(id),
+         price,
+     }
+ }
+@@ -4211,50 +4242,61 @@ mod tests {
+         );
+     }
+ 
+-    /// The custom-pool candidate filter (1851:54) must keep ONLY cards
+-    /// whose rarity EQUALS the rolled rarity. We pass an all-Uncommon
+-    /// custom pool and 12 rolls: in the regular context Common dominates,
+-    /// so under the correct `==` filter a card is produced ONLY on the
+-    /// (few) Uncommon rolls — a small slate. The `==`→`!=` mutant inverts
+-    /// this: it admits the Uncommon pool on every NON-Uncommon roll, so
+-    /// nearly every roll yields a card and the slate balloons.
+-    ///
+-    /// v0.107.1: re-seeded to `RunRngSet::new(2)` (the default seed 0 now
+-    /// rolls 7/12 Uncommon under MegaRandom — Common no longer dominates that
+-    /// seed, which would invert the discrimination). Seed 2 produces 1 card
+-    /// under the correct filter; we assert `<= 5` (well under the ~11 the
+-    /// inverting mutant would emit).
+     #[test]
+-    fn roll_card_reward_cards_custom_pool_filters_to_rolled_rarity() {
+-        let uncommons: Vec<CardId> = specs_for_character(CharacterId::Ironclad)
+-            .iter()
+-            .map(|f| f())
+-            .filter(|s| s.rarity == CardRarity::Uncommon && !is_multiplayer_only(s.id))
+-            .map(|s| s.id)
+-            .collect();
+-        assert!(
+-            uncommons.len() >= 10,
+-            "need a large distinct Uncommon pool so the mutant can balloon the slate"
+-        );
++    fn roll_card_reward_cards_wraps_after_unique_rare_and_keeps_rolled_odds() {
++        use sts2_core::card_rewards::{RarityContext, RewardRarity};
++        use sts2_core::run_rng_set::RunRngSet;
++
+         let mut rs = RunState::new();
+-        rs.rng = sts2_core::run_rng_set::RunRngSet::new(2);
++        rs.game_version = sts2_core::GameVersion::V0_111_0;
++        rs.act_index = 3;
++        rs.card_rarity_odds.current_value = 0.2;
+         let opts = sts2_core::runstate::CardRewardGenerationOptions {
++            context: "boss",
+             has_custom_card_pool: true,
+-            custom_card_ids: uncommons,
+-            num_cards: 12,
+-            roll_upgrade: false,
++            custom_card_ids: vec![CardId::PrimalForce, CardId::Anger, CardId::Armaments],
++            is_from_combat: true,
+             ..Default::default()
+         };
++
++        // 主动挑出第 2 张的升级样本落在 (0, 50%] 的种子，区分普通与稀有升级率。
++        let rng = (20..120)
++            .map(|seed| RunRngSet::new(seed).rewards)
++            .find(|rng| {
++                let mut probe = rng.clone();
++                for _ in 0..5 {
++                    let _ = probe.next_float_f32();
++                }
++                let upgrade = probe.next_float_f32();
++                upgrade > 0.0 && upgrade <= 0.5
++            })
++            .expect("第 2 张触发普通牌升级率");
++        rs.rng.rewards = rng.clone();
++        let mut expected_rng = rng;
++        let mut expected_odds = rs.card_rarity_odds;
++        for n in [1, 2, 1] {
++            assert_eq!(
++                expected_odds.roll_with_dotnet(&mut expected_rng, RarityContext::Boss),
++                RewardRarity::Rare
++            );
++            let _ = expected_rng.next_int_exclusive(0, n);
++            let sample = expected_rng.next_float_f32();
++            assert!(sample > 0.0);
++        }
++
+         let cards = roll_card_reward_cards(&mut rs, opts, CharacterId::Ironclad);
+-        // Every produced card is Uncommon (pool is all-Uncommon) — the
+-        // discriminating signal is the COUNT, not the rarity.
+-        assert!(
+-            cards.len() <= 5,
+-            "Common-dominated rolls should yield only the few Uncommon-roll \
+-             slots ({} cards) — a ballooned slate means the rarity filter \
+-             admitted off-rarity cards (== → != mutant)",
+-            cards.len()
++        assert_eq!(cards.len(), 3);
++        assert_eq!(cards[0].card_id, CardId::PrimalForce);
++        assert!(!cards[0].upgraded);
++        assert!(cards[1].upgraded);
++        assert_eq!(
++            [cards[1].card_id, cards[2].card_id]
++                .into_iter()
++                .collect::<std::collections::BTreeSet<_>>(),
++            [CardId::Anger, CardId::Armaments].into_iter().collect(),
+         );
++        assert_eq!(rs.rng.rewards, expected_rng);
++        assert_eq!(rs.card_rarity_odds, expected_odds);
+     }
+ 
+     /// The upgrade short-circuit `roll_upgrade && roll_for_upgrade(...)`
+@@ -4312,9 +4354,7 @@ mod tests {
+     #[test]
+     fn roll_card_reward_cards_honors_custom_pool() {
+         let mut rs = RunState::new();
+-        // Bash is Uncommon, Anger/Armaments are Common — validates
+-        // that the per-rarity filter on `custom_card_ids` skips
+-        // off-rarity ids rather than picking them.
++        // 自定义牌池不可越界；替补也只能从池内选。
+         let opts = sts2_core::runstate::CardRewardGenerationOptions {
+             has_custom_card_pool: true,
+             custom_card_ids: vec![CardId::Anger, CardId::Armaments, CardId::Bash],
+@@ -4983,6 +5023,59 @@ mod tests {
+     /// `merchant_relic_cost` returns the distinct per-rarity base price (kills
+     /// the `-> 0 / 1 / -1` body replacements on line 1948 — those would
+     /// collapse every rarity to one constant).
++    #[test]
++    fn merchant_character_slot_wraps_from_rare_to_common() {
++        use std::collections::BTreeSet;
++        use sts2_core::card_rewards::RewardRarity;
++
++        let mut rs = RunState::new();
++        rs.game_version = sts2_core::GameVersion::V0_111_0;
++        rs.card_rarity_odds.current_value = 1.0;
++        let odds = rs.card_rarity_odds;
++        let character = CharacterId::Ironclad;
++        let mut chosen: BTreeSet<_> = specs_in(specs_for_character(character), rs.game_version)
++            .filter(|s| s.card_type == CardType::Attack && s.id != CardId::Anger)
++            .map(|s| s.id)
++            .collect();
++        let entry = merchant_roll_character_card_slot(
++            &mut rs,
++            character,
++            CardType::Attack,
++            false,
++            &mut chosen,
++        );
++        assert_eq!(entry.rarity, RewardRarity::Common);
++        assert_eq!(entry.card.unwrap().card_id, CardId::Anger);
++        assert!(chosen.contains(&CardId::Anger));
++        assert_eq!(rs.card_rarity_odds, odds);
++    }
++
++    #[test]
++    fn merchant_relic_slots_use_circlet_after_bag_exhaustion() {
++        use sts2_core::shop::ShopSlot;
++        use sts2_core::RelicId;
++
++        let mut rs = RunState::new();
++        rs.game_version = sts2_core::GameVersion::V0_111_0;
++        assert!(rs.relic_grab_bag_by_rarity.is_empty());
++        assert!(rs.relic_grab_bag_fallback.is_empty());
++        let mut inv = generate_merchant_inventory(&mut rs, CharacterId::Ironclad);
++        assert_eq!(inv.relics.len(), 3);
++        for entry in &inv.relics {
++            assert_eq!(entry.relic_id, Some(RelicId::Circlet));
++            assert_eq!(entry.price, 1);
++        }
++
++        // 另两槽仍陈列头环；黑名单不拦住兜底，补货只读一次商店价格随机数。
++        rs.relics.push(RelicId::Circlet);
++        let mut expected_shops = rs.rng.shops.clone();
++        let _ = sts2_core::shop::merchant_relic_jitter(&mut expected_shops);
++        restock_shop_entry(&mut rs, &mut inv, ShopSlot::Relic(0));
++        assert_eq!(inv.relics[0].relic_id, Some(RelicId::Circlet));
++        assert_eq!(inv.relics[0].price, 1);
++        assert_eq!(rs.rng.shops, expected_shops);
++    }
++
+     #[test]
+     fn merchant_relic_cost_per_rarity_base_prices() {
+         use sts2_core::runstate::RelicRarity;
+diff --git a/sts2-rs/crates/sts2-content/src/relics/rare.rs b/sts2-rs/crates/sts2-content/src/relics/rare.rs
+index fb95983..bedf6bc 100644
+--- a/sts2-rs/crates/sts2-content/src/relics/rare.rs
++++ b/sts2-rs/crates/sts2-content/src/relics/rare.rs
+@@ -2167,21 +2167,20 @@ mod tests {
+ 
+     // ─── sts2-rs-vk9av: end-to-end integration via RunState::roll_potion_reward ───
+ 
+-    /// With WhiteBeastStatue equipped, `roll_potion_reward` returns
+-    /// true for every combat-room invocation across 50 rolls (force
+-    /// path bypasses the odds entirely).
++    /// 白兽雕像在 v0.111.0 强制掉落时，不读取掉落随机数，也不改保底。
+     #[test]
+-    fn roll_potion_reward_with_white_beast_statue_always_drops_on_combat() {
++    fn roll_potion_reward_with_white_beast_statue_skips_roll_v0111() {
+         crate::relics::dispatch::ensure_installed();
+         let mut rs = RunState::new();
++        rs.game_version = sts2_core::GameVersion::V0_111_0;
++        rs.potion_reward_odds.current_value = -0.25;
+         rs.relics.push(RelicId::WhiteBeastStatue);
+-        for _ in 0..50 {
+-            for rt in [RoomType::Monster, RoomType::Elite, RoomType::Boss] {
+-                assert!(
+-                    rs.roll_potion_reward(rt),
+-                    "WhiteBeastStatue forces potion on {rt:?}"
+-                );
+-            }
++        let rng = rs.rng.rewards.clone();
++        let odds = rs.potion_reward_odds;
++        for room in [RoomType::Monster, RoomType::Elite, RoomType::Boss] {
++            assert!(rs.roll_potion_reward(room), "{room:?}");
++            assert_eq!(rs.rng.rewards, rng, "{room:?}");
++            assert_eq!(rs.potion_reward_odds, odds, "{room:?}");
+         }
+     }
+ 
+diff --git a/sts2-rs/crates/sts2-core/src/card_rewards.rs b/sts2-rs/crates/sts2-core/src/card_rewards.rs
+index d50c0ba..7040979 100644
+--- a/sts2-rs/crates/sts2-core/src/card_rewards.rs
++++ b/sts2-rs/crates/sts2-core/src/card_rewards.rs
+@@ -573,16 +573,10 @@ pub const POTION_REWARD_SWING: f32 = 0.10;
+ /// [`crate::RunState`]. Mirrors Python
+ /// `sts2-rl-agent@01c094d:sts2_env/run/odds.py::PotionRewardOdds`.
+ ///
+-/// `current_value` tracks the live drop probability (base, NOT including
+-/// the elite bonus). Each [`Self::roll`]:
+-///
+-/// - Reads `saved = current_value` (snapshot used for both branches).
+-/// - Updates `current_value`:
+-///   - `roll_val < saved OR force` → drop happened → `current_value -= SWING`.
+-///   - else → no drop → `current_value += SWING`.
+-/// - Returns `force OR roll_val < saved + elite_bonus * 0.50` (the elite
+-///   bonus is half-weighted at the return-check site, matching C#
+-///   `PotionRewardOdds.Roll`).
++/// `current_value` 记录基础掉率，不含精英额外的 12.5 个百分点。
++/// 随机命中（含精英加成）减 10 个百分点，未命中加 10 个百分点。
++/// v0.111.0 起，强制掉落由 [`crate::RunState::roll_potion_reward`]
++/// 提前返回，不进入此判定。
+ ///
+ /// Custom `PartialEq` on bit patterns: `current_value` is built from named
+ /// constants only (no NaN reachable), so bitwise comparison is total and
+@@ -626,25 +620,14 @@ impl PotionRewardOdds {
+         }
+     }
+ 
+-    /// Roll for a potion drop and update the pity counter. Returns
+-    /// `true` when a potion drops.
+-    ///
+-    /// `force = true` forces a drop regardless of the roll
+-    /// (WhiteBeastStatue + future force-listeners hit this path); the
+-    /// pity counter still updates (decrements as if a drop occurred).
+-    ///
+-    /// `is_elite` adds a half-weighted elite bonus
+-    /// (`ELITE_BONUS * 0.5 = 0.125`) to the drop threshold, and the
+-    /// pity-counter update branches on the SAME boosted condition — C#
+-    /// `PotionRewardOdds.Roll` has a single `if (force || roll < current
+-    /// + bonus*0.5)` guarding BOTH the `-0.1` pity update and the `true`
+-    /// return (`PotionRewardOdds.cs:58-72`). The earlier port updated
+-    /// pity on the base value only (a Python-pin behavior), so an elite
+-    /// roll landing inside the bonus window sent the two engines' pity
+-    /// counters 0.2 apart and flipped a later drop roll — surfaced by the
+-    /// 2026-07-18 shadow-replay census (seed 1059: elite floor 7 in sync,
+-    /// phantom potion drop + shifted card offers at floor 9).
+-    pub fn roll(&mut self, rng: &mut crate::dotnet_rng::Rng, is_elite: bool, force: bool) -> bool {
++    /// 抽取一次掉落随机数，并按实际是否掉落更新基础掉率。
++    /// `legacy_force` 仅用于旧版兼容：仍抽一次随机数，但按命中更新掉率。
++    pub fn roll(
++        &mut self,
++        rng: &mut crate::dotnet_rng::Rng,
++        is_elite: bool,
++        legacy_force: bool,
++    ) -> bool {
+         let elite_bonus = if is_elite {
+             POTION_REWARD_ELITE_BONUS
+         } else {
+@@ -652,7 +635,7 @@ impl PotionRewardOdds {
+         };
+         let threshold = self.current_value + elite_bonus * 0.5;
+         let roll_val = rng.next_float_f32();
+-        if force || roll_val < threshold {
++        if legacy_force || roll_val < threshold {
+             self.current_value -= POTION_REWARD_SWING;
+             true
+         } else {
+@@ -982,7 +965,7 @@ mod tests {
+     }
+ 
+     #[test]
+-    fn potion_reward_odds_force_always_drops_and_decrements() {
++    fn potion_reward_odds_legacy_force_always_drops_and_decrements() {
+         let mut o = PotionRewardOdds::new();
+         let mut r = crate::dotnet_rng::Rng::with_name(7, "rewards");
+         for _ in 0..50 {

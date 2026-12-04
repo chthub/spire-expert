@@ -1,0 +1,3 @@
+# Room Env
+
+eval/room_env implements chat, Responses and Anthropic Messages adapters, a per-room driver and an HTTP MCP server. Provider JSON requires protocol, model and base_url. Supply credentials through key_env or a 0600 key_file. The server listens on loopback; POST /admin/health with {} identifies its PID. Check the PID before connecting. The eight strategic_* tools return public page text. Run python -m eval.room_env.room_driver --help and python -m eval.room_env.batch --help. Each room starts a fresh conversation. AlphaDefect CPU networks play fights; results record the actual executor, format, actions and model usage. examples/pi is optional. Usage-based costs use your own prices; reasoning tokens are part of output tokens.

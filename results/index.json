@@ -1,0 +1,85 @@
+{
+ "schema": "spire-expert-result-index-v2",
+ "files": [
+  {
+   "path": "results/gpt_400.json",
+   "schema": "spire-expert-gpt-sweep-v1",
+   "source_file": "games.csv",
+   "source_sha256": "71b8de187da886fcb37c36f67c06148c7e4900a8963e2725f22c4ae7a71f3d01",
+   "tables": 8,
+   "date": "2026-12-03T03:05:32.883158+00:00",
+   "date_status": "Explicit per-table evaluation date; null means absent from archived source."
+  },
+  {
+   "path": "results/gpt_a10_50.json",
+   "schema": "spire-expert-numeric-tables-v1",
+   "source_file": "GPT_A10_50.md",
+   "source_sha256": "c5ff60a65c072ef8cd0b21355dbf918366c77740fb3b5d6540e0a8ea7ffb6e09",
+   "tables": 6,
+   "date": null,
+   "date_status": "Explicit per-table evaluation date; null means absent from archived source."
+  },
+  {
+   "path": "results/unified_v1.json",
+   "schema": "spire-expert-numeric-tables-v1",
+   "source_file": "27B统一训练_第一版.md",
+   "source_sha256": "7a4a89f2dbf6cb64442f24bbddec5eb14ca1646436f104e394c2530f6b192637",
+   "tables": 25,
+   "date": null,
+   "date_status": "Explicit per-table evaluation date; null means absent from archived source."
+  },
+  {
+   "path": "results/unified_v2.json",
+   "schema": "spire-expert-numeric-tables-v1",
+   "source_file": "27B统一训练_第二版.md",
+   "source_sha256": "986316ab52b6714d23fc49fc37b06b38140a728da54b0d8ffcb82884251e1b92",
+   "tables": 82,
+   "date": null,
+   "date_status": "Explicit per-table evaluation date; null means absent from archived source."
+  },
+  {
+   "path": "results/unified_v25.json",
+   "schema": "spire-expert-numeric-tables-v1",
+   "source_file": "27B统一训练_第2.5版.md",
+   "source_sha256": "b8b927fe8ec9a4b99d2466e6dd8807ec581bb00106a304ffd43f4871d8c128e1",
+   "tables": 27,
+   "date": null,
+   "date_status": "Explicit per-table evaluation date; null means absent from archived source."
+  },
+  {
+   "path": "results/unified_v3.json",
+   "schema": "spire-expert-numeric-tables-v1",
+   "source_file": "unified-round-3-evaluation-report",
+   "source_sha256": "263843c8f58048b09dfe6e665e2e474c37f0073d8fee44b55772e05cc083395a",
+   "tables": 20,
+   "date": null,
+   "date_status": "Explicit per-table evaluation date; null means absent from archived source."
+  },
+  {
+   "path": "results/combat_fullrun_legacy.json",
+   "schema": "spire-expert-numeric-tables-v1",
+   "source_file": "COMBAT_LLM.md",
+   "source_sha256": "c3d47685f3f81f38d965fed5b4b3809b46bf5aeadaa38e52b336fae63dab34ea",
+   "tables": 1,
+   "date": "2026-12-01",
+   "date_status": "Explicit per-table evaluation date; null means absent from archived source."
+  },
+  {
+   "path": "results/gpt_lookup_share.json",
+   "schema": "spire-expert-numeric-tables-v1",
+   "source_file": "games.csv",
+   "source_sha256": "71b8de187da886fcb37c36f67c06148c7e4900a8963e2725f22c4ae7a71f3d01",
+   "tables": 1,
+   "date": "2026-12-03",
+   "date_status": "Explicit per-table evaluation date; null means absent from archived source."
+  }
+ ],
+ "fullrun_600": {
+  "files": [
+   "results/unified_v2.json",
+   "results/unified_v25.json",
+   "results/unified_v3.json"
+  ],
+  "note": "Round-1 original report uses 300 runs; extended paired tables use 600. GPT sweep uses eight groups of 50."
+ }
+}

@@ -1,0 +1,5096 @@
+[
+  {
+    "id": "ACCELERANT",
+    "name": {
+      "eng": "Accelerant",
+      "zhs": "触媒"
+    },
+    "desc": {
+      "eng": "Poison is triggered an additional time.",
+      "zhs": "中毒会多触发一次。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "[gold]Poison[/gold] is triggered [blue]{Amount}[/blue] additional {Amount:plural:time|times}.",
+      "zhs": "[gold]中毒[/gold]会多触发[blue]{Amount}[/blue]次。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "ACCURACY",
+    "name": {
+      "eng": "Accuracy",
+      "zhs": "精准"
+    },
+    "desc": {
+      "eng": "Shivs deal additional damage.",
+      "zhs": "小刀造成额外伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "[gold]Shivs[/gold] deal [blue]{Amount}[/blue] additional damage.",
+      "zhs": "[gold]小刀[/gold]造成[blue]{Amount}[/blue]点额外伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "ADAPTABLE",
+    "name": {
+      "eng": "Adaptable",
+      "zhs": "适者生存"
+    },
+    "desc": {
+      "eng": "When this creature would be defeated, it instead revives even stronger.",
+      "zhs": "当这个怪物将要被击败时，它会复活变得更加强大。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "When [gold]{OwnerName}[/gold] would be defeated, it instead revives even stronger.",
+      "zhs": "当[gold]{OwnerName}[/gold]将要被击败时，它会复活变得更加强大。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "AFTERIMAGE",
+    "name": {
+      "eng": "Afterimage",
+      "zhs": "余像"
+    },
+    "desc": {
+      "eng": "Whenever you play a card, gain 1 Block.",
+      "zhs": "你每打出一张牌，都获得1点格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you play a card, gain [blue]{Amount}[/blue] [gold]Block[/gold].",
+      "zhs": "你每打出一张牌，都获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "AGGRESSION",
+    "name": {
+      "eng": "Aggression",
+      "zhs": "好勇斗狠"
+    },
+    "desc": {
+      "eng": "At the start of your turn, put a random Attack from your Discard Pile into your Hand and Upgrade it for the rest of combat.",
+      "zhs": "在你的回合开始时，将你弃牌堆的一张随机攻击牌放入你的手牌并将其在本场战斗中升级。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, put [blue]{Amount}[/blue] random {Amount:plural:Attack|Attacks} from your [gold]Discard Pile[/gold] into your [gold]Hand[/gold] and [gold]Upgrade[/gold] {Amount:plural:it|them} for the rest of combat.",
+      "zhs": "在你的回合开始时，将你[gold]弃牌堆[/gold]的[blue]{Amount}[/blue]张随机攻击牌放入你的[gold]手牌[/gold]并将其在本场战斗中[gold]升级[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "AMBERGRIS",
+    "name": {
+      "eng": "Ambergris",
+      "zhs": "龙涎香"
+    },
+    "desc": {
+      "eng": "Take an extra turn after this one.",
+      "zhs": "在本回合后，额外进行一个回合。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Take an extra turn after this one.",
+      "zhs": "在本回合后，额外进行一个回合。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "ANTICIPATE",
+    "name": {
+      "eng": "Anticipate",
+      "zhs": "预判"
+    },
+    "desc": {
+      "eng": "Gain Dexterity until the end of this turn.",
+      "zhs": "在本回合结束前获得敏捷。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain [blue]{Amount}[/blue] [gold]Dexterity[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前获得[blue]{Amount}[/blue]点[gold]敏捷[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "ARSENAL",
+    "name": {
+      "eng": "Arsenal",
+      "zhs": "武器库"
+    },
+    "desc": {
+      "eng": "Whenever you create a card, gain 1 Strength.",
+      "zhs": "每当你生成一张牌，就获得1点力量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you create a card, gain [blue]{Amount}[/blue] [gold]Strength[/gold].",
+      "zhs": "每当你生成一张牌，就获得[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "ARTIFACT",
+    "name": {
+      "eng": "Artifact",
+      "zhs": "人工制品"
+    },
+    "desc": {
+      "eng": "Negates debuffs.",
+      "zhs": "免疫负面效果。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "[gold]Negates[/gold] [blue]{Amount}[/blue] {Amount:plural:debuff|debuffs}.",
+      "zhs": "[gold]免疫[/gold][blue]{Amount}[/blue]次负面效果。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "ASLEEP",
+    "name": {
+      "eng": "Asleep",
+      "zhs": "沉睡"
+    },
+    "desc": {
+      "eng": "TODO",
+      "zhs": "TODO"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Awakens upon losing HP or {Amount:plural:next turn|after [blue]{}[/blue] turns}.",
+      "zhs": "在失去生命时或在[blue]{Amount}[/blue]回合后苏醒。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "AUTOMATION",
+    "name": {
+      "eng": "Automation",
+      "zhs": "自动化"
+    },
+    "desc": {
+      "eng": "Every 10 cards you draw, gain Energy.",
+      "zhs": "你每抽10张牌时，获得能量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Every [blue]{BaseCards}[/blue] cards you draw, gain {Amount:energyIcons()}.",
+      "zhs": "你每抽[blue]{BaseCards}[/blue]张牌时，获得{Amount:energyIcons()}。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "BACK_ATTACK_LEFT",
+    "name": {
+      "eng": "Back Attack",
+      "zhs": "后方攻击"
+    },
+    "desc": {
+      "eng": "Deals 50% more damage when it is attacking you from behind.",
+      "zhs": "从后方对你攻击时，造成的伤害增加50%。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "Deals [blue]50%[/blue] more damage when it is attacking you from behind.",
+      "zhs": "从后方对你攻击时，造成的伤害增加[blue]50%[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "BACK_ATTACK_RIGHT",
+    "name": {
+      "eng": "Back Attack",
+      "zhs": "后方攻击"
+    },
+    "desc": {
+      "eng": "Deals 50% more damage when it is attacking you from behind.",
+      "zhs": "从后方对你攻击时，造成的伤害增加50%。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "Deals [blue]50%[/blue] more damage when it is attacking you from behind.",
+      "zhs": "从后方对你攻击时，造成的伤害增加[blue]50%[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "BARRICADE",
+    "name": {
+      "eng": "Barricade",
+      "zhs": "壁垒"
+    },
+    "desc": {
+      "eng": "Block is not removed at the start of this creature's turn.",
+      "zhs": "格挡不会在你的回合开始时被移除。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "[gold]Block[/gold] is not removed at the start of {ApplierName.StringValue:cond:[gold]{OwnerName}'s[/gold]|your} turn.",
+      "zhs": "[gold]格挡[/gold]不会在{ApplierName.StringValue:cond:[gold]{OwnerName}的[/gold]|你的}回合开始时被移除。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "BATTLEWORN_DUMMY_TIME_LIMIT",
+    "name": {
+      "eng": "Time Limit",
+      "zhs": "时间限制"
+    },
+    "desc": {
+      "eng": "You have 3 more turns to defeat the Battleworn Dummy.",
+      "zhs": "你还有3个回合来击败战斗好伙伴。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "You have [blue]{Amount}[/blue] more {Amount:plural:turn|turns} to defeat the Battleworn Dummy.",
+      "zhs": "你还有[blue]{Amount}[/blue]个回合来击败战斗好伙伴。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "BEACON_OF_HOPE",
+    "name": {
+      "eng": "Beacon of Hope",
+      "zhs": "希望灯塔"
+    },
+    "desc": {
+      "eng": "Whenever you gain Block on your turn, other players gain half that much Block.",
+      "zhs": "每当你在你的回合获得格挡时，其他玩家获得相应一半的格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "Whenever you gain [gold]Block[/gold] on your turn, other players gain half that much [gold]Block[/gold].",
+      "zhs": "每当你在你的回合获得[gold]格挡[/gold]时，其他玩家获得相应一半的[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "BIASED_COGNITION",
+    "name": {
+      "eng": "Biased Cognition",
+      "zhs": "偏差认知"
+    },
+    "desc": {
+      "eng": "At the start of your turn, lose 1 Focus.",
+      "zhs": "在你的回合开始时，失去1点集中。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, lose [blue]{Amount}[/blue] [gold]Focus[/gold].",
+      "zhs": "在你的回合开始时，失去[blue]{Amount}[/blue]点[gold]集中[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "BLACK_HOLE",
+    "name": {
+      "eng": "Black Hole",
+      "zhs": "黑洞"
+    },
+    "desc": {
+      "eng": "Whenever you spend or gain ★, deal 3 damage to ALL enemies.",
+      "zhs": "每当你花费或获得★时，对所有敌人造成3点伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you spend or gain {singleStarIcon}, deal [blue]{Amount}[/blue] damage to ALL enemies.",
+      "zhs": "每当你花费或获得{singleStarIcon}时，对所有敌人造成[blue]{Amount}[/blue]点伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "BLOCK_NEXT_TURN",
+    "name": {
+      "eng": "Block Next Turn",
+      "zhs": "下回合格挡"
+    },
+    "desc": {
+      "eng": "At the start of your next turn, gain 4 Block.",
+      "zhs": "在你的下个回合开始时，获得4点格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your next turn, gain [blue]{Amount}[/blue] [gold]Block[/gold].",
+      "zhs": "在你的下个回合开始时，获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "BLUR",
+    "name": {
+      "eng": "Blur",
+      "zhs": "残影"
+    },
+    "desc": {
+      "eng": "Block is not removed at the start of your next turn.",
+      "zhs": "你的下一回合开始时格挡不会消失。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "[gold]Block[/gold] is not removed at the start of your next {Amount:plural:turn|{} turns}.",
+      "zhs": "你的下{Amount}个回合开始时[gold]格挡[/gold]不会消失。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "BORROWED_TIME",
+    "name": {
+      "eng": "Borrowed Time",
+      "zhs": "预借时间"
+    },
+    "desc": {
+      "eng": "Cards cost an additional Energy this turn.",
+      "zhs": "卡牌在本回合耗能增加一。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Cards cost an additional {Amount:energyIcons()} this turn.",
+      "zhs": "卡牌在本回合耗能增加{Amount:energyIcons()}。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "BUFFER",
+    "name": {
+      "eng": "Buffer",
+      "zhs": "缓冲"
+    },
+    "desc": {
+      "eng": "Prevent the next time you would lose HP.",
+      "zhs": "阻止下一次你受到的生命值损伤。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Prevent the next {Amount:plural:time|[blue]{}[/blue] times} you would lose HP.",
+      "zhs": "阻止下[blue]{Amount}[/blue]次你受到的生命值损伤。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "BURROWED",
+    "name": {
+      "eng": "Burrowed",
+      "zhs": "埋地"
+    },
+    "desc": {
+      "eng": "Block is not removed at the start of this creature's turn. Stunned if all Block is removed.",
+      "zhs": "格挡不会在其回合开始时移除。如果所有格挡被移除，则将其击晕。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "[gold]Block[/gold] is not removed at the start of [gold]{OwnerName}[/gold]'s turn. [gold]Stunned[/gold] if all [gold]Block[/gold] is removed.",
+      "zhs": "[gold]格挡[/gold]不会在[gold]{OwnerName}[/gold]的回合开始时移除。如果所有[gold]格挡[/gold]被移除，则将其[gold]击晕[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "BURST",
+    "name": {
+      "eng": "Burst",
+      "zhs": "爆发"
+    },
+    "desc": {
+      "eng": "This turn, your next Skill is played an extra time.",
+      "zhs": "本回合，你的下一张技能牌会多打出一次。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Your next {Amount:plural:Skill is|[blue]{}[/blue] Skills are} played an extra time this turn.",
+      "zhs": "本回合，你的下[blue]{Amount}[/blue]张技能牌会多打出一次。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "CACOPHONY",
+    "name": {
+      "eng": "Cacophony",
+      "zhs": "不谐合曲"
+    },
+    "desc": {
+      "eng": "Every 33 cards drawn by ALL players, deal damage to a random enemy.",
+      "zhs": "所有玩家每抽33张牌，就会对随机一名敌人造成伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "After [blue]{Cards}[/blue] {Cards:plural:card is drawn by ANY player|cards are drawn across ALL players}, deal [blue]{Amount}[/blue] damage to a random enemy.",
+      "zhs": "所有玩家再抽{Cards}张牌，就能对随机一名敌人造成[blue]{Amount}[/blue]点伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "CALAMITY",
+    "name": {
+      "eng": "Calamity",
+      "zhs": "劫难"
+    },
+    "desc": {
+      "eng": "Whenever you play an Attack, add a random Attack into your Hand.",
+      "zhs": "每当你打出一张攻击牌时，将一张随机攻击牌添加到你的手牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you play an Attack, add {Amount:plural:a random Attack|[blue]{}[/blue] random Attacks} into your [gold]Hand[/gold].",
+      "zhs": "每当你打出一张攻击牌时，将[blue]{Amount}[/blue]张随机攻击牌添加到你的[gold]手牌[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "CALCIFY",
+    "name": {
+      "eng": "Calcify",
+      "zhs": "钙化"
+    },
+    "desc": {
+      "eng": "Osty's attacks deal additional damage.",
+      "zhs": "奥斯提的攻击造成额外伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "[gold]Osty's[/gold] attacks deal [blue]{Amount}[/blue] additional damage.",
+      "zhs": "[gold]奥斯提[/gold]的攻击造成[blue]{Amount}[/blue]点额外伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "CALL_OF_THE_VOID",
+    "name": {
+      "eng": "Call of the Void",
+      "zhs": "虚空之唤"
+    },
+    "desc": {
+      "eng": "At the start of your turn, add 1 random card into your Hand and apply Ethereal to it.",
+      "zhs": "在你的回合开始时，将1张随机牌添加到你的手牌并给予其虚无。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, add [blue]{Amount}[/blue] random {Amount:plural:card|cards} into your [gold]Hand[/gold] and apply [gold]Ethereal[/gold] to {Amount:plural:it|them}.",
+      "zhs": "在你的回合开始时，将[blue]{Amount}[/blue]张随机牌添加到你的[gold]手牌[/gold]并给予其[gold]虚无[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "CHAINS_OF_BINDING",
+    "name": {
+      "eng": "Chains of Binding",
+      "zhs": "魂缚锁链"
+    },
+    "desc": {
+      "eng": "The first 3 cards drawn each turn are Afflicted with Bound.",
+      "zhs": "每回合抽到的前3张牌将会被侵蚀为魂缚。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "The first [blue]{Amount}[/blue] cards drawn each turn are Afflicted with [gold]Bound[/gold].",
+      "zhs": "每回合抽到的前[blue]{Amount}[/blue]张牌将会被侵蚀为[gold]魂缚[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "CHILD_OF_THE_STARS",
+    "name": {
+      "eng": "Child of the Stars",
+      "zhs": "群星之子"
+    },
+    "desc": {
+      "eng": "Gain 2 Block for each ★ spent.",
+      "zhs": "每花费一点★，获得2点格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain [blue]{Amount}[/blue] [gold]Block[/gold] for each {singleStarIcon} spent.",
+      "zhs": "每花费一点{singleStarIcon}，获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "CLARITY",
+    "name": {
+      "eng": "Clarity",
+      "zhs": "明晰"
+    },
+    "desc": {
+      "eng": "At the start of your next turn, draw 1 additional card.",
+      "zhs": "在你的下一个回合开始时，额外抽1张牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your next {Amount:plural:turn|[blue]{}[/blue] turns}, draw [blue]1[/blue] additional card.",
+      "zhs": "在你的下[blue]{Amount}[/blue]个回合开始时，额外抽[blue]1[/blue]张牌。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "COLOSSUS",
+    "name": {
+      "eng": "Colossus",
+      "zhs": "巨像"
+    },
+    "desc": {
+      "eng": "You receive 50% less damage from Vulnerable enemies this turn.",
+      "zhs": "本回合，你从易伤敌人处受到的伤害减少50%。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "You receive [blue]{DamageDecrease:percentLess()}%[/blue] less damage from [gold]Vulnerable[/gold] enemies {Amount:plural:this turn|for [blue]{}[/blue] turns}.",
+      "zhs": "[blue]{Amount}[/blue]回合内，你从[gold]易伤[/gold]敌人处受到的伤害减少[blue]{DamageDecrease:percentLess()}%[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "CONCOCT",
+    "name": {
+      "eng": "Concoct",
+      "zhs": "调制"
+    },
+    "desc": {
+      "eng": "Whenever you deal unblocked attack damage this turn, apply 3 Poison.",
+      "zhs": "每当你在本回合造成未被格挡的攻击伤害时，给予3层中毒。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you deal unblocked attack damage this turn, apply [blue]{Amount}[/blue] [gold]Poison[/gold].",
+      "zhs": "每当你在本回合造成未被格挡的攻击伤害时，给予[blue]{Amount}[/blue]层[gold]中毒[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "CONFUSED",
+    "name": {
+      "eng": "Confused",
+      "zhs": "混乱"
+    },
+    "desc": {
+      "eng": "The costs of your cards are randomized on draw, from 0 to 3.",
+      "zhs": "你的卡牌耗能会在抽取时变化，范围为0到3。"
+    },
+    "type": "Debuff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "The costs of your cards are randomized on draw, from [blue]0[/blue] to [blue]3[/blue].",
+      "zhs": "你的卡牌耗能会在抽取时变化，范围为[blue]0[/blue]到[blue]3[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "CONQUEROR",
+    "name": {
+      "eng": "Conqueror",
+      "zhs": "征服者"
+    },
+    "desc": {
+      "eng": "Sovereign Blade deals double damage to the enemy this turn.",
+      "zhs": "君王之剑在本回合对该敌人造成双倍伤害。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "[gold]Sovereign Blade[/gold] deals double damage to [gold]{OwnerName}[/gold] {Amount:plural:this turn|for the next [blue]{}[/blue] turns}.",
+      "zhs": "[gold]君王之剑[/gold]在[blue]{Amount}[/blue]回合内对[gold]{OwnerName}[/gold]造成双倍伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "CONSTRICT",
+    "name": {
+      "eng": "Constrict",
+      "zhs": "紧缠"
+    },
+    "desc": {
+      "eng": "While the Slithering Strangler is alive, at the end of your turn, take 1 damage.",
+      "zhs": "蛇行扼杀者存活时，在你的回合结束时受到1点伤害。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "While the Slithering Strangler is alive, at the end of your turn, take [blue]{Amount}[/blue] damage.",
+      "zhs": "蛇行扼杀者存活时，在你的回合结束时受到[blue]{Amount}[/blue]点伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "CONSUMING_SHADOW",
+    "name": {
+      "eng": "Consuming Shadow",
+      "zhs": "吞噬暗影"
+    },
+    "desc": {
+      "eng": "At the end of your turn, Evoke your leftmost Orb.",
+      "zhs": "在你的回合结束时，激发你最左侧的充能球。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the end of your turn, [gold]Evoke[/gold] your {Amount:plural:|[blue]{}[/blue] }leftmost {Amount:plural:Orb|Orbs}.",
+      "zhs": "在你的回合结束时，[gold]激发[/gold]你最左侧的[blue]{Amount}[/blue]个充能球。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "COOLANT",
+    "name": {
+      "eng": "Coolant",
+      "zhs": "冷却剂"
+    },
+    "desc": {
+      "eng": "At the start of your turn, gain 3 Block for each unique Orb you have.",
+      "zhs": "在你的回合开始时，每有一种不同的充能球获得3点格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, gain [blue]{Amount}[/blue] [gold]Block[/gold] for each unique Orb you have.",
+      "zhs": "在你的回合开始时，每有一种不同的充能球获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "COORDINATE",
+    "name": {
+      "eng": "Coordinate",
+      "zhs": "协同配合"
+    },
+    "desc": {
+      "eng": "Gain Strength until the end of this turn.",
+      "zhs": "在本回合结束前获得力量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain [blue]{Amount}[/blue] [gold]Strength[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前获得[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "CORROSIVE_WAVE",
+    "name": {
+      "eng": "Corrosive Wave",
+      "zhs": "腐蚀波"
+    },
+    "desc": {
+      "eng": "Whenever you draw a card this turn, apply 2 Poison to ALL enemies.",
+      "zhs": "你在本回合每抽到一张牌，就给予所有敌人2点中毒。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you draw a card this turn, apply [blue]{Amount}[/blue] [gold]Poison[/gold] to ALL enemies.",
+      "zhs": "你在本回合每抽到一张牌，就给予所有敌人[blue]{Amount}[/blue]点[gold]中毒[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "CORRUPTION",
+    "name": {
+      "eng": "Corruption",
+      "zhs": "腐化"
+    },
+    "desc": {
+      "eng": "Skills cost 0.\nWhenever you play a Skill, Exhaust it.",
+      "zhs": "所有技能牌耗能变为0。\n所有技能牌在打出时被消耗。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "Skills cost [blue]0[/blue].\nWhenever you play a Skill, [gold]Exhaust[/gold] it.",
+      "zhs": "所有技能牌耗能变为[blue]0[/blue]。\n所有技能牌在打出时被[gold]消耗[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "COUNTDOWN",
+    "name": {
+      "eng": "Countdown",
+      "zhs": "倒数计时"
+    },
+    "desc": {
+      "eng": "At the start of your turn, apply 6 Doom to a random enemy.",
+      "zhs": "在你的回合开始时，给予随机敌人6层灾厄。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, apply [blue]{Amount}[/blue] [gold]Doom[/gold] to a random enemy.",
+      "zhs": "在你的回合开始时，给予随机敌人[blue]{Amount}[/blue]层[gold]灾厄[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "COVERED",
+    "name": {
+      "eng": "Covered",
+      "zhs": "掩护"
+    },
+    "desc": {
+      "eng": "An ally is covering you. All attacks that would be directed to you are redirected to them instead.",
+      "zhs": "有盟友在掩护你。所有朝向你的攻击会被改为瞄准对方。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "[gold]{Applier}[/gold] is covering you. All attacks that would be directed to you are redirected to them instead.",
+      "zhs": "[gold]{Applier}[/gold]正在掩护你。所有朝向你的攻击会被改为瞄准[gold]{Applier}[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "CRAB_RAGE",
+    "name": {
+      "eng": "Crab Rage",
+      "zhs": "蟹之怒"
+    },
+    "desc": {
+      "eng": "When an ally dies, this creature gains 5 Strength and 99 Block.",
+      "zhs": "当有盟友死亡时，这个生物获得5点力量和99点格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "When an ally dies, [gold]{OwnerName}[/gold] gains [blue]{StrengthPower}[/blue] [gold]Strength[/gold] and [blue]{Block}[/blue] [gold]Block[/gold].",
+      "zhs": "当有盟友死亡时，[gold]{OwnerName}[/gold]获得[blue]{StrengthPower}[/blue]点[gold]力量[/gold]和[blue]{Block}[/blue]点[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "CREATIVE_AI",
+    "name": {
+      "eng": "Creative AI",
+      "zhs": "创造性AI"
+    },
+    "desc": {
+      "eng": "At the start of your turn, add a random Power into your Hand.",
+      "zhs": "在你的回合开始时，将一张随机能力牌添加到你的手牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, add {Amount:plural:a random Power|[blue]{}[/blue] random Powers} into your [gold]Hand[/gold].",
+      "zhs": "在你的回合开始时，将[blue]{Amount}[/blue]张随机能力牌添加到你的[gold]手牌[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "CRIMSON_MANTLE",
+    "name": {
+      "eng": "Crimson Mantle",
+      "zhs": "绯红披风"
+    },
+    "desc": {
+      "eng": "At the start of your turn, lose HP and gain Block.",
+      "zhs": "在你的回合开始时，失去生命并获得格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, lose [blue]{SelfDamage}[/blue] HP and gain [blue]{Amount}[/blue] [gold]Block[/gold].",
+      "zhs": "在你的回合开始时，失去[blue]{SelfDamage}[/blue]点生命并获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "CRUELTY",
+    "name": {
+      "eng": "Cruelty",
+      "zhs": "残酷"
+    },
+    "desc": {
+      "eng": "Vulnerable enemies take additional damage.",
+      "zhs": "以上敌人受到额外伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "[gold]Vulnerable[/gold] enemies take an additional [blue]{Amount}%[/blue] damage.",
+      "zhs": "[gold]易伤[/gold]的敌人受到[blue]{Amount}%[/blue]额外伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "CRUSH_UNDER",
+    "name": {
+      "eng": "Crush Under",
+      "zhs": "下砸"
+    },
+    "desc": {
+      "eng": "Lose Strength until the end of this turn.",
+      "zhs": "在本回合结束前失去力量。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Lose [blue]{Amount}[/blue] [gold]Strength[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前失去[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "CURIOUS",
+    "name": {
+      "eng": "Curious",
+      "zhs": "好奇"
+    },
+    "desc": {
+      "eng": "Powers cost 1 Energy less.",
+      "zhs": "能力牌的耗能减少1点能量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Powers cost [blue]{Amount}[/blue] {energyPrefix:energyIcons(1)} less.",
+      "zhs": "能力牌的耗能减少[blue]{Amount}[/blue]{energyPrefix:energyIcons(1)}。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "CURL_UP",
+    "name": {
+      "eng": "Curl Up",
+      "zhs": "蜷身"
+    },
+    "desc": {
+      "eng": "When damaged, rolls up and gains block. (Once per combat)",
+      "zhs": "受到伤害时，蜷起身子并获得格挡。（每场战斗一次）"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gains [blue]{Amount}[/blue] [gold]Block[/gold] upon first being hit.",
+      "zhs": "在第一次被命中时，获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "DAMPEN",
+    "name": {
+      "eng": "Dampen",
+      "zhs": "抑制"
+    },
+    "desc": {
+      "eng": "While Magi Knight is alive, ALL your cards are Downgraded.",
+      "zhs": "魔法骑士存活时，你的所有卡牌被降级。"
+    },
+    "type": "Debuff",
+    "stack_type": "None",
+    "smart_template": {
+      "eng": "While Magi Knight is alive, ALL your cards are [gold]Downgraded[/gold].",
+      "zhs": "魔法骑士存活时，你的所有卡牌被[gold]降级[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "DANSE_MACABRE",
+    "name": {
+      "eng": "Danse Macabre",
+      "zhs": "死亡之舞"
+    },
+    "desc": {
+      "eng": "Whenever you play a card that costs 2 Energy or more, gain 7 Block.",
+      "zhs": "每当你打出一张耗能为2或更高的牌时，获得7点格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you play a card that costs {Energy:energyIcons()} or more, gain [blue]{Amount}[/blue] [gold]Block[/gold].",
+      "zhs": "每当你打出一张耗能为{Energy:energyIcons()}或更高的牌时，获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "DARK_EMBRACE",
+    "name": {
+      "eng": "Dark Embrace",
+      "zhs": "黑暗之拥"
+    },
+    "desc": {
+      "eng": "Whenever a card is Exhausted, draw 1 card.",
+      "zhs": "每当有一张牌被消耗时，抽1张牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever a card is [gold]Exhausted[/gold], draw [blue]{Amount}[/blue] {Amount:plural:card|cards}.",
+      "zhs": "每当有一张牌被[gold]消耗[/gold]时，抽[blue]{Amount}[/blue]张牌。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "DARK_SHACKLES",
+    "name": {
+      "eng": "Dark Shackles",
+      "zhs": "黑暗镣铐"
+    },
+    "desc": {
+      "eng": "Lose Strength until the end of this turn.",
+      "zhs": "在本回合结束前失去力量。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Lose [blue]{Amount}[/blue] [gold]Strength[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前失去[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "DEBILITATE",
+    "name": {
+      "eng": "Debilitate",
+      "zhs": "摧残"
+    },
+    "desc": {
+      "eng": "Vulnerable and Weak are twice as effective for the next 2 turns.",
+      "zhs": "2回合内，易伤和虚弱的效果变为两倍。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "[gold]Vulnerable[/gold] and [gold]Weak[/gold] are twice as effective {Amount:plural:this turn|for the next [blue]{}[/blue] turns}.",
+      "zhs": "[blue]{Amount}[/blue]回合内，[gold]易伤[/gold]和[gold]虚弱[/gold]的效果变为两倍。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "DEMESNE",
+    "name": {
+      "eng": "Demesne",
+      "zhs": "领域"
+    },
+    "desc": {
+      "eng": "At the start of your turn, gain 1 Energy and draw 1 additional card.",
+      "zhs": "在你的回合开始时，获得1点能量并额外抽1张牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, gain {Amount:energyIcons()} and draw [blue]{Amount}[/blue] additional {Amount:plural:card|cards}.",
+      "zhs": "在你的回合开始时，获得{Amount:energyIcons()}并额外抽[blue]{Amount}[/blue]张牌。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "DEMISE",
+    "name": {
+      "eng": "Demise",
+      "zhs": "消亡"
+    },
+    "desc": {
+      "eng": "At the end of its turn, this creature X loses HP.",
+      "zhs": "这个生物在其回合结束时失去生命。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the end of [gold]{OwnerName}[/gold]'s turn, it loses [blue]{Amount}[/blue] HP.",
+      "zhs": "[gold]{OwnerName}[/gold]的回合结束时，[gold]{OwnerName}[/gold]失去[blue]{Amount}[/blue]点生命。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "DEMON_FORM",
+    "name": {
+      "eng": "Demon Form",
+      "zhs": "恶魔形态"
+    },
+    "desc": {
+      "eng": "At the start of your turn, gain 3 Strength.",
+      "zhs": "在你的回合开始时，获得3点力量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, gain [blue]{Amount}[/blue] [gold]Strength[/gold].",
+      "zhs": "在你的回合开始时，获得[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "DEVOUR_LIFE",
+    "name": {
+      "eng": "Devour Life",
+      "zhs": "吞噬生命"
+    },
+    "desc": {
+      "eng": "Whenever you play a Soul, Summon 1.",
+      "zhs": "每当你打出一张灵魂时，召唤1。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you play a [gold]Soul[/gold], [gold]Summon[/gold] [blue]{Amount}[/blue].",
+      "zhs": "每当你打出一张[gold]灵魂[/gold]时，[gold]召唤[/gold][blue]{Amount}[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "DEXTERITY",
+    "name": {
+      "eng": "Dexterity",
+      "zhs": "敏捷"
+    },
+    "desc": {
+      "eng": "Dexterity improves Block gained from cards.",
+      "zhs": "敏捷会增加从卡牌中获得的格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "{Amount:cond:<0?Decreases|Increases} [gold]Block[/gold] gained from cards by [blue]{Amount:abs()}[/blue].",
+      "zhs": "{Amount:cond:<0?减少|增加}从卡牌中获得的[gold]格挡[/gold]值[blue]{Amount:abs()}[/blue]点。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "DIE_FOR_YOU",
+    "name": {
+      "eng": "Die for You",
+      "zhs": "为你而死"
+    },
+    "desc": {
+      "eng": "Osty absorbs all unblocked attack damage.",
+      "zhs": "奥斯提会吸收所有未被格挡的攻击伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "[gold]Osty[/gold] absorbs all unblocked attack damage.",
+      "zhs": "[gold]奥斯提[/gold]会吸收所有未被格挡的攻击伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "DISINTEGRATION",
+    "name": {
+      "eng": "Disintegration",
+      "zhs": "瓦解"
+    },
+    "desc": {
+      "eng": "At the end of your turn, take 5 damage.",
+      "zhs": "在你的回合结束时，受到5点伤害。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the end of your turn, take [blue]{Amount}[/blue] damage.",
+      "zhs": "在你的回合结束时，受到[blue]{Amount}[/blue]点伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "DOOM",
+    "name": {
+      "eng": "Doom",
+      "zhs": "灾厄"
+    },
+    "desc": {
+      "eng": "At the end of the enemy turn, if it has at least as much Doom as HP, it dies.",
+      "zhs": "在敌人的回合结束时，如果其灾厄值等于或大于其生命，则其直接死亡。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the end of the {OnPlayer:player|enemy} turn, if [gold]{OwnerName}[/gold] has [blue]{Amount}[/blue] or less HP, it dies.",
+      "zhs": "在{OnPlayer:玩家|敌人}的回合结束时，如果[gold]{OwnerName}[/gold]的生命值不高于[blue]{Amount}[/blue]，则[gold]{OwnerName}[/gold]立即死亡。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "DOUBLE_DAMAGE",
+    "name": {
+      "eng": "Double Damage",
+      "zhs": "双倍伤害"
+    },
+    "desc": {
+      "eng": "This turn, Attacks deal double damage.",
+      "zhs": "本回合，攻击造成双倍伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "{Amount:plural:This turn|For the next [blue]{}[/blue] turns}, Attacks deal double damage.",
+      "zhs": "[blue]{Amount}[/blue]回合内，攻击造成双倍伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "DRAW_CARDS_NEXT_TURN",
+    "name": {
+      "eng": "Draw Cards Next Turn",
+      "zhs": "下回合抽牌"
+    },
+    "desc": {
+      "eng": "At the start of your next turn, draw 1 additional card.",
+      "zhs": "在你的下回合开始时，额外抽1张牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your next turn, draw [blue]{Amount}[/blue] additional {Amount:plural:card|cards}.",
+      "zhs": "在你的下回合开始时，额外抽[blue]{Amount}[/blue]张牌。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "DUPLICATION",
+    "name": {
+      "eng": "Duplication",
+      "zhs": "复制"
+    },
+    "desc": {
+      "eng": "Your next card is played an extra time.",
+      "zhs": "你下一张打出的牌会多打出一次。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Your next {Amount:plural:card is|[blue]{}[/blue] cards are} played an extra time.",
+      "zhs": "你下[blue]{Amount}[/blue]张打出的牌会多打出一次。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "DYING_STAR",
+    "name": {
+      "eng": "Dying Star",
+      "zhs": "星灭"
+    },
+    "desc": {
+      "eng": "Lose Strength until the end of this turn.",
+      "zhs": "在本回合结束前失去力量。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Lose [blue]{Amount}[/blue] [gold]Strength[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前失去[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "ECHO_FORM",
+    "name": {
+      "eng": "Echo Form",
+      "zhs": "回响形态"
+    },
+    "desc": {
+      "eng": "The first card you play each turn is played an extra time.",
+      "zhs": "你每回合打出的第一张牌会多打出一次。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "The first {Amount:plural:card you play each turn is|[blue]{}[/blue] cards you play each turn are} played an extra time.",
+      "zhs": "你每回合打出的前[blue]{Amount}[/blue]张牌会多打出一次。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "ENERGY_NEXT_TURN",
+    "name": {
+      "eng": "Energy Next Turn",
+      "zhs": "下回合能量"
+    },
+    "desc": {
+      "eng": "Gain additional Energy next turn.",
+      "zhs": "在下回合额外获得能量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain [blue]{Amount}[/blue] additional {energyPrefix:energyIcons(1)} next turn.",
+      "zhs": "在下回合额外获得[blue]{Amount}[/blue]点{energyPrefix:energyIcons(1)}。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "ENFEEBLING_TOUCH",
+    "name": {
+      "eng": "Enfeebling Touch",
+      "zhs": "弱化之触"
+    },
+    "desc": {
+      "eng": "Lose Strength until the end of this turn.",
+      "zhs": "在本回合结束前失去力量。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Lose [blue]{Amount}[/blue] [gold]Strength[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前失去[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "ENRAGE",
+    "name": {
+      "eng": "Enrage",
+      "zhs": "激怒"
+    },
+    "desc": {
+      "eng": "Whenever you play a Skill, gains 2 Strength.",
+      "zhs": "每当你打出一张技能牌时，获得2点力量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you play a Skill, gains [blue]{Amount}[/blue] [gold]Strength[/gold].",
+      "zhs": "每当你打出一张技能牌时，获得[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "ENTROPY",
+    "name": {
+      "eng": "Entropy",
+      "zhs": "熵"
+    },
+    "desc": {
+      "eng": "At the start of your turn, Transform 1 card in your Hand.",
+      "zhs": "在你的回合开始时，变化你手牌中的1张牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, [gold]Transform[/gold] [blue]{Amount}[/blue] {Amount:plural:card|cards} in your [gold]Hand[/gold].",
+      "zhs": "在你的回合开始时，[gold]变化[/gold]你[gold]手牌[/gold]中的[blue]{Amount}[/blue]张牌。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "ENVENOM",
+    "name": {
+      "eng": "Envenom",
+      "zhs": "涂毒"
+    },
+    "desc": {
+      "eng": "Whenever you deal unblocked attack damage, apply 1 Poison.",
+      "zhs": "每当你造成未被格挡的伤害时，给予1层中毒。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you deal unblocked attack damage, apply [blue]{Amount}[/blue] [gold]Poison[/gold].",
+      "zhs": "每当你造成未被格挡的伤害时，给予[blue]{Amount}[/blue]层[gold]中毒[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "ESCAPE_ARTIST",
+    "name": {
+      "eng": "Escape Artist",
+      "zhs": "逃脱大师"
+    },
+    "desc": {
+      "eng": "Exits the combat after 4 turns.",
+      "zhs": "在4回合后离开战斗。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Tries to escape the combat {Amount:plural:this turn|after [blue]{}[/blue] turns}.",
+      "zhs": "试图在[blue]{Amount}[/blue]回合后逃离战斗。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "FADE",
+    "name": {
+      "eng": "Fade",
+      "zhs": "消影"
+    },
+    "desc": {
+      "eng": "Gain Dexterity until the end of this turn.",
+      "zhs": "在本回合结束前获得敏捷。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain [blue]{Amount}[/blue] [gold]Dexterity[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前获得[blue]{Amount}[/blue]点[gold]敏捷[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "FAN_OF_KNIVES",
+    "name": {
+      "eng": "Fan of Knives",
+      "zhs": "刀扇"
+    },
+    "desc": {
+      "eng": "Shivs hit ALL enemies.",
+      "zhs": "小刀会命中所有敌人。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "[gold]Shivs[/gold] hit ALL enemies.",
+      "zhs": "[gold]小刀[/gold]会命中所有敌人。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "FASTEN",
+    "name": {
+      "eng": "Fasten",
+      "zhs": "勒紧"
+    },
+    "desc": {
+      "eng": "Gain an additional 4 Block from Defend cards.",
+      "zhs": "从“防御”牌中额外获得4点格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain an additional [blue]{Amount}[/blue] [gold]Block[/gold] from Defend cards.",
+      "zhs": "从“防御”牌中额外获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "FEEDING_FRENZY",
+    "name": {
+      "eng": "Feeding Frenzy",
+      "zhs": "疯狂进食"
+    },
+    "desc": {
+      "eng": "Gain Strength until the end of this turn.",
+      "zhs": "在本回合结束前获得力量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain [blue]{Amount}[/blue] [gold]Strength[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前获得[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "FEEL_NO_PAIN",
+    "name": {
+      "eng": "Feel No Pain",
+      "zhs": "无惧疼痛"
+    },
+    "desc": {
+      "eng": "Whenever a card is Exhausted, gain 3 Block.",
+      "zhs": "每当有一张牌被消耗时，获得3点格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever a card is [gold]Exhausted[/gold], gain [blue]{Amount}[/blue] [gold]Block[/gold].",
+      "zhs": "每当有一张牌被[gold]消耗[/gold]时，获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "FERAL",
+    "name": {
+      "eng": "Feral",
+      "zhs": "野性"
+    },
+    "desc": {
+      "eng": "The first time you play a 0 Energy Attack each turn, return it to your Hand.",
+      "zhs": "每回合你第一次打出0点能量攻击牌时，将其放回你的手牌中。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "The first {Amount:plural:time|[blue]{}[/blue] times} you play a 0{energyPrefix:energyIcons(1)} Attack each turn, return it to your [gold]Hand[/gold].",
+      "zhs": "每回合你前[blue]{Amount}[/blue]次打出0{energyPrefix:energyIcons(1)}攻击牌时，将其放回你的[gold]手牌[/gold]中。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "FLAME_BARRIER",
+    "name": {
+      "eng": "Flame Barrier",
+      "zhs": "火焰屏障"
+    },
+    "desc": {
+      "eng": "Whenever you are attacked this turn, deal 4 damage back.",
+      "zhs": "本回合你每次受到攻击时，反击造成4点伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you are attacked this turn, deal [blue]{Amount}[/blue] damage back.",
+      "zhs": "本回合你每次受到攻击时，反击造成[blue]{Amount}[/blue]点伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "FLANKING",
+    "name": {
+      "eng": "Flanking",
+      "zhs": "夹击"
+    },
+    "desc": {
+      "eng": "Other allies deal 2x the attack damage to this enemy this turn.",
+      "zhs": "其他盟友在本回合对这名敌人造成2倍攻击伤害。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Other allies deal [blue]{Amount}x[/blue] the attack damage to this enemy this turn.",
+      "zhs": "其他盟友在本回合对这名敌人造成[blue]{Amount}倍[/blue]攻击伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "FLEX_POTION",
+    "name": {
+      "eng": "Flex Potion",
+      "zhs": "肌肉药水"
+    },
+    "desc": {
+      "eng": "Gain Strength until the end of this turn.",
+      "zhs": "在本回合结束前获得力量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain [blue]{Amount}[/blue] [gold]Strength[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前获得[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "FLUTTER",
+    "name": {
+      "eng": "Flutter",
+      "zhs": "振翅"
+    },
+    "desc": {
+      "eng": "Receives 50% less damage from Attacks.",
+      "zhs": "从攻击牌中受到的伤害减少50%。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Receives [blue]{DamageDecrease}%[/blue] less damage from Attacks. Deal attack damage [blue]{Amount}[/blue] {Amount:plural:time|times} to [gold]Stun[/gold] it.",
+      "zhs": "从攻击牌中受到的伤害减少[gold]{DamageDecrease}%[/gold]。对其造成[blue]{Amount}[/blue]次攻击伤害可以将其[gold]击晕[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "FOCUSED_STRIKE",
+    "name": {
+      "eng": "Focused Strike",
+      "zhs": "集中打击"
+    },
+    "desc": {
+      "eng": "Gain Focus until the end of this turn.",
+      "zhs": "在本回合结束前获得集中。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain [blue]{Amount}[/blue] [gold]Focus[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前获得[blue]{Amount}[/blue]点[gold]集中[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "FOCUS",
+    "name": {
+      "eng": "Focus",
+      "zhs": "集中"
+    },
+    "desc": {
+      "eng": "Increases the effectiveness of Orbs.",
+      "zhs": "提升充能球的效力。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "{Amount:cond:<0?Decreases|Increases} the effectiveness of Orbs by [blue]{Amount:abs()}[/blue].",
+      "zhs": "{Amount:cond:<0?降低|提升}充能球的效力[blue]{Amount:abs()}[/blue]点。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "FORBIDDEN_GRIMOIRE",
+    "name": {
+      "eng": "Forbidden Grimoire",
+      "zhs": "禁忌魔典"
+    },
+    "desc": {
+      "eng": "At the end of combat, remove a card from your Deck.",
+      "zhs": "在战斗结束时，从你的牌组中移除一张牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the end of combat, remove [blue]{Amount}[/blue] {Amount:plural:card|cards} from your [gold]Deck[/gold].",
+      "zhs": "在战斗结束时，从你的[gold]牌组[/gold]中移除[blue]{Amount}[/blue]张牌。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "FOREGONE_CONCLUSION",
+    "name": {
+      "eng": "Foregone Conclusion",
+      "zhs": "既定事项"
+    },
+    "desc": {
+      "eng": "Next turn, put 3 cards from your Draw Pile into your Hand.",
+      "zhs": "下回合，将你抽牌堆中的3张牌放入你的手牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Next turn, put [blue]{Amount}[/blue] cards from your [gold]Draw Pile[/gold] into your [gold]Hand[/gold].",
+      "zhs": "下回合，将你[gold]抽牌堆[/gold]中的[blue]{Amount}[/blue]张牌放入你的[gold]手牌[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "FRAIL",
+    "name": {
+      "eng": "Frail",
+      "zhs": "脆弱"
+    },
+    "desc": {
+      "eng": "While Frail, gain 25% less Block from cards.",
+      "zhs": "脆弱时，从卡牌中获得的格挡值减少25%。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain [blue]25%[/blue] less [gold]Block[/gold] from cards for [blue]{Amount}[/blue] {Amount:plural:turn|turns}.",
+      "zhs": "[blue]{Amount}[/blue]回合内，从卡牌中获得的[gold]格挡[/gold]值减少[blue]25%[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "FREE_ATTACK",
+    "name": {
+      "eng": "Free Attack",
+      "zhs": "免费攻击"
+    },
+    "desc": {
+      "eng": "Your next Attack costs 0 Energy.",
+      "zhs": "你的下一张攻击牌耗能为0点能量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Your next {Amount:plural:Attack costs|[blue]{}[/blue] Attacks cost} [blue]0[/blue] {energyPrefix:energyIcons(1)}.",
+      "zhs": "你的下[blue]{Amount}[/blue]张攻击牌耗能为[blue]0[/blue]{energyPrefix:energyIcons(1)}。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "FREE_POWER",
+    "name": {
+      "eng": "Free Power",
+      "zhs": "免费能力"
+    },
+    "desc": {
+      "eng": "The next Power you play costs 0 Energy.",
+      "zhs": "你的下一张能力牌耗能为0点能量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "The next {Amount:plural:Power|[blue]{}[/blue] Powers} you play {Amount:plural:costs|cost} [blue]0[/blue] {energyPrefix:energyIcons(1)}.",
+      "zhs": "你的下[blue]{Amount}[/blue]张能力牌耗能为[blue]0[/blue]{energyPrefix:energyIcons(1)}。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "FREE_SKILL",
+    "name": {
+      "eng": "Free Skill",
+      "zhs": "免费技能"
+    },
+    "desc": {
+      "eng": "The next Skill you play costs 0 Energy.",
+      "zhs": "你的下一张技能牌耗能为0点能量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "The next {Amount:plural:Skill|[blue]{}[/blue] Skills} you play {Amount:plural:costs|cost} [blue]0[/blue] {energyPrefix:energyIcons(1)}.",
+      "zhs": "你的下[blue]{Amount}[/blue]张技能牌耗能为[blue]0[/blue]{energyPrefix:energyIcons(1)}。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "FRIENDSHIP",
+    "name": {
+      "eng": "Friendship",
+      "zhs": "友谊"
+    },
+    "desc": {
+      "eng": "Gain 1 Energy at the start of each turn.",
+      "zhs": "每回合开始时获得1点能量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain {Amount:energyIcons()} at the start of each turn.",
+      "zhs": "每回合开始时获得{Amount:energyIcons()}。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "FURNACE",
+    "name": {
+      "eng": "Furnace",
+      "zhs": "熔炉"
+    },
+    "desc": {
+      "eng": "At the start of your turn, Forge 5.",
+      "zhs": "在你的回合开始时，铸造5。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, [gold]Forge[/gold] [blue]{Amount}[/blue].",
+      "zhs": "在你的回合开始时，[gold]铸造[/gold][blue]{Amount}[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "GALVANIC",
+    "name": {
+      "eng": "Galvanic",
+      "zhs": "流电"
+    },
+    "desc": {
+      "eng": "Powers are afflicted with Galvanized.",
+      "zhs": "能力牌被侵蚀为流电。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Powers are afflicted with [gold]{AfflictionTitle}[/gold].",
+      "zhs": "能力牌被侵蚀为[gold]{AfflictionTitle}[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "GENESIS",
+    "name": {
+      "eng": "Genesis",
+      "zhs": "创世纪"
+    },
+    "desc": {
+      "eng": "At the start of your turn, gain ★.",
+      "zhs": "在你的回合开始时，获得★。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, gain {Amount:starIcons()}.",
+      "zhs": "在你的回合开始时，获得{Amount:starIcons()}。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "GIGANTIFICATION",
+    "name": {
+      "eng": "Gigantification",
+      "zhs": "超巨化"
+    },
+    "desc": {
+      "eng": "The next Attack you play deals triple damage.",
+      "zhs": "你打出的下一张攻击牌造成三倍伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "The next {Amount:plural:Attack you play deals|[blue]{}[/blue] Attacks you play deal} triple damage.",
+      "zhs": "你打出的下[blue]{Amount}[/blue]张攻击牌造成三倍伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "GRAVITY",
+    "name": {
+      "eng": "Gravity",
+      "zhs": "引力"
+    },
+    "desc": {
+      "eng": "Whenever you play a card this turn, deal 2 damage to ALL enemies.",
+      "zhs": "本回合，你每打出一张牌，对所有敌人造成2点伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you play a card this turn, deal [blue]{Amount}[/blue] damage to ALL enemies.",
+      "zhs": "本回合，你每打出一张牌，对所有敌人造成[blue]{Amount}[/blue]点伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "GUARDED",
+    "name": {
+      "eng": "Guarded",
+      "zhs": "护卫"
+    },
+    "desc": {
+      "eng": "Take 50% less damage from enemies.",
+      "zhs": "从敌人处受到的伤害减少50%。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "Take [blue]{DamageDecrease:percentLess()}%[/blue] less damage from enemies. Removed if [gold]{Applier.StringValue}[/gold] dies.",
+      "zhs": "从敌人处受到的伤害减少[blue]{DamageDecrease:percentLess()}%[/blue]。如果[gold]{Applier.StringValue}[/gold]死亡，则移除。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "HAILSTORM",
+    "name": {
+      "eng": "Hailstorm",
+      "zhs": "冰雹风暴"
+    },
+    "desc": {
+      "eng": "At the end of your turn, if you have Frost, deal 6 damage to ALL enemies.",
+      "zhs": "在你的回合结束时，如果你有冰霜充能球，则对所有敌人造成6点伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the end of your turn, if you have [gold]Frost[/gold], deal [blue]{Amount}[/blue] damage to ALL enemies.",
+      "zhs": "在你的回合结束时，如果你有[gold]冰霜[/gold]充能球，则对所有敌人造成[blue]{Amount}[/blue]点伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "HAMMER_TIME",
+    "name": {
+      "eng": "Hammer Time",
+      "zhs": "锤子时间"
+    },
+    "desc": {
+      "eng": "Whenever you Forge, all allies Forge as well.",
+      "zhs": "每当你铸造时，所有盟友也铸造相同数值。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "Whenever you [gold]Forge[/gold], all allies [gold]Forge[/gold] as well.",
+      "zhs": "每当你[gold]铸造[/gold]时，所有盟友也[gold]铸造[/gold]相同数值。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "HANG",
+    "name": {
+      "eng": "Hang",
+      "zhs": "吊杀"
+    },
+    "desc": {
+      "eng": "All Hangs deal 2 times more damage to this enemy.",
+      "zhs": "所有吊杀牌对这名敌人造成2倍伤害。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "All [gold]Hangs[/gold] deal [blue]{Amount}[/blue] times more damage to this enemy.",
+      "zhs": "所有[gold]吊杀[/gold]牌对这名敌人造成[blue]{Amount}[/blue]倍伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "HARDENED_SHELL",
+    "name": {
+      "eng": "Hardened Shell",
+      "zhs": "硬化外壳"
+    },
+    "desc": {
+      "eng": "This creature cannot lose more than 20 HP each turn.",
+      "zhs": "这个生物每回合失去的生命值不会超过20点。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "[gold]{OwnerName}[/gold] cannot lose more than [blue]{Amount}[/blue] HP each turn.",
+      "zhs": "[gold]{OwnerName}[/gold]每回合失去的生命值不会超过[blue]{Amount}[/blue]点。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "HARD_TO_KILL",
+    "name": {
+      "eng": "Hard to Kill",
+      "zhs": "难以杀灭"
+    },
+    "desc": {
+      "eng": "Reduce all damage taken and HP lost by Exoskeleton to 9.",
+      "zhs": "外骨骼虫受到的所有伤害和生命减少效果不会超过9点。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Reduce all damage taken and HP lost by [gold]{OwnerName}[/gold] to [blue]{Amount}[/blue].",
+      "zhs": "[gold]{OwnerName}[/gold]受到的所有伤害和生命减少效果不会超过[blue]{Amount}[/blue]点。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "HATCH",
+    "name": {
+      "eng": "Hatch",
+      "zhs": "孵化"
+    },
+    "desc": {
+      "eng": "Hatches after X turns.",
+      "zhs": "X回合后孵化。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Hatches after {Amount} {Amount:plural:turn|turns}.",
+      "zhs": "{Amount}回合后孵化。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "HAUNT",
+    "name": {
+      "eng": "Haunt",
+      "zhs": "纠缠"
+    },
+    "desc": {
+      "eng": "Whenever you play a Soul, a random enemy loses 3 HP.",
+      "zhs": "每当你打出一张灵魂时，一个随机敌人失去3点生命。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you play a [gold]Soul[/gold], a random enemy loses [blue]{Amount}[/blue] HP.",
+      "zhs": "每当你打出一张[gold]灵魂[/gold]时，一个随机敌人失去[blue]{Amount}[/blue]点生命。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "HEIST",
+    "name": {
+      "eng": "Heist",
+      "zhs": "盗窃"
+    },
+    "desc": {
+      "eng": "When killed, returns all the stolen Gold.",
+      "zhs": "被击杀时，返还所有偷走的金币。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "When killed, returns all the stolen [gold]Gold[/gold].",
+      "zhs": "被击杀时，返还所有偷走的[gold]金币[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "HELICAL_DART",
+    "name": {
+      "eng": "Helical Dart",
+      "zhs": "螺线飞镖"
+    },
+    "desc": {
+      "eng": "Gain Dexterity until the end of this turn.",
+      "zhs": "在本回合结束前获得敏捷。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain [blue]{Amount}[/blue] [gold]Dexterity[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前获得[blue]{Amount}[/blue]点[gold]敏捷[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "HELLO_WORLD",
+    "name": {
+      "eng": "Hello World",
+      "zhs": "你好世界"
+    },
+    "desc": {
+      "eng": "At the start of your turn, add 1 random Common card into your Hand.",
+      "zhs": "在你的回合开始时，将1张随机普通牌加入你的手牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, add [blue]{Amount}[/blue] random Common {Amount:plural:card|cards} into your [gold]Hand[/gold].",
+      "zhs": "在你的回合开始时，将[blue]{Amount}[/blue]张随机普通牌加入你的[gold]手牌[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "HELLRAISER",
+    "name": {
+      "eng": "Hellraiser",
+      "zhs": "地狱狂徒"
+    },
+    "desc": {
+      "eng": "Whenever you draw a card containing \"Strike\", it is played against a random enemy.",
+      "zhs": "每当你抽到名字中有“打击”的牌时，对一名随机敌人打出这张牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "Whenever you draw a card containing \"Strike\", it is played against a random enemy.",
+      "zhs": "每当你抽到名字中有“打击”的牌时，对一名随机敌人打出这张牌。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "HEX",
+    "name": {
+      "eng": "Hex",
+      "zhs": "恶咒"
+    },
+    "desc": {
+      "eng": "While Spectral Knight is alive, ALL your cards are Ethereal.",
+      "zhs": "幽灵骑士存活时，你的所有卡牌都拥有虚无。"
+    },
+    "type": "Debuff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "While Spectral Knight is alive, ALL your cards are [gold]Ethereal[/gold].",
+      "zhs": "幽灵骑士存活时，你的所有卡牌都拥有[gold]虚无[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "HIBERNATE",
+    "name": {
+      "eng": "Hibernate",
+      "zhs": "休眠"
+    },
+    "desc": {
+      "eng": "This turn, your Frost grants ALL allies Block.",
+      "zhs": "本回合，你的冰霜充能球将会为所有盟友施加格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "{Amount:plural:This turn|For the next [blue]{}[/blue] turns}, your [gold]Frost[/gold] grants ALL allies [gold]Block[/gold].",
+      "zhs": "{Amount:choose(1):本回合|[blue]{}[/blue]回合内}，你的[gold]冰霜[/gold]充能球将会为所有盟友施加[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "HIGH_VOLTAGE",
+    "name": {
+      "eng": "High Voltage",
+      "zhs": "高电压"
+    },
+    "desc": {
+      "eng": "At the end of this creature's turn, it gains 2 Strength.",
+      "zhs": "这个生物的回合结束时，会获得2点力量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the end of [gold]{OwnerName}'s[/gold] turn, it gains [blue]{Amount}[/blue] [gold]Strength[/gold].",
+      "zhs": "[gold]{OwnerName}[/gold]的回合结束时，会获得[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "HOTFIX",
+    "name": {
+      "eng": "Hotfix",
+      "zhs": "热修复"
+    },
+    "desc": {
+      "eng": "Gain Focus until the end of this turn.",
+      "zhs": "在本回合结束前获得集中。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain [blue]{Amount}[/blue] [gold]Focus[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前获得[blue]{Amount}[/blue]点[gold]集中[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "HYPERBEAM_FOCUS_DOWN",
+    "name": {
+      "eng": "Hyperbeam",
+      "zhs": "超能光束"
+    },
+    "desc": {
+      "eng": "Lose Focus until the end of this turn.",
+      "zhs": "在本回合结束前失去集中。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Lose [blue]{Amount}[/blue] [gold]Focus[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前失去[blue]{Amount}[/blue]点[gold]集中[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "ILLUSION",
+    "name": {
+      "eng": "Illusion",
+      "zhs": "幻象"
+    },
+    "desc": {
+      "eng": "When this dies, it revives next turn at full HP.",
+      "zhs": "死亡时，下回合会以完整生命值复活。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "When this dies, it revives next turn at full HP.",
+      "zhs": "死亡时，下回合会以完整生命值复活。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "IMBALANCED",
+    "name": {
+      "eng": "Imbalanced",
+      "zhs": "失衡"
+    },
+    "desc": {
+      "eng": "If this creature's attacks are fully blocked by any player, it becomes Stunned.",
+      "zhs": "如果这个生物的攻击被任意玩家完全格挡，则它将被击晕。"
+    },
+    "type": "Debuff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "If [gold]{OwnerName}'s[/gold] attacks are fully blocked{IsMultiplayer: by any player|}, it becomes [gold]Stunned[/gold].",
+      "zhs": "如果[gold]{OwnerName}[/gold]的攻击被{IsMultiplayer:任意玩家|}完全格挡，则它将被[gold]击晕[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "IMITATION_LEARNING",
+    "name": {
+      "eng": "Imitation Learning",
+      "zhs": "模仿学习"
+    },
+    "desc": {
+      "eng": "When another player plays a Power, you play a copy of it.",
+      "zhs": "当另一名玩家打出能力牌时，你打出一张该牌的复制品。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "The next {Amount:plural:time|[blue]{}[/blue] times} [gold]{TargetPlayer}[/gold] plays a Power, you play a copy of it.",
+      "zhs": "当[gold]{TargetPlayer}[/gold]下[blue]{Amount}[/blue]次打出能力牌时，你打出一张该牌的复制品。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "IMPROVEMENT",
+    "name": {
+      "eng": "Improvement",
+      "zhs": "改善"
+    },
+    "desc": {
+      "eng": "At the end of combat, Upgrade a random card.",
+      "zhs": "在战斗结束时，随机升级一张牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the end of combat, [gold]Upgrade[/gold] [blue]{Amount}[/blue] random {Amount:plural:card|cards}.",
+      "zhs": "在战斗结束时，随机[gold]升级[/gold][blue]{Amount}[/blue]张牌。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "INFERNO",
+    "name": {
+      "eng": "Inferno",
+      "zhs": "狱火"
+    },
+    "desc": {
+      "eng": "At the start of your turn, lose 1 HP. Whenever you lose HP on your turn, deal 4 damage to ALL enemies.",
+      "zhs": "在你的回合开始时，失去1点生命。每当你在自己的回合中失去生命时，对所有敌人造成4点伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, lose [blue]{SelfDamage}[/blue] HP. Whenever you lose HP on your turn, deal [blue]{Amount}[/blue] damage to ALL enemies.",
+      "zhs": "在你的回合开始时，失去[blue]{SelfDamage}[/blue]点生命。每当你在自己的回合中失去生命时，对所有敌人造成[blue]{Amount}[/blue]点伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "INFESTED",
+    "name": {
+      "eng": "Infested",
+      "zhs": "寄生物"
+    },
+    "desc": {
+      "eng": "Upon dying, summons... something.",
+      "zhs": "死亡时，召唤……某种东西。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "Upon dying, summons... something.",
+      "zhs": "死亡时，召唤……某种东西。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "INFINITE_BLADES",
+    "name": {
+      "eng": "Infinite Blades",
+      "zhs": "无尽刀刃"
+    },
+    "desc": {
+      "eng": "At the start of your turn, add a Shiv into your Hand.",
+      "zhs": "在你的回合开始时，在你的手牌中加入一张小刀。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, add {Amount:plural:a [gold]Shiv[/gold]|[blue]{}[/blue] [gold]Shivs[/gold]} into your [gold]Hand[/gold].",
+      "zhs": "在你的回合开始时，在你的[gold]手牌[/gold]中加入[blue]{Amount}[/blue]张[gold]小刀[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "INTANGIBLE",
+    "name": {
+      "eng": "Intangible",
+      "zhs": "无实体"
+    },
+    "desc": {
+      "eng": "Reduce all damage taken and HP loss to 1 this turn.",
+      "zhs": "将本回合受到的所有伤害和生命减少效果降低为1。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Reduce all damage taken and HP loss to [blue]1[/blue]. Lasts for [blue]{Amount}[/blue] {Amount:plural:turn|turns}.",
+      "zhs": "将受到的所有伤害和生命减少效果降低为[blue]1[/blue]。持续[blue]{Amount}[/blue]回合。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "INTERCEPT",
+    "name": {
+      "eng": "Intercept",
+      "zhs": "拦截"
+    },
+    "desc": {
+      "eng": "You are covering another player. All attacks that would be directed towards them are redirected towards you.",
+      "zhs": "你正在掩护另一名玩家。本回合所有对其发起的攻击都会转移到你的身上。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "You are covering [gold]{Covering}[/gold]. All attacks that would be directed towards them are redirected towards you.",
+      "zhs": "你正在掩护[gold]{Covering}[/gold]。本回合所有对其发起的攻击都会转移到你的身上。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "ITERATION",
+    "name": {
+      "eng": "Iteration",
+      "zhs": "迭代"
+    },
+    "desc": {
+      "eng": "The first time you draw a Status each turn, draw more cards.",
+      "zhs": "每回合你第一次抽到状态牌时，抽更多牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "The first time you draw a Status each turn, draw [blue]{Amount}[/blue] {Amount:plural:card|cards}.",
+      "zhs": "每回合你第一次抽到状态牌时，抽[blue]{Amount}[/blue]张牌。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "JUGGERNAUT",
+    "name": {
+      "eng": "Juggernaut",
+      "zhs": "势不可当"
+    },
+    "desc": {
+      "eng": "Whenever you gain Block, deal 6 damage to a random enemy.",
+      "zhs": "每当你获得格挡时，对随机敌人造成6点伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you gain [gold]Block[/gold], deal [blue]{Amount}[/blue] damage to a random enemy.",
+      "zhs": "每当你获得[gold]格挡[/gold]时，对随机敌人造成[blue]{Amount}[/blue]点伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "JUGGLING",
+    "name": {
+      "eng": "Juggling",
+      "zhs": "杂耍"
+    },
+    "desc": {
+      "eng": "Add a copy of the third Attack you play each turn into your Hand.",
+      "zhs": "将你在每回合打出的第三张攻击牌的复制品加入你的手牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Add [blue]{Amount}[/blue] {Amount:plural:copy|copies} of the third Attack you play each turn into your [gold]Hand[/gold].",
+      "zhs": "将你在每回合打出的第三张攻击牌的[blue]{Amount}[/blue]张复制品加入你的[gold]手牌[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "KNOCKDOWN",
+    "name": {
+      "eng": "Knockdown",
+      "zhs": "击倒"
+    },
+    "desc": {
+      "eng": "This creature takes {Amount} times the damage from other players this turn.",
+      "zhs": "该敌人在本回合受到的来自其他玩家的伤害变为{Amount}倍。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Other allies deal [blue]{Amount}[/blue] times more damage to this enemy this turn.",
+      "zhs": "其他盟友在本回合对这名敌人造成的伤害变为[blue]{Amount}[/blue]倍。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "LEADERSHIP",
+    "name": {
+      "eng": "Leadership",
+      "zhs": "领袖气质"
+    },
+    "desc": {
+      "eng": "All other allies deal 1 additional damage.",
+      "zhs": "所有其他盟友造成1点额外伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "All other allies deal [blue]{Amount}[/blue] additional damage.",
+      "zhs": "所有其他盟友造成[blue]{Amount}[/blue]点额外伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "LETHALITY",
+    "name": {
+      "eng": "Lethality",
+      "zhs": "致死性"
+    },
+    "desc": {
+      "eng": "The first Attack each turn deals 50% additional damage.",
+      "zhs": "每回合的第一张攻击牌会造成50%额外伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "The first Attack each turn deals [blue]{Amount}%[/blue] additional damage.",
+      "zhs": "每回合的第一张攻击牌会造成[blue]{Amount}%[/blue]额外伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "LIGHTNING_ROD",
+    "name": {
+      "eng": "Lightning Rod",
+      "zhs": "引雷针"
+    },
+    "desc": {
+      "eng": "At the start of the next 2 turns, Channel 1 Lightning.",
+      "zhs": "在下2个回合开始时，生成1个闪电充能球。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of the next {Amount:plural:turn|[blue]{}[/blue] turns}, [gold]Channel[/gold] [blue]1[/blue] [gold]Lightning[/gold].",
+      "zhs": "在下[blue]{Amount}[/blue]个回合开始时，[gold]生成[/gold][blue]1[/blue]个[gold]闪电[/gold]充能球。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "LOOP",
+    "name": {
+      "eng": "Loop",
+      "zhs": "循环"
+    },
+    "desc": {
+      "eng": "At the start of your turn, trigger the passive ability of your next Orb.",
+      "zhs": "在你的回合开始时，触发你最右侧充能球的被动能力。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, trigger the passive ability of your next Orb [blue]{Amount}[/blue] {Amount:plural:time|times}.",
+      "zhs": "在你的回合开始时，触发你最右侧充能球的被动能力[blue]{Amount}[/blue]次。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MACHINE_LEARNING",
+    "name": {
+      "eng": "Machine Learning",
+      "zhs": "机器学习"
+    },
+    "desc": {
+      "eng": "At the start of your turn, draw 1 additional card.",
+      "zhs": "在你的回合开始时，额外抽1张牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, draw [blue]{Amount}[/blue] additional {Amount:plural:card|cards}.",
+      "zhs": "在你的回合开始时，额外抽[blue]{Amount}[/blue]张牌。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MAGIC_BOMB",
+    "name": {
+      "eng": "Magic Bomb",
+      "zhs": "魔法炸弹"
+    },
+    "desc": {
+      "eng": "Take 20 damage at the end of your turn. Is cleared if the Magi Knight dies.",
+      "zhs": "在你的回合结束时受到20点伤害。如果魔法骑士死亡，消除这一效果。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Take [blue]{Amount}[/blue] damage at the end of your turn. Is cleared if the Magi Knight dies.",
+      "zhs": "在你的回合结束时受到[blue]{Amount}[/blue]点伤害。如果魔法骑士死亡，消除这一效果。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MANGLE",
+    "name": {
+      "eng": "Mangle",
+      "zhs": "凌虐"
+    },
+    "desc": {
+      "eng": "Lose Strength until the end of this turn.",
+      "zhs": "在本回合结束前失去力量。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Lose [blue]{Amount}[/blue] [gold]Strength[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前失去[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MASTER_PLANNER",
+    "name": {
+      "eng": "Master Planner",
+      "zhs": "谋划专家"
+    },
+    "desc": {
+      "eng": "When you play a Skill, it gains Sly.",
+      "zhs": "当你打出技能牌时，该牌获得奇巧。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "When you play a Skill, it gains [gold]Sly[/gold].",
+      "zhs": "当你打出技能牌时，该牌获得[gold]奇巧[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MAYHEM",
+    "name": {
+      "eng": "Mayhem",
+      "zhs": "乱战"
+    },
+    "desc": {
+      "eng": "At the start of your turn, play the top card of your Draw Pile.",
+      "zhs": "在你的回合开始时，打出你抽牌堆顶部的牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, play the {Amount:plural:top card|next [blue]{}[/blue] top cards} of your [gold]Draw Pile[/gold].",
+      "zhs": "在你的回合开始时，打出你[gold]抽牌堆顶部的[/gold]{Amount:choose(1):|[blue]{}[/blue]张}牌。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MIND_ROT",
+    "name": {
+      "eng": "Mind Rot",
+      "zhs": "心灵腐化"
+    },
+    "desc": {
+      "eng": "Draw 1 fewer card each turn.",
+      "zhs": "每回合少抽1张牌。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Draw [blue]{Amount}[/blue] fewer {Amount:plural:card|cards} each turn.",
+      "zhs": "每回合少抽[blue]{Amount}[/blue]张牌。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MINION",
+    "name": {
+      "eng": "Minion",
+      "zhs": "爪牙"
+    },
+    "desc": {
+      "eng": "Minions abandon combat without their leader.",
+      "zhs": "爪牙会在他们的领导者死亡时放弃战斗。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "Minions abandon combat without their leader.",
+      "zhs": "爪牙会在他们的领导者死亡时放弃战斗。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MOCK_CLONE_CARDS_ON_PLAY",
+    "name": {
+      "eng": "Mock Clone Cards on Play",
+      "zhs": "Mock Clone Cards on Play"
+    },
+    "desc": {
+      "eng": "",
+      "zhs": ""
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "",
+      "zhs": ""
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MOCK_DO_NOT_SCALE_IN_MULTIPLAYER",
+    "name": {
+      "eng": "Mock Do Not Scale in Multiplayer",
+      "zhs": "Mock Do Not Scale in Multiplayer"
+    },
+    "desc": {
+      "eng": "",
+      "zhs": ""
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "",
+      "zhs": ""
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MOCK_EXTRA_TURN",
+    "name": {
+      "eng": "Mock Extra Turn",
+      "zhs": "Mock Extra Turn"
+    },
+    "desc": {
+      "eng": "",
+      "zhs": ""
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "",
+      "zhs": ""
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MOCK_FREE_CARDS",
+    "name": {
+      "eng": "Mock Free Cards",
+      "zhs": "Mock Free Cards"
+    },
+    "desc": {
+      "eng": "",
+      "zhs": ""
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "",
+      "zhs": ""
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MOCK_GAIN_BLOCK_ON_ATTACK",
+    "name": {
+      "eng": "Mock Gain Block on Attack",
+      "zhs": "Mock Gain Block on Attack"
+    },
+    "desc": {
+      "eng": "",
+      "zhs": ""
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "",
+      "zhs": ""
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MOCK_GATED_TURN_START",
+    "name": {
+      "eng": "MOCK_GATED_TURN_START",
+      "zhs": "MOCK_GATED_TURN_START"
+    },
+    "desc": {
+      "eng": "",
+      "zhs": ""
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "",
+      "zhs": ""
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MOCK_INVINCIBLE_ON_DEATH",
+    "name": {
+      "eng": "Mock Invincible on Death",
+      "zhs": "Mock Invincible on Death"
+    },
+    "desc": {
+      "eng": "",
+      "zhs": ""
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "",
+      "zhs": ""
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MOCK_MODIFY_ENERGY_COST",
+    "name": {
+      "eng": "Mock Modify Energy Cost",
+      "zhs": "Mock Modify Energy Cost"
+    },
+    "desc": {
+      "eng": "",
+      "zhs": ""
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "",
+      "zhs": ""
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MOCK_MODIFY_STAR_COST",
+    "name": {
+      "eng": "Mock Modify Star Cost",
+      "zhs": "Mock Modify Star Cost"
+    },
+    "desc": {
+      "eng": "",
+      "zhs": ""
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "",
+      "zhs": ""
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MOCK_PHASE_OBSERVER",
+    "name": {
+      "eng": "Mock Phase Observer",
+      "zhs": "Mock Phase Observer"
+    },
+    "desc": {
+      "eng": "",
+      "zhs": ""
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "",
+      "zhs": ""
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MOCK_PREVENT_DEATH",
+    "name": {
+      "eng": "Mock Prevent Death",
+      "zhs": "Mock Prevent Death"
+    },
+    "desc": {
+      "eng": "",
+      "zhs": ""
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "",
+      "zhs": ""
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MOCK_RECORD_CARD_CHANGED_PILES",
+    "name": {
+      "eng": "MOCK_RECORD_CARD_CHANGED_PILES",
+      "zhs": "MOCK_RECORD_CARD_CHANGED_PILES"
+    },
+    "desc": {
+      "eng": "",
+      "zhs": ""
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "",
+      "zhs": ""
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MOCK_REMOVE_DRAWN_CARDS_FROM_COMBAT",
+    "name": {
+      "eng": "Mock Remove Drawn Cards from Combat",
+      "zhs": "Mock Remove Drawn Cards from Combat"
+    },
+    "desc": {
+      "eng": "",
+      "zhs": ""
+    },
+    "type": "Debuff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "",
+      "zhs": ""
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MOCK_RESET_COMBAT_ON_SHUFFLE",
+    "name": {
+      "eng": "Mock Reset Combat on Shuffle",
+      "zhs": "Mock Reset Combat on Shuffle"
+    },
+    "desc": {
+      "eng": "",
+      "zhs": ""
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "",
+      "zhs": ""
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MOCK_REVIVE",
+    "name": {
+      "eng": "Mock Revive",
+      "zhs": "Mock Revive"
+    },
+    "desc": {
+      "eng": "",
+      "zhs": ""
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "",
+      "zhs": ""
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MOCK_SCALE_IN_MULTIPLAYER",
+    "name": {
+      "eng": "Mock Scale in Multiplayer",
+      "zhs": "Mock Scale in Multiplayer"
+    },
+    "desc": {
+      "eng": "",
+      "zhs": ""
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "",
+      "zhs": ""
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MOCK_TEMPORARY_STRENGTH_LOSS",
+    "name": {
+      "eng": "Mock Skill Card",
+      "zhs": "模拟技能牌"
+    },
+    "desc": {
+      "eng": "Lose Strength until the end of this turn.",
+      "zhs": "在本回合结束前失去力量。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Lose [blue]{Amount}[/blue] [gold]Strength[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前失去[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MOCK_UNHITTABLE",
+    "name": {
+      "eng": "Mock Unhittable",
+      "zhs": "Mock Unhittable"
+    },
+    "desc": {
+      "eng": "",
+      "zhs": ""
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "",
+      "zhs": ""
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MONARCHS_GAZE",
+    "name": {
+      "eng": "Monarch's Gaze",
+      "zhs": "王之凝视"
+    },
+    "desc": {
+      "eng": "Whenever you attack an enemy, it loses 1 Strength this turn.",
+      "zhs": "每当你攻击敌人时，这名敌人在本回合失去1点力量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you attack an enemy, it loses [blue]{Amount}[/blue] [gold]Strength[/gold] this turn.",
+      "zhs": "每当你攻击敌人时，这名敌人在本回合失去[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MONARCHS_GAZE_STRENGTH_DOWN",
+    "name": {
+      "eng": "Monarch's Gaze",
+      "zhs": "王之凝视"
+    },
+    "desc": {
+      "eng": "Lose Strength until the end of this turn.",
+      "zhs": "在本回合结束前失去力量。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Lose [blue]{Amount}[/blue] [gold]Strength[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前失去[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "MONOLOGUE",
+    "name": {
+      "eng": "Monologue",
+      "zhs": "独白"
+    },
+    "desc": {
+      "eng": "Whenever you play a card this turn, gain 1 Strength this turn.",
+      "zhs": "每当你在本回合打出卡牌时，在本回合获得1点力量。"
+    },
+    "type": "Buff",
+    "stack_type": "None",
+    "smart_template": {
+      "eng": "Whenever you play a card this turn, gain [blue]{StrengthPower}[/blue] [gold]Strength[/gold] this turn.\nCurrently granting [blue]{StrengthApplied}[/blue] [gold]Strength[/gold].",
+      "zhs": "每当你在本回合打出卡牌时，在本回合获得[blue]{StrengthPower}[/blue]点[gold]力量[/gold]。\n当前已经获得[blue]{StrengthApplied}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "NECRO_MASTERY",
+    "name": {
+      "eng": "Necro Mastery",
+      "zhs": "亡灵精通"
+    },
+    "desc": {
+      "eng": "Whenever Osty loses HP, ALL enemies lose that much HP as well.",
+      "zhs": "每当奥斯提失去生命值时，所有敌人失去等量生命值。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever [gold]Osty[/gold] loses HP, ALL enemies lose {Amount:plural:|[blue]{Amount}[/blue] times }that much HP as well.",
+      "zhs": "每当[gold]奥斯提[/gold]失去生命值时，所有敌人失去[blue]{Amount}[/blue]倍的生命值。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "NEMESIS",
+    "name": {
+      "eng": "Nemesis",
+      "zhs": "天罚"
+    },
+    "desc": {
+      "eng": "At the end of every other turn, gains Intangible 1.",
+      "zhs": "每两个回合结束时，获得1层无实体。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "At the end of every other turn, gains [gold]Intangible[/gold] [blue]1[/blue].",
+      "zhs": "每两个回合结束时，获得[blue]1[/blue]层[gold]无实体[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "NEUROSURGE",
+    "name": {
+      "eng": "Neurosurge",
+      "zhs": "精神过载"
+    },
+    "desc": {
+      "eng": "At the start of your turn, apply 3 Doom to yourself.",
+      "zhs": "在你的回合开始时，给予自身3层灾厄。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, apply [blue]{Amount}[/blue] [gold]Doom[/gold] to yourself.",
+      "zhs": "在你的回合开始时，给予自身[blue]{Amount}[/blue]层[gold]灾厄[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "NIGHTMARE",
+    "name": {
+      "eng": "Nightmare",
+      "zhs": "夜魇"
+    },
+    "desc": {
+      "eng": "Add 3 of a chosen card into your Hand next turn.",
+      "zhs": "在下个回合，将所选牌的3张复制品加入你的手牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Add {Amount:plural:a|[blue]{}[/blue]} [gold]{Card}[/gold] {Amount:plural:card|cards} into your [gold]Hand[/gold] next turn.",
+      "zhs": "在下个回合，将[blue]{Amount}[/blue]张[gold]{Card}[/gold]{Amount:plural:|}的复制品加入你的[gold]手牌[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "NOSTALGIA",
+    "name": {
+      "eng": "Nostalgia",
+      "zhs": "怀旧"
+    },
+    "desc": {
+      "eng": "The first Attack or Skill you play each turn is placed on top of your Draw Pile.",
+      "zhs": "每回合被打出第一张攻击或技能牌，将其放置于你的抽牌堆顶端。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "The first {Amount:plural:Attack or Skill|{} Attacks or Skills} you play each turn {Amount:plural:is|are} placed on top of your [gold]Draw Pile[/gold].",
+      "zhs": "每回合被打出前{Amount}张攻击或技能牌，将其放置于你的[gold]抽牌堆[/gold]顶端。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "NOXIOUS_FUMES",
+    "name": {
+      "eng": "Noxious Fumes",
+      "zhs": "毒雾"
+    },
+    "desc": {
+      "eng": "At the start of your turn, apply 2 Poison to ALL enemies.",
+      "zhs": "在你的回合开始时，给予所有敌人2层中毒。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, apply [blue]{Amount}[/blue] [gold]Poison[/gold] to ALL enemies.",
+      "zhs": "在你的回合开始时，给予所有敌人[blue]{Amount}[/blue]层[gold]中毒[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "NO_BLOCK",
+    "name": {
+      "eng": "No Block",
+      "zhs": "不可格挡"
+    },
+    "desc": {
+      "eng": "You cannot gain Block from cards.",
+      "zhs": "你无法从卡牌中获得格挡。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "You cannot gain [gold]Block[/gold] from cards for {Amount:plural:[blue]{}[/blue] turn|[blue]{}[/blue] turns}.",
+      "zhs": "{Amount}回合内，你无法从卡牌中获得[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "NO_DRAW",
+    "name": {
+      "eng": "No Draw",
+      "zhs": "不可抽牌"
+    },
+    "desc": {
+      "eng": "You may not draw any more cards this turn.",
+      "zhs": "你在本回合无法再抽更多牌。"
+    },
+    "type": "Debuff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "You may not draw any more cards this turn.",
+      "zhs": "你在本回合无法再抽更多牌。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "NO_ENERGY_GAIN",
+    "name": {
+      "eng": "No Energy Gain",
+      "zhs": "无法获得能量"
+    },
+    "desc": {
+      "eng": "You cannot gain additional Energy this turn.",
+      "zhs": "你在本回合无法再获得更多能量。"
+    },
+    "type": "Debuff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "You cannot gain additional {energyPrefix:energyIcons(1)} this turn.",
+      "zhs": "你在本回合无法再获得更多{energyPrefix:energyIcons(1)}。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "OBLIVION",
+    "name": {
+      "eng": "Oblivion",
+      "zhs": "湮灭"
+    },
+    "desc": {
+      "eng": "Whenever you play a card, this enemy gains 1 Doom.",
+      "zhs": "你在本回合内每打出一张牌，就给予该敌人1层灾厄。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you play a card, this enemy gains [blue]{Amount}[/blue] [gold]Doom[/gold].",
+      "zhs": "你在本回合内每打出一张牌，就给予该敌人[blue]{Amount}[/blue]层[gold]灾厄[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "ONE_FOR_ALL",
+    "name": {
+      "eng": "One for All",
+      "zhs": "一心化万"
+    },
+    "desc": {
+      "eng": "Your 0 Energy Attacks deal more damage.",
+      "zhs": "你的0点能量攻击牌造成更多伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Your [blue]0[/blue] {energyPrefix:energyIcons(1)} Attacks deal [blue]{Amount}[/blue] more damage.",
+      "zhs": "你的[blue]0[/blue]{energyPrefix:energyIcons(1)}攻击牌额外造成[blue]{Amount}[/blue]点伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "ONE_TWO_PUNCH",
+    "name": {
+      "eng": "One-Two Punch",
+      "zhs": "连环拳"
+    },
+    "desc": {
+      "eng": "Your next Attack is played an extra time this turn.",
+      "zhs": "本回合，你的下一张攻击牌会多打出一次。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Your next {Amount:plural:Attack is|[blue]{}[/blue] Attacks are} played an extra time this turn.",
+      "zhs": "本回合，你的下[blue]{Amount}[/blue]张攻击牌会多打出一次。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "ORBIT",
+    "name": {
+      "eng": "Orbit",
+      "zhs": "环绕轨道"
+    },
+    "desc": {
+      "eng": "Every 4 Energy you spend, gain an Energy.",
+      "zhs": "你每花费4点能量，就获得1点能量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Every {Energy:energyIcons()} you spend, gain {Amount:energyIcons()}.",
+      "zhs": "你每花费{Energy:energyIcons()}，获得{Amount:energyIcons()}。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "PAGESTORM",
+    "name": {
+      "eng": "Pagestorm",
+      "zhs": "书页风暴"
+    },
+    "desc": {
+      "eng": "Whenever you draw an Ethereal card, draw 1 card.",
+      "zhs": "每当你抽到一张虚无牌时，抽1张牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you draw an [gold]Ethereal[/gold] card, draw [blue]{Amount}[/blue] {Amount:plural:card|cards}.",
+      "zhs": "每当你抽到一张[gold]虚无[/gold]牌时，抽[blue]{Amount}[/blue]张牌。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "PAINFUL_STABS",
+    "name": {
+      "eng": "Painful Stabs",
+      "zhs": "疼痛戳刺"
+    },
+    "desc": {
+      "eng": "Shuffle 1 Wound into your Discard Pile each time you receive unblocked attack damage.",
+      "zhs": "每次你受到未被格挡的伤害时，将1张伤口洗入你的弃牌堆。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Shuffle [blue]{Amount}[/blue] [gold]{Amount:plural:Wound|Wounds}[/gold] into your [gold]Discard Pile[/gold] each time you receive unblocked attack damage.",
+      "zhs": "每次你受到未被格挡的伤害时，将[blue]{Amount}[/blue]张[gold]伤口[/gold]洗入你的[gold]弃牌堆[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "PALE_BLUE_DOT",
+    "name": {
+      "eng": "Pale Blue Dot",
+      "zhs": "暗淡蓝点"
+    },
+    "desc": {
+      "eng": "If you play enough cards in a turn, draw additional cards at the start of your next turn.",
+      "zhs": "当你在一回合内打出足够数量的牌时，就在下一回合开始时额外抽牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "If you play [blue]{CardPlay}[/blue] or more cards in a turn, draw [blue]{Amount}[/blue] additional {Amount:plural:card|cards} at the start of your next turn.",
+      "zhs": "如果你在一回合内打出至少[blue]{CardPlay}[/blue]张牌，则在你的下一回合开始时额外抽[blue]{Amount}[/blue]张牌。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "PANACHE",
+    "name": {
+      "eng": "Panache",
+      "zhs": "神气制胜"
+    },
+    "desc": {
+      "eng": "If you play 5 cards this turn, deal damage to ALL enemies.",
+      "zhs": "如果你在本回合内打出5张牌，则对所有敌人造成伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "If you play [blue]{CardsLeft}[/blue] more {CardsLeft:plural:card|cards} this turn, deal [blue]{Amount}[/blue] damage to ALL enemies.",
+      "zhs": "如果你在本回合再打出[blue]{CardsLeft}[/blue]张牌，就对所有敌人造成[blue]{Amount}[/blue]点伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "PAPER_CUTS",
+    "name": {
+      "eng": "Paper Cuts",
+      "zhs": "纸伤难愈"
+    },
+    "desc": {
+      "eng": "Whenever this creature deals unblocked attack damage to you, you lose 1 Max HP.",
+      "zhs": "每当这个生物对你造成未被格挡的伤害时，你失去1点最大生命。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever [gold]{OwnerName}[/gold] deals unblocked attack damage to you, you lose [blue]{Amount}[/blue] [gold]Max HP[/gold].",
+      "zhs": "每当[gold]{OwnerName}[/gold]对你造成未被格挡的伤害时，你失去[blue]{Amount}[/blue]点[gold]最大生命[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "PARRY",
+    "name": {
+      "eng": "Parry",
+      "zhs": "招架"
+    },
+    "desc": {
+      "eng": "Sovereign Blade now gains Block.",
+      "zhs": "君王之剑现在能让你获得格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "[gold]Sovereign Blade[/gold] now gains [blue]{Amount}[/blue] [gold]Block[/gold].",
+      "zhs": "[gold]君王之剑[/gold]现在能让你获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "PERSONAL_HIVE",
+    "name": {
+      "eng": "Personal Hive",
+      "zhs": "人体蜂房"
+    },
+    "desc": {
+      "eng": "Whenever this enemy is hit by an Attack, add Dazed into your Draw Pile.",
+      "zhs": "每当这个敌人被攻击命中时，在你的抽牌堆中加入晕眩。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever this enemy is hit by an Attack, add [blue]{Amount}[/blue] [gold]Dazed[/gold] into your [gold]Draw Pile[/gold].",
+      "zhs": "每当这个敌人被攻击命中时，在你的[gold]抽牌堆[/gold]中加入[blue]{Amount}[/blue]张[gold]晕眩[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "PHANTOM_BLADES",
+    "name": {
+      "eng": "Phantom Blades",
+      "zhs": "幻影之刃"
+    },
+    "desc": {
+      "eng": "Shivs gain Retain.\nThe first Shiv you play each turn deals 9 additional damage.",
+      "zhs": "小刀获得保留。\n你每回合打出的第一张小刀伤害增加9。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "[gold]Shivs[/gold] gain [gold]Retain[/gold].\nThe first [gold]Shiv[/gold] you play each turn deals [blue]{Amount}[/blue] additional damage.",
+      "zhs": "[gold]小刀[/gold]获得[gold]保留[/gold]。\n你每回合打出的第一张[gold]小刀[/gold]伤害增加[blue]{Amount}[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "PIERCING_WAIL",
+    "name": {
+      "eng": "Piercing Wail",
+      "zhs": "尖啸"
+    },
+    "desc": {
+      "eng": "Lose Strength until the end of this turn.",
+      "zhs": "在本回合结束前失去力量。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Lose [blue]{Amount}[/blue] [gold]Strength[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前失去[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "PILLAR_OF_CREATION",
+    "name": {
+      "eng": "Pillar of Creation",
+      "zhs": "创世之柱"
+    },
+    "desc": {
+      "eng": "Whenever you create a card, gain {Amount} Block.",
+      "zhs": "每当你生成卡牌时，获得{Amount}点格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you create a card, gain [blue]{Amount}[/blue] [gold]Block[/gold].",
+      "zhs": "每当你生成卡牌时，获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "PLATING",
+    "name": {
+      "eng": "Plating",
+      "zhs": "覆甲"
+    },
+    "desc": {
+      "eng": "At the end of your turn, gain Block. Plating is reduced by 1 at the start of your turn.",
+      "zhs": "在你的回合结束时获得格挡。覆甲会在你的回合开始时减少1层。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the end of your turn, gain [blue]{Amount}[/blue] [gold]Block[/gold]. [gold]Plating[/gold] is reduced by [blue]{Decrement}[/blue] at the start of your turn.",
+      "zhs": "在你的回合结束时获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。[gold]覆甲[/gold]会在你的回合开始时减少[blue]{Decrement}[/blue]层。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "PLOW",
+    "name": {
+      "eng": "Plow",
+      "zhs": "横冲直撞"
+    },
+    "desc": {
+      "eng": "The first time this creature's HP reaches 150 or below, it becomes Stunned.",
+      "zhs": "这个生物的生命值第一次下降到150或更低时，将其击晕。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "The first time [gold]{OwnerName}'s[/gold] HP reaches [blue]{Amount}[/blue] or below, it becomes [gold]Stunned[/gold] and loses all its [gold]Strength[/gold].",
+      "zhs": "[gold]{OwnerName}[/gold]的生命值第一次下降到[blue]{Amount}[/blue]或更低时，将其[gold]击晕[/gold]并使其失去所有[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "POISON",
+    "name": {
+      "eng": "Poison",
+      "zhs": "中毒"
+    },
+    "desc": {
+      "eng": "Poisoned creatures lose HP at the start of their turn. Each turn, Poison is reduced by 1.",
+      "zhs": "中毒的生物会在自身回合开始时失去生命。中毒层数每回合减少1。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of {OnPlayer:your turn, lose|its turn, loses} [blue]{Amount}[/blue] HP, then reduce [gold]Poison[/gold] by [blue]1[/blue].",
+      "zhs": "在{OnPlayer:你的回合|其回合}开始时失去[blue]{Amount}[/blue]点生命，然后将[gold]中毒[/gold]层数减少[blue]1[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "POSSESS_SPEED",
+    "name": {
+      "eng": "Possess Speed",
+      "zhs": "抢夺速度"
+    },
+    "desc": {
+      "eng": "When killed, return all stolen Dexterity to the player.",
+      "zhs": "被击杀时，将偷窃的所有敏捷返还给玩家。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "When killed, return all stolen [gold]Dexterity[/gold] to the player.",
+      "zhs": "被击杀时，将偷窃的所有[gold]敏捷[/gold]返还给玩家。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "POSSESS_STRENGTH",
+    "name": {
+      "eng": "Possess Strength",
+      "zhs": "抢夺力量"
+    },
+    "desc": {
+      "eng": "When killed, return all stolen Strength to the player.",
+      "zhs": "被击杀时，将偷窃的所有力量返还给玩家。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "When killed, return all stolen [gold]Strength[/gold] to the player.",
+      "zhs": "被击杀时，将偷窃的所有[gold]力量[/gold]返还给玩家。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "PREP_TIME",
+    "name": {
+      "eng": "Prep Time",
+      "zhs": "准备时间"
+    },
+    "desc": {
+      "eng": "At the start of your turn, gain 4 Vigor.",
+      "zhs": "在你的回合开始时，获得4点活力。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, gain [blue]{Amount}[/blue] [gold]Vigor[/gold].",
+      "zhs": "在你的回合开始时，获得[blue]{Amount}[/blue]点[gold]活力[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "PYRE",
+    "name": {
+      "eng": "Pyre",
+      "zhs": "薪火之源"
+    },
+    "desc": {
+      "eng": "Gain 1 Energy at the start of each turn.",
+      "zhs": "在每回合开始时获得1点能量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain {Amount:energyIcons()} at the start of each turn.",
+      "zhs": "在每回合开始时获得{Amount:energyIcons()}。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "RADIANCE",
+    "name": {
+      "eng": "Radiance",
+      "zhs": "明耀"
+    },
+    "desc": {
+      "eng": "Gain an additional Energy next turn.",
+      "zhs": "在下回合额外获得1点能量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain additional {Energy:energyIcons()} {Amount:plural:next turn|for the next [blue]{}[/blue] turns}.",
+      "zhs": "在下[blue]{Amount}[/blue]个回合额外获得{Energy:energyIcons()}。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "RAGE",
+    "name": {
+      "eng": "Rage",
+      "zhs": "狂怒"
+    },
+    "desc": {
+      "eng": "Whenever you play an Attack this turn, gain 3 Block.",
+      "zhs": "本回合，你每打出一张攻击牌就获得3点格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you play an Attack this turn, gain [blue]{Amount}[/blue] [gold]Block[/gold].",
+      "zhs": "本回合，你每打出一张攻击牌就获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "RAMPART",
+    "name": {
+      "eng": "Rampart",
+      "zhs": "盾墙"
+    },
+    "desc": {
+      "eng": "At the start of the player's turn, Turret Operator gains 25 Block.",
+      "zhs": "在玩家回合开始时，高塔炮手获得25点格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of the player's turn, Turret Operator gains [blue]{Amount}[/blue] [gold]Block[/gold].",
+      "zhs": "在玩家回合开始时，高塔炮手获得获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "RAVENOUS",
+    "name": {
+      "eng": "Ravenous",
+      "zhs": "饥饿"
+    },
+    "desc": {
+      "eng": "When an enemy dies, Corpse Slug immediately eats it, becoming Stunned and gaining 1 Strength.",
+      "zhs": "当有敌人死亡时，噬尸蛞蝓会立即吃下尸体，在本回合被击晕然后获得1点力量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "When an enemy dies, Corpse Slug immediately eats it, becoming [gold]Stunned[/gold] and gaining [blue]{Amount}[/blue] [gold]Strength[/gold].",
+      "zhs": "当有敌人死亡时，噬尸蛞蝓会立即吃下尸体，在本回合被[gold]击晕[/gold]然后获得[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "REAPER_FORM",
+    "name": {
+      "eng": "Reaper Form",
+      "zhs": "死神形态"
+    },
+    "desc": {
+      "eng": "Whenever Attacks deal damage, apply that much Doom.",
+      "zhs": "每当你的攻击造成伤害时，同时给予等量的灾厄。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever Attacks deal damage, apply {Amount:plural:|[blue]{}[/blue] times }that much [gold]Doom[/gold].",
+      "zhs": "每当你的攻击造成伤害时，同时给予{Amount:choose(1):等量的|[blue]其{}[/blue]倍的}[gold]灾厄[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "REATTACH",
+    "name": {
+      "eng": "Reattach",
+      "zhs": "接续"
+    },
+    "desc": {
+      "eng": "If other segments are still alive, revives in 2 turns with 25 HP.",
+      "zhs": "如果身体还有存活的其他部分，则在2回合后以25点生命复活。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "If other segments are still alive, revives in [blue]2[/blue] turns with [blue]{Amount}[/blue] HP.",
+      "zhs": "如果身体还有存活的其他部分，则在[blue]2[/blue]回合后以[blue]{Amount}[/blue]点生命复活。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "REBOUND",
+    "name": {
+      "eng": "Rebound",
+      "zhs": "弹回"
+    },
+    "desc": {
+      "eng": "The next card you play this turn is placed on the top of your Draw Pile.",
+      "zhs": "将你在本回合打出的下一张牌放置到你的抽牌堆顶部。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "The next {Amount:plural:card|[blue]{}[/blue] cards} you play this turn {Amount:plural:is|are} placed on the top of your [gold]Draw Pile[/gold].",
+      "zhs": "将你在本回合打出的下[blue]{Amount}[/blue]张牌放置到你的[gold]抽牌堆[/gold]顶部。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "REFLECT",
+    "name": {
+      "eng": "Reflect",
+      "zhs": "倒映"
+    },
+    "desc": {
+      "eng": "Blocked damage is reflected to your attacker.",
+      "zhs": "被格挡的伤害会反弹到攻击者身上。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Blocked damage is reflected to your attacker for [blue]{Amount}[/blue] {Amount:plural:turn|turns}.",
+      "zhs": "[blue]{Amount}[/blue]回合内，被格挡的伤害会反弹到攻击者身上。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "REGEN",
+    "name": {
+      "eng": "Regen",
+      "zhs": "再生"
+    },
+    "desc": {
+      "eng": "Regen heals HP at the end of your turn. Each turn, Regen is reduced by 1.",
+      "zhs": "再生会在你的回合结束时回复相应生命。每回合再生的数值会减少1。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the end of your turn, heal [blue]{Amount}[/blue] HP, then reduce [gold]Regen[/gold] by [blue]1[/blue].",
+      "zhs": "在你的回合结束时回复[blue]{Amount}[/blue]点生命，然后将[gold]再生[/gold]减少[blue]1[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "REPTILE_TRINKET",
+    "name": {
+      "eng": "Reptile Trinket",
+      "zhs": "爬行动物饰品"
+    },
+    "desc": {
+      "eng": "Gain Strength until the end of this turn.",
+      "zhs": "在本回合结束前获得力量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain [blue]{Amount}[/blue] [gold]Strength[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前获得[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "RETAIN_HAND",
+    "name": {
+      "eng": "Retain Hand",
+      "zhs": "保留手牌"
+    },
+    "desc": {
+      "eng": "Retain your Hand for the next 2 turns.",
+      "zhs": "在2回合内保留你的手牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "[gold]Retain[/gold] your [gold]Hand[/gold] {Amount:plural:this turn|for the next [blue]{}[/blue] turns}.",
+      "zhs": "在[blue]{Amount}[/blue]回合内[gold]保留[/gold]你的[gold]手牌[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "RINGING",
+    "name": {
+      "eng": "Ringing",
+      "zhs": "昏眩"
+    },
+    "desc": {
+      "eng": "You can only play 1 card this turn.",
+      "zhs": "本回合你只能打出1张牌。"
+    },
+    "type": "Debuff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "You can only play [blue]{Amount}[/blue] {Amount:plural:card|cards} this turn.",
+      "zhs": "本回合你只能打出[blue]{Amount}[/blue]张牌。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "RITUAL",
+    "name": {
+      "eng": "Ritual",
+      "zhs": "仪式"
+    },
+    "desc": {
+      "eng": "Gain Strength at the end of your turn.",
+      "zhs": "在你的回合结束时获得力量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the end of {OnPlayer:your|its} turn, {OnPlayer:gain|gains} [blue]{Amount}[/blue] [gold]Strength[/gold].",
+      "zhs": "在{OnPlayer:你的|其}回合结束时，获得[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "ROLLING_BOULDER",
+    "name": {
+      "eng": "Rolling Boulder",
+      "zhs": "滚石"
+    },
+    "desc": {
+      "eng": "At the start of your turn, deal 5 damage to ALL enemies and increase this damage by 5.",
+      "zhs": "在你的回合开始时，对所有敌人造成5点伤害，然后将此伤害增加5。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, deal [blue]{Amount}[/blue] damage to ALL enemies and increase this damage by [blue]{Damage}[/blue].",
+      "zhs": "在你的回合开始时，对所有敌人造成[blue]{Amount}[/blue]点伤害，然后将此伤害增加[blue]{Damage}[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "ROYALTIES",
+    "name": {
+      "eng": "Royalties",
+      "zhs": "王国资产"
+    },
+    "desc": {
+      "eng": "At the end of combat, gain 25 Gold.",
+      "zhs": "在战斗结束时，获得25金币。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the end of combat, gain [blue]{Amount}[/blue] [gold]Gold[/gold].",
+      "zhs": "在战斗结束时，获得[blue]{Amount}[/blue][gold]金币[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "RUPTURE",
+    "name": {
+      "eng": "Rupture",
+      "zhs": "撕裂"
+    },
+    "desc": {
+      "eng": "Whenever you lose HP on your turn, gain 1 Strength.",
+      "zhs": "每当你在自身回合失去生命时，获得1点力量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you lose HP on your turn, gain [blue]{Amount}[/blue] [gold]Strength[/gold].",
+      "zhs": "每当你在自身回合失去生命时，获得[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SANDPIT",
+    "name": {
+      "eng": "Sandpit",
+      "zhs": "沙坑"
+    },
+    "desc": {
+      "eng": "A power used by The Insatiable.",
+      "zhs": "无厌沙虫的能力。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "{Amount:plural:When [gold]The Insatiable[/gold] takes its turn|In [blue]{}[/blue] turns}, you will be eaten and die.",
+      "zhs": "在[gold]无厌沙虫[/gold]的下[blue]{Amount}[/blue]个回合开始时，你将会被吞下并直接死亡。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SEEKING_EDGE",
+    "name": {
+      "eng": "Seeking Edge",
+      "zhs": "追踪之刃"
+    },
+    "desc": {
+      "eng": "Sovereign Blade now hits ALL enemies.",
+      "zhs": "君王之剑现在会对所有敌人造成伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "[gold]Sovereign Blade[/gold] now hits ALL enemies.",
+      "zhs": "[gold]君王之剑[/gold]现在会对所有敌人造成伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SELF_FORMING_CLAY",
+    "name": {
+      "eng": "Self-Forming Clay",
+      "zhs": "自成型黏土"
+    },
+    "desc": {
+      "eng": "Gain 3 Block next turn.",
+      "zhs": "在下回合获得3点格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain [blue]{Amount}[/blue] [gold]Block[/gold] next turn.",
+      "zhs": "在下回合获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SENTRY_MODE",
+    "name": {
+      "eng": "Sentry Mode",
+      "zhs": "哨卫模式"
+    },
+    "desc": {
+      "eng": "At the start of your turn, add 1 Sweeping Gaze into your Hand.",
+      "zhs": "在你的回合开始时，将1张扫荡凝视加入你的手牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, add [blue]{Amount}[/blue] [gold]Sweeping Gaze[/gold] into your [gold]Hand[/gold].",
+      "zhs": "在你的回合开始时，将[blue]{Amount}[/blue]张[gold]扫荡凝视[/gold]加入你的[gold]手牌[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SERPENT_FORM",
+    "name": {
+      "eng": "Serpent Form",
+      "zhs": "群蛇形态"
+    },
+    "desc": {
+      "eng": "Whenever you play a card, deal 4 damage to a random enemy.",
+      "zhs": "你每打出一张牌，就对随机一名敌人造成4点伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you play a card, deal [blue]{Amount}[/blue] damage to a random enemy.",
+      "zhs": "你每打出一张牌，就对随机一名敌人造成[blue]{Amount}[/blue]点伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SETUP_STRIKE",
+    "name": {
+      "eng": "Setup Strike",
+      "zhs": "预备打击"
+    },
+    "desc": {
+      "eng": "Gain Strength until the end of this turn.",
+      "zhs": "在本回合结束前获得力量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain [blue]{Amount}[/blue] [gold]Strength[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前获得[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SHACKLING_POTION",
+    "name": {
+      "eng": "Shackling Potion",
+      "zhs": "镣铐药水"
+    },
+    "desc": {
+      "eng": "Lose Strength until the end of this turn.",
+      "zhs": "在本回合结束前失去力量。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Lose [blue]{Amount}[/blue] [gold]Strength[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前失去[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SHADOWMELD",
+    "name": {
+      "eng": "Shadowmeld",
+      "zhs": "融入暗影"
+    },
+    "desc": {
+      "eng": "Double your Block gain this turn.",
+      "zhs": "本回合你获得的格挡值翻倍。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Double your [gold]Block[/gold] gain this turn{Amount:plural:| [blue]{}[/blue] times}.",
+      "zhs": "本回合你获得的[gold]格挡[/gold]值翻倍[blue]{Amount}[/blue]次。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SHADOW_STEP",
+    "name": {
+      "eng": "Shadow Step",
+      "zhs": "暗影步"
+    },
+    "desc": {
+      "eng": "Next turn, Attacks deal double damage.",
+      "zhs": "在下个回合，攻击造成双倍伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "{Amount:plural:Next turn|For the next [blue]{}[/blue] turns after this one}, Attacks deal double damage.",
+      "zhs": "在下[blue]{Amount}[/blue]个回合，攻击造成双倍伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SHRIEK",
+    "name": {
+      "eng": "Shriek",
+      "zhs": "尖叫"
+    },
+    "desc": {
+      "eng": "The first time this creature's HP reaches 50% or below, it becomes Stunned.",
+      "zhs": "这个生物的生命值第一次降到50%或以下时，会被击晕。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "The first time [gold]{OwnerName}'s[/gold] HP reaches [blue]{Amount}[/blue] or below, it becomes [gold]Stunned[/gold].",
+      "zhs": "[gold]{OwnerName}[/gold]的生命值第一次降到[blue]{Amount}[/blue]或以下时，会被[gold]击晕[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SHRINK",
+    "name": {
+      "eng": "Shrink",
+      "zhs": "缩小"
+    },
+    "desc": {
+      "eng": "This creature's Attacks deal 30% less damage for the next 3 turns.",
+      "zhs": "这个生物的攻击伤害在3回合内减少30%。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "{ApplierName.StringValue:cond:While {} is alive, your|[gold]{OwnerName}'s[/gold]} Attacks deal [blue]{DamageDecrease}%[/blue] less damage{Amount:cond:==1? next turn|>1? for the next [blue]{}[/blue] turns|}.",
+      "zhs": "{ApplierName.StringValue:cond:{}存活时，你的|[gold]{OwnerName}的[/gold]}攻击伤害{Amount:cond:==1?在本回合内|>1?在[blue]{}[/blue]回合内|}减少[blue]{DamageDecrease}%[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SHROUD",
+    "name": {
+      "eng": "Shroud",
+      "zhs": "厄运之衣"
+    },
+    "desc": {
+      "eng": "Whenever you apply Doom, gain 3 Block.",
+      "zhs": "你每次给予灾厄时，获得3点格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you apply [gold]Doom[/gold], gain [blue]{Amount}[/blue] [gold]Block[/gold].",
+      "zhs": "你每次给予[gold]灾厄[/gold]时，获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SIC_EM",
+    "name": {
+      "eng": "Sic 'Em",
+      "zhs": "紧追不放"
+    },
+    "desc": {
+      "eng": "Whenever Osty hits this enemy this turn, Summon 3.",
+      "zhs": "本回合，每当奥斯提命中这个敌人时，召唤3。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever [gold]Osty[/gold] hits this enemy this turn, [gold]Summon[/gold] [blue]{Amount}[/blue].",
+      "zhs": "本回合，每当[gold]奥斯提[/gold]命中这个敌人时，[gold]召唤[/gold][blue]{Amount}[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SIGNAL_BOOST",
+    "name": {
+      "eng": "Signal Boost",
+      "zhs": "信号增强"
+    },
+    "desc": {
+      "eng": "Your next Power is played an extra time.",
+      "zhs": "你的下一张能力牌会额外打出一次。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Your next {Amount:plural:Power is|[blue]{}[/blue] Powers are} played an extra time.",
+      "zhs": "你的下[blue]{Amount}[/blue]张能力牌会额外打出一次。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SKITTISH",
+    "name": {
+      "eng": "Skittish",
+      "zhs": "胆小"
+    },
+    "desc": {
+      "eng": "The first time this creature is hit each turn, it gains 1 Block.",
+      "zhs": "这个生物每回合第一次被命中时，获得1点格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "The first time [gold]{OwnerName}[/gold] is hit each turn, it gains [blue]{Amount}[/blue] [gold]Block[/gold].",
+      "zhs": "[gold]{OwnerName}[/gold]每回合第一次被命中时，获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SLEIGHT_OF_FLESH",
+    "name": {
+      "eng": "Sleight of Flesh",
+      "zhs": "血肉戏法"
+    },
+    "desc": {
+      "eng": "Whenever you apply a debuff to an enemy, they take 13 damage.",
+      "zhs": "每当你给予一个敌人负面状态时，使其受到13点伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you apply a debuff to an enemy, they take [blue]{Amount}[/blue] damage.",
+      "zhs": "每当你给予一个敌人负面状态时，使其受到[blue]{Amount}[/blue]点伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SLIPPERY",
+    "name": {
+      "eng": "Slippery",
+      "zhs": "滑溜"
+    },
+    "desc": {
+      "eng": "The next time this creature loses HP, it only loses 1 HP instead.",
+      "zhs": "这个生物下一次要失去生命值时，只会失去1点生命。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "The next {Amount:plural:time|[blue]{}[/blue] times} [gold]{OwnerName}[/gold] loses HP, it only loses [blue]1[/blue] HP instead.",
+      "zhs": "[gold]{OwnerName}[/gold]下[blue]{Amount}[/blue]次要失去生命值时，只会失去[blue]1[/blue]点生命。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SLOTH",
+    "name": {
+      "eng": "Sloth",
+      "zhs": "懒惰"
+    },
+    "desc": {
+      "eng": "You cannot play more than 3 cards each turn.",
+      "zhs": "你在每个回合不能打出超过3张牌。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "You cannot play more than [blue]{Amount}[/blue] {Amount:plural:card|cards} each turn.",
+      "zhs": "你在每个回合不能打出超过[blue]{Amount}[/blue]张牌。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SLOW",
+    "name": {
+      "eng": "Slow",
+      "zhs": "缓慢"
+    },
+    "desc": {
+      "eng": "Whenever you play a card, this enemy receives 10% more damage from Attacks this turn.",
+      "zhs": "你在本回合内每打出一张牌，该敌人本回合从攻击牌中受到的伤害增加10%。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you play a card, {OnPlayer:you receive|this enemy receives} [blue]10%[/blue] more damage from Attacks this turn.{SlowAmount:cond:>0? (Receives [blue]{DisplayAmount}%[/blue] more damage)|}",
+      "zhs": "你在本回合内每打出一张牌，{OnPlayer:你|该敌人}本回合从攻击牌中受到的伤害增加[blue]10%[/blue]。{SlowAmount:cond:>0?（受到伤害增加[blue]{DisplayAmount}%[/blue]）|}"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SLUMBER",
+    "name": {
+      "eng": "Slumber",
+      "zhs": "熟睡"
+    },
+    "desc": {
+      "eng": "Awakens upon taking turns or losing HP 3 times.",
+      "zhs": "在一定回合经过后或失去生命3次后苏醒。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Awakens upon taking turns or losing HP [blue]{Amount}[/blue] {Amount:plural:time|times}.",
+      "zhs": "在一定回合经过后或失去生命[blue]{Amount}[/blue]次后苏醒。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SMOGGY",
+    "name": {
+      "eng": "Smoggy",
+      "zhs": "烟雾弥漫"
+    },
+    "desc": {
+      "eng": "You can only play 1 Skill per turn.",
+      "zhs": "每回合你只能打出1张技能牌。"
+    },
+    "type": "Debuff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "You can only play [blue]{Amount}[/blue] Skill per turn.",
+      "zhs": "每回合你只能打出[blue]{Amount}[/blue]张技能牌。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SMOKESTACK",
+    "name": {
+      "eng": "Smokestack",
+      "zhs": "烟囱"
+    },
+    "desc": {
+      "eng": "Whenever you create a Status, deal damage to ALL enemies.",
+      "zhs": "每当你生成一张状态牌时，对所有敌人造成伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you create a Status, deal [blue]{Amount}[/blue] damage to ALL enemies.",
+      "zhs": "每当你生成一张状态牌时，对所有敌人造成[blue]{Amount}[/blue]点伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SNEAKY",
+    "name": {
+      "eng": "Sneaky",
+      "zhs": "鬼祟"
+    },
+    "desc": {
+      "eng": "Whenever another player attacks an enemy, gain Block.",
+      "zhs": "每当另一名玩家攻击敌人时，获得格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever another player attacks an enemy, gain [blue]{Amount}[/blue] [gold]Block[/gold].",
+      "zhs": "每当另一名玩家攻击敌人时，获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SOAR",
+    "name": {
+      "eng": "Soar",
+      "zhs": "翱翔"
+    },
+    "desc": {
+      "eng": "Receives 50% less attack damage until it lands.",
+      "zhs": "在落地之前受到的伤害减少50%。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "Receives [blue]{DamageDecrease}%[/blue] less attack damage until it lands.",
+      "zhs": "在落地之前受到的伤害减少[blue]{DamageDecrease}%[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SOULBOUND",
+    "name": {
+      "eng": "Soulbound",
+      "zhs": "灵魂绑定"
+    },
+    "desc": {
+      "eng": "Whenever {ApplierName} creates a Soul, add a Soul to your Draw Pile.",
+      "zhs": "每当{ApplierName}生成一张灵魂时，将一张灵魂添加至你的抽牌堆。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever {ApplierName} creates a [gold]Soul[/gold], add {Amount} [gold]{Amount:plural:Soul|Souls}[/gold] to your [gold]Draw Pile[/gold].",
+      "zhs": "每当{ApplierName}生成一张[gold]灵魂[/gold]时，将{Amount} 张[gold]灵魂[/gold]添加至你的[gold]抽牌堆[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SPECTRUM_SHIFT",
+    "name": {
+      "eng": "Spectrum Shift",
+      "zhs": "光谱偏移"
+    },
+    "desc": {
+      "eng": "At the start of your turn, add 1 random Colorless card into your Hand.",
+      "zhs": "在你的回合开始时，将1张随机无色牌添加到你的手牌中。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, add [blue]{Amount}[/blue] random Colorless {Amount:plural:card|cards} into your [gold]Hand[/gold].",
+      "zhs": "在你的回合开始时，将[blue]{Amount}[/blue]张随机无色牌添加到你的[gold]手牌[/gold]中。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SPEEDSTER",
+    "name": {
+      "eng": "Speedster",
+      "zhs": "速行者"
+    },
+    "desc": {
+      "eng": "Whenever you draw a card during your turn, deal 1 damage to ALL enemies.",
+      "zhs": "每当你在回合中抽到一张牌时，对所有敌人造成1点伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you draw a card during your turn, deal [blue]{Amount}[/blue] damage to ALL enemies.",
+      "zhs": "每当你在回合中抽到一张牌时，对所有敌人造成[blue]{Amount}[/blue]点伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SPEED_POTION",
+    "name": {
+      "eng": "Speed Potion",
+      "zhs": "速度药水"
+    },
+    "desc": {
+      "eng": "Gain Dexterity until the end of this turn.",
+      "zhs": "在本回合结束前获得敏捷。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain [blue]{Amount}[/blue] [gold]Dexterity[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前获得[blue]{Amount}[/blue]点[gold]敏捷[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SPINNER",
+    "name": {
+      "eng": "Spinner",
+      "zhs": "旋转工艺"
+    },
+    "desc": {
+      "eng": "At the start of your turn, Channel 1 Glass.",
+      "zhs": "在你的回合开始时，生成1个玻璃充能球。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, [gold]Channel[/gold] [blue]{Amount}[/blue] [gold]Glass[/gold].",
+      "zhs": "在你的回合开始时，[gold]生成[/gold][blue]{Amount}[/blue]个[gold]玻璃充能球[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SPIRIT_OF_ASH",
+    "name": {
+      "eng": "Spirit of Ash",
+      "zhs": "灰烬之灵"
+    },
+    "desc": {
+      "eng": "Whenever you play an Ethereal card, gain 4 Block.",
+      "zhs": "每当你打出一张虚无牌时，获得4点格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you play an [gold]Ethereal[/gold] card, gain [blue]{Amount}[/blue] [gold]Block[/gold].",
+      "zhs": "每当你打出一张[gold]虚无[/gold]牌时，获得[blue]{Amount}[/blue]点[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "STAMPEDE",
+    "name": {
+      "eng": "Stampede",
+      "zhs": "惊逃"
+    },
+    "desc": {
+      "eng": "At the end of your turn, 1 random Attack in your Hand is played against a random enemy.",
+      "zhs": "在你的回合结束时，随机打出你手牌中的1张攻击牌攻击随机敌人。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the end of your turn, [blue]{Amount}[/blue] random {Amount:plural:Attack|Attacks} in your [gold]Hand[/gold] {Amount:plural:is played against a random enemy.|are played against a random enemy.}",
+      "zhs": "在你的回合结束时，随机打出你[gold]手牌[/gold]中的[blue]{Amount}[/blue]张攻击牌攻击随机敌人。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "STAR_NEXT_TURN",
+    "name": {
+      "eng": "Star Next Turn",
+      "zhs": "下回合辉星"
+    },
+    "desc": {
+      "eng": "Gain 1 ★ next turn.",
+      "zhs": "在下回合获得1★。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain [blue]{Amount}[/blue] {singleStarIcon} next turn.",
+      "zhs": "在下回合获得[blue]{Amount}[/blue]{singleStarIcon}。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "STEAM_ERUPTION",
+    "name": {
+      "eng": "Steam Eruption",
+      "zhs": "蒸汽喷发"
+    },
+    "desc": {
+      "eng": "When killed, deals damage at the end of your next turn.",
+      "zhs": "被击杀时，在你的下一回合结束时造成伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "When killed, deals [blue]{Amount}[/blue] damage at the end of your next turn.",
+      "zhs": "被击杀时，在你的下一回合结束时造成[blue]{Amount}[/blue]点伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "STOCK",
+    "name": {
+      "eng": "Stock",
+      "zhs": "库存"
+    },
+    "desc": {
+      "eng": "When killed, a new Axebot is summoned in its place.",
+      "zhs": "被击杀时，召唤一个全新的巨斧机器人。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "When killed, a new Axebot is summoned in its place.",
+      "zhs": "被击杀时，召唤一个全新的巨斧机器人。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "STORM",
+    "name": {
+      "eng": "Storm",
+      "zhs": "雷暴"
+    },
+    "desc": {
+      "eng": "Whenever you play a Power, Channel 1 Lightning.",
+      "zhs": "你每打出一张能力牌，就生成1个闪电充能球。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you play a Power, [gold]Channel[/gold] [blue]{Amount}[/blue] [gold]Lightning[/gold].",
+      "zhs": "你每打出一张能力牌，就[gold]生成[/gold][blue]{Amount}[/blue]个[gold]闪电充能球[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "STRANGLE",
+    "name": {
+      "eng": "Strangle",
+      "zhs": "紧勒"
+    },
+    "desc": {
+      "eng": "Whenever you play a card this turn, this enemy loses 2 HP.",
+      "zhs": "本回合，你每次打出牌时，这名敌人失去2点生命。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you play a card this turn, this enemy loses [blue]{Amount}[/blue] HP.",
+      "zhs": "本回合你每次打出牌时，这个敌人失去[blue]{Amount}[/blue]点生命。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "STRATAGEM",
+    "name": {
+      "eng": "Stratagem",
+      "zhs": "计策"
+    },
+    "desc": {
+      "eng": "Whenever you shuffle your Draw Pile, choose 1 card from it to put into your Hand.",
+      "zhs": "你每次洗牌抽牌堆时，从中选择1张牌放入你的手牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you shuffle your [gold]Draw Pile[/gold], choose [blue]{Amount}[/blue] {Amount:plural:card|cards} from it to put into your [gold]Hand[/gold].",
+      "zhs": "你每次洗牌[gold]抽牌堆[/gold]时，从中选择[blue]{Amount}[/blue]张牌放入你的[gold]手牌[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "STRENGTH",
+    "name": {
+      "eng": "Strength",
+      "zhs": "力量"
+    },
+    "desc": {
+      "eng": "Strength adds additional damage to Attacks.",
+      "zhs": "力量会增加攻击牌造成的伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "{Amount:cond:<0?Decreases|Increases} attack damage by [blue]{Amount:abs()}[/blue].",
+      "zhs": "{Amount:cond:<0?减少|增加}攻击牌造成的伤害值[blue]{Amount:abs()}[/blue]点。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SUBROUTINE",
+    "name": {
+      "eng": "Subroutine",
+      "zhs": "子程序"
+    },
+    "desc": {
+      "eng": "Whenever you play a Power, gain Energy.",
+      "zhs": "你每次打出能力牌时，都获得能量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you play a Power, gain {Amount:energyIcons()}.",
+      "zhs": "你每次打出能力牌时，都获得{Amount:energyIcons()}。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SUCK",
+    "name": {
+      "eng": "Suck",
+      "zhs": "吮吸"
+    },
+    "desc": {
+      "eng": "Whenever this creature deals unblocked attack damage, it gains 1 Strength.",
+      "zhs": "这个生物每次造成未被格挡的伤害时，都会获得1点力量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever [gold]{OwnerName}[/gold] deals unblocked attack damage, it gains [blue]{Amount}[/blue] [gold]Strength[/gold].",
+      "zhs": "[gold]{OwnerName}[/gold]每次造成未被格挡的伤害时，都会获得[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SUMMON_NEXT_TURN",
+    "name": {
+      "eng": "Summon Next Turn",
+      "zhs": "下回合召唤"
+    },
+    "desc": {
+      "eng": "At the start of your next turn, Summon 2.",
+      "zhs": "在你的下回合开始时，召唤2。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your next turn, [gold]Summon[/gold] [blue]{Amount}[/blue].",
+      "zhs": "在你的下回合开始时，[gold]召唤[/gold][blue]{Amount}[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SURPRISE",
+    "name": {
+      "eng": "Surprise",
+      "zhs": "意外"
+    },
+    "desc": {
+      "eng": "Something is off about this creature...",
+      "zhs": "这个生物有点不太对劲……"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "Something is off about this creature...",
+      "zhs": "这个生物有点不太对劲……"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SURROUNDED",
+    "name": {
+      "eng": "Surrounded",
+      "zhs": "遭到包围"
+    },
+    "desc": {
+      "eng": "Receive 50% more damage if attacked from behind. Use targeting cards or potions to change your orientation.",
+      "zhs": "被从后方攻击时受到的伤害增加50%。使用有目标的卡牌或药水来改变你的朝向。"
+    },
+    "type": "Debuff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "Receive [blue]50%[/blue] more damage if attacked from behind. Use targeting cards or potions to change your orientation.",
+      "zhs": "被从后方攻击时受到的伤害增加[blue]50%[/blue]。使用有目标的卡牌或药水来改变你的朝向。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SWIPE",
+    "name": {
+      "eng": "Swipe",
+      "zhs": "顺走"
+    },
+    "desc": {
+      "eng": "Upon killing this enemy, the stolen card is returned.",
+      "zhs": "击杀这名敌人时，会取回被偷走的卡牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "Upon killing this enemy, the stolen card is returned.",
+      "zhs": "击杀这名敌人时，会取回被偷走的卡牌。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SWORD_SAGE",
+    "name": {
+      "eng": "Sword Sage",
+      "zhs": "剑圣"
+    },
+    "desc": {
+      "eng": "Sovereign Blade gains Replay 1.",
+      "zhs": "君王之剑获得重放1。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "[gold]Sovereign Blade[/gold] gains [gold]Replay[/gold] [blue]{Amount}[/blue].",
+      "zhs": "[gold]君王之剑[/gold]获得[gold]重放[/gold][blue]{Amount}[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "SYNCHRONIZE",
+    "name": {
+      "eng": "Synchronize",
+      "zhs": "同步"
+    },
+    "desc": {
+      "eng": "Gain Focus until the end of this turn.",
+      "zhs": "在本回合结束前获得集中。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain [blue]{Amount}[/blue] [gold]Focus[/gold] until the end of this turn.",
+      "zhs": "在本回合结束前获得[blue]{Amount}[/blue]点[gold]集中[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "TAG_TEAM",
+    "name": {
+      "eng": "Tag Team",
+      "zhs": "多人组队"
+    },
+    "desc": {
+      "eng": "The next Attack another player plays on the enemy is played None extra times.",
+      "zhs": "另一名玩家对该敌人的下一张攻击牌会多打出{Amount}次。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "The next Attack another player plays on the enemy is played an extra time.",
+      "zhs": "另一名玩家对该敌人的下一张攻击牌会多打出一次。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "TAINTED",
+    "name": {
+      "eng": "Tainted",
+      "zhs": "污染"
+    },
+    "desc": {
+      "eng": "Take additional damage from Attacks this turn.",
+      "zhs": "在本回合受到额外的攻击伤害。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Take [blue]{Amount}[/blue] additional damage from Attacks this turn.",
+      "zhs": "在本回合，额外受到[blue]{Amount}[/blue]点攻击伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "TANGLED",
+    "name": {
+      "eng": "Tangled",
+      "zhs": "缠结"
+    },
+    "desc": {
+      "eng": "Attacks cost 1 additional Energy this turn.",
+      "zhs": "本回合，攻击牌的能量费用增加1。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Attacks cost an additional {Amount:energyIcons()} {Amount:plural:this turn|for {} turns}.",
+      "zhs": "{Amount}回合内，攻击牌的{Amount:energyIcons()}费用增加[blue]1[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "TANK",
+    "name": {
+      "eng": "Tank",
+      "zhs": "肉盾"
+    },
+    "desc": {
+      "eng": "Take 50% more damage from enemies. Allies take 50% less damage from enemies.",
+      "zhs": "自身受到敌人伤害增加50%。盟友受到敌人伤害减少50%。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "Take [blue]{DamageIncrease:percentMore()}%[/blue] more damage from enemies. Allies take [blue]{DamageDecrease:percentLess()}%[/blue] less damage from enemies.",
+      "zhs": "自身受到敌人伤害增加[blue]{DamageIncrease:percentMore()}%[/blue]。盟友受到敌人伤害减少[blue]{DamageDecrease:percentLess()}%[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "TENDER",
+    "name": {
+      "eng": "Tender",
+      "zhs": "柔嫩"
+    },
+    "desc": {
+      "eng": "Whenever you play a card, lose 1 Strength and 1 Dexterity this turn.",
+      "zhs": "本回合，你每打出一张牌，就失去1点力量和1点敏捷。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you play a card, lose [blue]{Amount}[/blue] [gold]Strength[/gold] and [blue]{Amount}[/blue] [gold]Dexterity[/gold] this turn.",
+      "zhs": "你每打出一张牌，就在本回合内失去[blue]{Amount}[/blue]点[gold]力量[/gold]和[blue]{Amount}[/blue]点[gold]敏捷[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "TERRITORIAL",
+    "name": {
+      "eng": "Territorial",
+      "zhs": "领地意识"
+    },
+    "desc": {
+      "eng": "At the end of this creature's turn, it gains 1 Strength.",
+      "zhs": "这个生物在自身回合结束时，会获得1点力量。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the end of [gold]{OwnerName}'s[/gold] turn, it gains [blue]{Amount}[/blue] [gold]Strength[/gold].",
+      "zhs": "在[gold]{OwnerName}[/gold]的回合结束时，获得[blue]{Amount}[/blue]点[gold]力量[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "THE_BOMB",
+    "name": {
+      "eng": "The Bomb",
+      "zhs": "炸弹"
+    },
+    "desc": {
+      "eng": "At the end of 3 turns, deal 40 damage to ALL enemies.",
+      "zhs": "在第3回合结束时，对所有敌人造成40点伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the end of {Amount:plural:this turn|[blue]{}[/blue] turns}, deal [blue]{Damage}[/blue] damage to ALL enemies.",
+      "zhs": "在{Amount:choose(1):本回合|第[blue]{}[/blue]回合}结束时，对所有敌人造成[blue]{Damage}[/blue]点伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "THE_GAMBIT",
+    "name": {
+      "eng": "The Gambit",
+      "zhs": "孤注一掷"
+    },
+    "desc": {
+      "eng": "If you take unblocked attack damage this combat, die.",
+      "zhs": "如果你在这场战斗中受到未被格挡的攻击伤害，则立即死亡。"
+    },
+    "type": "Debuff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "If you take unblocked attack damage this combat, die.",
+      "zhs": "如果你在这场战斗中受到未被格挡的攻击伤害，则立即死亡。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "THE_HUNT",
+    "name": {
+      "eng": "The Hunt",
+      "zhs": "狩猎"
+    },
+    "desc": {
+      "eng": "Gain 1 additional card reward at the end of combat.",
+      "zhs": "在战斗结束时额外获得1份卡牌奖励。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain [blue]{Amount}[/blue] additional card {Amount:plural:reward|rewards} at the end of combat.",
+      "zhs": "在战斗结束时额外获得[blue]{Amount}[/blue]份卡牌奖励。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "THE_SEALED_THRONE",
+    "name": {
+      "eng": "The Sealed Throne",
+      "zhs": "封印王座"
+    },
+    "desc": {
+      "eng": "Whenever you play a card, gain ★.",
+      "zhs": "你每打出一张牌，获得★。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you play a card, gain {Amount:starIcons()}.",
+      "zhs": "你每打出一张牌，获得{Amount:starIcons()}。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "THIEVERY",
+    "name": {
+      "eng": "Thievery",
+      "zhs": "偷窃"
+    },
+    "desc": {
+      "eng": "Steals Gold when Attacking.",
+      "zhs": "攻击时偷走金币。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Steals [blue]{Amount}[/blue] [gold]Gold[/gold] when Attacking.",
+      "zhs": "攻击时偷走[blue]{Amount}[/blue][gold]金币[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "THORNS",
+    "name": {
+      "eng": "Thorns",
+      "zhs": "荆棘"
+    },
+    "desc": {
+      "eng": "When hit by an attack, deal damage back.",
+      "zhs": "当被攻击命中时，反击造成伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "When hit by an attack, deal [blue]{Amount}[/blue] damage back.",
+      "zhs": "当被攻击命中时，反击造成[blue]{Amount}[/blue]点伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "THUNDER",
+    "name": {
+      "eng": "Thunder",
+      "zhs": "雷霆"
+    },
+    "desc": {
+      "eng": "Whenever you Evoke Lightning, deal 8 damage to each enemy hit.",
+      "zhs": "每当你激发闪电充能球时，对命中的敌人造成8点伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you [gold]Evoke Lightning[/gold], deal [blue]{Amount}[/blue] damage to each enemy hit.",
+      "zhs": "每当你[gold]激发闪电[/gold]充能球时，对命中的敌人造成{Amount}点伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "TOOLS_OF_THE_TRADE",
+    "name": {
+      "eng": "Tools of the Trade",
+      "zhs": "必备工具"
+    },
+    "desc": {
+      "eng": "At the start of your turn, draw 1 card and discard 1 card.",
+      "zhs": "在你的回合开始时，抽1张牌并丢弃1张牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, draw [blue]{Amount}[/blue] {Amount:plural:card|cards} and discard [blue]{Amount}[/blue] {Amount:plural:card|cards}.",
+      "zhs": "在你的回合开始时，抽[blue]{Amount}[/blue]张牌并丢弃[blue]{Amount}[/blue]张牌。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "TORIC_TOUGHNESS",
+    "name": {
+      "eng": "Toric Toughness",
+      "zhs": "坚韧之环"
+    },
+    "desc": {
+      "eng": "Gain 5 Block at the start of the next 2 turns.",
+      "zhs": "在下2个回合开始时获得5点格挡。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain [blue]{Block:diff()}[/blue] [gold]Block[/gold] at the start of the next [blue]{Amount}[/blue] {Amount:plural:turn|turns}.",
+      "zhs": "在下[blue]{Amount}[/blue]个回合开始时获得[blue]{Block:diff()}[/blue]点[gold]格挡[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "TRACKING",
+    "name": {
+      "eng": "Tracking",
+      "zhs": "跟踪"
+    },
+    "desc": {
+      "eng": "Weak enemies take 50% more damage from Attacks.",
+      "zhs": "虚弱的敌人从攻击牌中额外受到50%伤害。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "[gold]Weak[/gold] enemies take [blue]{Amount}%[/blue] more damage from Attacks.",
+      "zhs": "[gold]虚弱[/gold]的敌人从攻击牌中额外受到[blue]{Amount}%[/blue]伤害。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "TRASH_TO_TREASURE",
+    "name": {
+      "eng": "Trash to Treasure",
+      "zhs": "化废为宝"
+    },
+    "desc": {
+      "eng": "Whenever you create a Status, Channel 1 random Orb.",
+      "zhs": "每当你生成状态牌的时候，随机生成1个充能球。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you create a Status, [gold]Channel[/gold] {Amount:plural:[blue]{}[/blue] random Orb|[blue]{}[/blue] random Orbs}.",
+      "zhs": "每当你生成状态牌的时候，随机[gold]生成[/gold][blue]{Amount}[/blue]个充能球。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "TYRANNY",
+    "name": {
+      "eng": "Tyranny",
+      "zhs": "暴政"
+    },
+    "desc": {
+      "eng": "At the start of your turn, draw a card and Exhaust a card from your Hand.",
+      "zhs": "在你的回合开始时，抽一张牌然后消耗你的一张手牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, draw {Amount:plural:[blue]{}[/blue] card|[blue]{}[/blue] cards} and [gold]Exhaust[/gold] {Amount:plural:[blue]{}[/blue] card|[blue]{}[/blue] cards} from your [gold]Hand[/gold].",
+      "zhs": "在你的回合开始时，抽[blue]{Amount}[/blue]张牌然后[gold]消耗[/gold][blue]{Amount}[/blue]张你的[gold]手牌[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "UNDERWORLD",
+    "name": {
+      "eng": "Underworld",
+      "zhs": "幽冥之界"
+    },
+    "desc": {
+      "eng": "Whenever other players deal attack damage this turn, apply that much Doom.",
+      "zhs": "每当其他玩家在本回合造成攻击伤害时，给予等量的灾厄。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever other players deal attack damage this turn, apply{Amount:plural:| [blue]{}[/blue] times} that much [gold]Doom[/gold].",
+      "zhs": "每当其他玩家在本回合造成攻击伤害时，给予{Amount:choose(1):等量的| [blue]{}[/blue]倍}[gold]灾厄[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "UNMOVABLE",
+    "name": {
+      "eng": "Unmovable",
+      "zhs": "不动"
+    },
+    "desc": {
+      "eng": "The first time you gain Block from a card each turn, double the amount gained.",
+      "zhs": "每个回合你第一次从卡牌中获得格挡时，将数值翻倍。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "The first {Amount:plural:time|[blue]{}[/blue] times} you gain [gold]Block[/gold] from a card each turn, double the amount gained.",
+      "zhs": "每个回合你前[blue]{Amount}[/blue]次从卡牌中获得[gold]格挡[/gold]时，将数值翻倍。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "VEILPIERCER",
+    "name": {
+      "eng": "Veilpiercer",
+      "zhs": "刺破帷幕"
+    },
+    "desc": {
+      "eng": "The next Ethereal card you play costs 0.",
+      "zhs": "你打出的下一张虚无牌耗能为0。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "The next [blue]{Amount}[/blue] [gold]Ethereal[/gold] {Amount:plural:card|cards} you play {Amount:plural:costs|cost} [blue]0[/blue].",
+      "zhs": "你打出的下[blue]{Amount}[/blue]张[gold]虚无[/gold]牌耗能为[blue]0[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "VICIOUS",
+    "name": {
+      "eng": "Vicious",
+      "zhs": "凶恶"
+    },
+    "desc": {
+      "eng": "Whenever you apply Vulnerable, draw 1 card.",
+      "zhs": "每当你给予易伤, 抽1张牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Whenever you apply [gold]Vulnerable[/gold], draw [blue]{Amount}[/blue] {Amount:plural:card|cards}.",
+      "zhs": "每当你给予[gold]易伤[/gold], 抽[blue]{Amount}[/blue]张牌。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "VIGOR",
+    "name": {
+      "eng": "Vigor",
+      "zhs": "活力"
+    },
+    "desc": {
+      "eng": "Your next Attack deals additional damage.",
+      "zhs": "你的下一张攻击牌伤害增加。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "{OnPlayer:Your|[gold]{OwnerName}'s[/gold]} next Attack deals [blue]{Amount}[/blue] additional damage.",
+      "zhs": "{OnPlayer:你的|[gold]{OwnerName}的[/gold]}下一张攻击牌伤害增加造成[blue]{Amount}[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "VITAL_SPARK",
+    "name": {
+      "eng": "Vital Spark",
+      "zhs": "活力火花"
+    },
+    "desc": {
+      "eng": "ALL Skills are Tainted 2.",
+      "zhs": "所有技能牌都拥有污染2。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "ALL [gold]Skills[/gold] are [gold]Tainted[/gold] [blue]{Amount}[/blue].",
+      "zhs": "所有[gold]技能[/gold]牌都拥有[gold]污染[/gold][blue]{Amount}[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "VOID_FORM",
+    "name": {
+      "eng": "Void Form",
+      "zhs": "虚空形态"
+    },
+    "desc": {
+      "eng": "The first 2 cards you play each turn are free to play.",
+      "zhs": "每回合你打出的前2张牌会免费打出。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "The first {Amount:plural:card|[blue]{}[/blue] cards} you play each turn {Amount:plural:is|are} free to play.",
+      "zhs": "每回合你打出的前[blue]{Amount}[/blue]张牌会免费打出。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "VULNERABLE",
+    "name": {
+      "eng": "Vulnerable",
+      "zhs": "易伤"
+    },
+    "desc": {
+      "eng": "Vulnerable creatures take 50% more damage from Attacks.",
+      "zhs": "易伤的生物从攻击中受到的伤害增加50%。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Receive [blue]{DamageIncrease:percentMore()}%[/blue] more damage from Attacks for [blue]{Amount}[/blue] {Amount:plural:turn|turns}.",
+      "zhs": "[blue]{Amount}[/blue]回合内，受到的攻击伤害增加[blue]{DamageIncrease:percentMore()}%[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "WASTE_AWAY",
+    "name": {
+      "eng": "Waste Away",
+      "zhs": "衰朽"
+    },
+    "desc": {
+      "eng": "Gain 1 less Energy per turn.",
+      "zhs": "每回合获得的能量减少1点。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Gain [blue]{Amount}[/blue] less {energyPrefix:energyIcons(1)} per turn.",
+      "zhs": "每回合获得的{energyPrefix:energyIcons(1)}减少[blue]{Amount}[/blue]点。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "WEAK",
+    "name": {
+      "eng": "Weak",
+      "zhs": "虚弱"
+    },
+    "desc": {
+      "eng": "Weakened creatures deal 25% less damage with Attacks.",
+      "zhs": "虚弱的生物造成的攻击伤害减少25%。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Attacks deal [blue]25%[/blue] less damage for [blue]{Amount}[/blue] {Amount:plural:turn|turns}.",
+      "zhs": "[blue]{Amount}[/blue]回合内，造成的攻击伤害减少[blue]25%[/blue]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "WELL_LAID_PLANS",
+    "name": {
+      "eng": "Well-Laid Plans",
+      "zhs": "计划妥当"
+    },
+    "desc": {
+      "eng": "At the end of your turn, you no longer discard your Hand.",
+      "zhs": "在你的回合结束时，你不再丢弃你的手牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Single",
+    "smart_template": {
+      "eng": "At the end of your turn, you no longer discard your [gold]Hand[/gold].",
+      "zhs": "在你的回合结束时，你不再丢弃你的[gold]手牌[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "WITHERING_PRESENCE",
+    "name": {
+      "eng": "Withering Presence",
+      "zhs": "凋萎存在"
+    },
+    "desc": {
+      "eng": "Every 6 cards you play, add a Wither to your Hand.",
+      "zhs": "你每打出6张牌，将一张凋萎加入你的手牌。"
+    },
+    "type": "Buff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "Every [blue]6[/blue] cards you play, add a [gold]Wither[/gold] to your [gold]Hand[/gold].",
+      "zhs": "你每打出[blue]6[/blue]张牌，将一张[gold]凋萎[/gold]加入你的[gold]手牌[/gold]。"
+    },
+    "text_status": "steam"
+  },
+  {
+    "id": "WRAITH_FORM",
+    "name": {
+      "eng": "Wraith Form",
+      "zhs": "幽魂形态"
+    },
+    "desc": {
+      "eng": "At the start of your turn, lose 1 Dexterity.",
+      "zhs": "在你的回合开始时，失去1点敏捷。"
+    },
+    "type": "Debuff",
+    "stack_type": "Counter",
+    "smart_template": {
+      "eng": "At the start of your turn, lose [blue]{Amount}[/blue] [gold]Dexterity[/gold].",
+      "zhs": "在你的回合开始时，失去[blue]{Amount}[/blue]点[gold]敏捷[/gold]。"
+    },
+    "text_status": "steam"
+  }
+]

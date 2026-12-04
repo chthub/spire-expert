@@ -1,0 +1,65 @@
+Source: spire-expert integration changes against https://github.com/tfriedel/spire-mentor
+Upstream-base: 66979787682481dfd0277900e15e64e37ff57afb
+License: MIT; retain upstream attribution from LICENSES/.
+Purpose: native-public-import-v4
+
+--- a/crates/sts2-py/src/run_manager.rs
++++ b/crates/sts2-py/src/run_manager.rs
+@@ -1150,6 +1150,57 @@
+         self.inner.run_state.card_rarity_odds.current_value
+     }
+ 
++    /// 当前药水基础掉率及普通/精英强制掉落标记，只读且不消耗随机数。
++    #[getter]
++    fn potion_reward_odds(&self) -> (f32, bool, bool) {
++        let base = self.inner.run_state.potion_reward_odds.current_value;
++        // 钩子分派接口要求可变借用；副本隔离其记账，实局不变。
++        let mut normal = self.inner.run_state.clone();
++        let mut elite = normal.clone();
++        (base,
++         sts2_core::run_effects::dispatch_should_force_potion_reward(&mut normal, sts2_core::runstate::RoomType::Monster),
++         sts2_core::run_effects::dispatch_should_force_potion_reward(&mut elite, sts2_core::runstate::RoomType::Elite))
++    }
++
++    /// 诊断导入只恢复已公开药水基础概率。
++    fn debug_restore_potion_reward_odds(&mut self, value: f32) -> PyResult<()> {
++        if !value.is_finite() { return Err(PyValueError::new_err("potion odds must be finite")); }
++        self.inner.run_state.potion_reward_odds.current_value = value;
++        Ok(())
++    }
++
++    /// 恢复公开稀有牌修正值；不推进随机数或触发游戏效果。
++    fn debug_restore_card_rarity_offset(&mut self, value: f32) -> PyResult<()> {
++        if !value.is_finite() {
++            return Err(PyValueError::new_err("card rarity offset must be finite"));
++        }
++        self.inner.run_state.card_rarity_odds.current_value = value;
++        Ok(())
++    }
++
++    /// 恢复已公开遗物计数，不触发拾起效果。
++    fn debug_restore_visible_relic_counters(&mut self, pairs: Vec<(String, i32)>) -> PyResult<()> {
++        for (name, value) in pairs {
++            let id = sts2_content::names::relic_id_from_str(&name)
++                .ok_or_else(|| PyValueError::new_err(format!("unknown relic {name}")))?;
++            let stored = if name == "SWORD_OF_STONE" { 5 - value } else { value };
++            self.inner.run_state.relic_counters.insert(id, stored);
++            if name == "WINGED_BOOTS" {
++                self.inner.run_state.winged_boots_off_path_used = (3 - value).max(0) as u32;
++            }
++        }
++        Ok(())
++    }
++
++    /// 恢复公开药水栏容量；必须在放回药水前调用。
++    fn debug_restore_potion_capacity(&mut self, value: i32) -> PyResult<()> {
++        if value < 0 {
++            return Err(PyValueError::new_err("potion capacity must be nonnegative"));
++        }
++        self.inner.run_state.max_potion_slots = value;
++        Ok(())
++    }
++
+     /// Debug/coverage override mirroring the C# headless `set_player`
+     /// scalar subset (HP / max-HP / gold). Used by the invincible-lockstep
+     /// act-2/3 sampling driver to pin both engines to identical HP so a

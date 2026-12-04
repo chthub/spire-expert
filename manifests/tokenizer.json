@@ -1,0 +1,10 @@
+{
+  "repository": "Qwen/Qwen3-4B-Instruct-2507",
+  "revision": "cdbee75f17c01a7cc42f958dc650907174af0554",
+  "license": "Apache-2.0",
+  "purpose": "CPU 脚本整局的工具消息计数；模型运行可通过 STS2_TOKENIZER 指定匹配的 tokenizer",
+  "files": {
+    "tokenizer_config.json": "a62ff0a2472a0fa1b8eaabcb57c59b58afa42a22831dc141400b6e0cf2b65ce3",
+    "tokenizer.json": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4"
+  }
+}

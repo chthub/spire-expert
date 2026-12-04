@@ -1,0 +1,3 @@
+# Dagger
+
+runtime/native/dagger_collect provides collect, relabel and filter commands; use python -m runtime.native.dagger_collect --help. Supply your own jobs, checkpoints, action records, conversations, local content and compatible model endpoint. STS2_NATIVE_ROOT selects runtime resources; STS2_DAGGER_WORK and STS2_DATA_ROOT select local work and data. The reward compiler covers the entire screen and stops on newly revealed information. Native checkpoints contain full saves and internal random states for restoration checks, never for model input. Only load trusted local pickle files. Build an independent restoration host with python -m release_tools.native_dagger_build --help; complete existing RPC patches are validated and reused.

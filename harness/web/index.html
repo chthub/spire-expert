@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>战斗轨迹</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<aside class="side">
+  <div class="brand"><span class="mark">塔</span><div><strong>战斗轨迹</strong><span>game harness · 只读</span></div></div>
+  <div class="tabs" role="tablist"><button id="tab-fight" class="tab on">局内战斗</button><button id="tab-run" class="tab">局外对局</button><button id="tab-chat" class="tab">对话</button></div>
+  <div class="filters">
+    <select id="f-group" aria-label="分组"></select>
+    <select id="f-room" aria-label="房型"><option value="">全部房型</option><option value="monster">普通</option><option value="elite">精英</option><option value="boss">首领</option></select>
+    <select id="f-out" aria-label="结果"><option value="">全部结果</option><option value="win">胜利</option><option value="loss">阵亡</option><option value="open">未打完</option></select>
+  </div>
+  <div class="tally" id="tally"></div>
+  <nav id="list" class="list"></nav>
+</aside>
+<main id="main"><p class="empty">从左侧选一场战斗。</p></main>
+<script src="app.js"></script>
+</body>
+</html>

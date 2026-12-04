@@ -1,0 +1,22 @@
+[project]
+name = "spire-sft-27b"
+version = "0.1.0"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "torch==2.8.0",
+    "transformers==5.13.1",
+    "peft>=0.18",
+    "accelerate>=1.10",
+    "flash-linear-attention==0.4.0",
+    "safetensors",
+    "pytest>=8.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pyright]
+pythonVersion = "3.13"
+extraPaths = ["../.."]
+venvPath = "."
+venv = ".venv"

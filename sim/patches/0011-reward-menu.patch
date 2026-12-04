@@ -1,0 +1,374 @@
+Source: spire-expert integration changes against https://github.com/tfriedel/spire-mentor
+Upstream-base: 66979787682481dfd0277900e15e64e37ff57afb
+License: MIT; retain upstream attribution from LICENSES/.
+Purpose: 0011-reward-menu
+
+diff --git a/sts2-rs/crates/sts2-content/src/events/crystal_sphere.rs b/sts2-rs/crates/sts2-content/src/events/crystal_sphere.rs
+index cc2590a..33d930e 100644
+--- a/sts2-rs/crates/sts2-content/src/events/crystal_sphere.rs
++++ b/sts2-rs/crates/sts2-content/src/events/crystal_sphere.rs
+@@ -505,6 +505,12 @@ fn offer_rewards(state: &mut RunState, rng: &mut Rng, revealed: &[CrystalSphereI
+         };
+         match reward {
+             SphereReward::Gold(amount) => state.gain_gold(amount),
++            SphereReward::Potion(Some(kind)) if state.reward_menu_enabled => {
++                state.pending_rewards.push(sts2_core::Reward::Potion(sts2_core::runstate::PotionReward::with_kind(kind)));
++            }
++            SphereReward::Relic(Some(id)) if state.reward_menu_enabled => {
++                state.pending_rewards.push(sts2_core::Reward::Relic(sts2_core::runstate::RelicReward::new(id)));
++            }
+             SphereReward::Potion(Some(kind)) => {
+                 let _ = state.claim_potion_reward(kind);
+             }
+diff --git a/sts2-rs/crates/sts2-core/src/run_manager/reward_menu.rs b/sts2-rs/crates/sts2-core/src/run_manager/reward_menu.rs
+new file mode 100644
+index 0000000..c12787e
+--- /dev/null
++++ b/sts2-rs/crates/sts2-core/src/run_manager/reward_menu.rs
+@@ -0,0 +1,270 @@
++//! 自选奖励页：生成阶段和领取阶段分离，编号在本页内不回收。
++
++use super::{ActionResult, Phase, RunAction, RunManager};
++use crate::cards::Card;
++use crate::potions::PotionKind;
++use crate::runstate::{CardReward, RelicReward, Reward};
++
++/// 一个已经生成、尚未领取的奖励。
++#[derive(Clone, Debug)]
++pub enum MenuReward {
++    Potion(PotionKind),
++    Relic(RelicReward),
++    Cards(CardReward),
++    Special(Vec<Card>),
++    Remove(u32),
++}
++
++impl RunManager {
++    /// 只在当前能操作奖励页时公开该页；弹出的选牌不能被绕过。
++    pub fn reward_menu(&self) -> Option<&[Option<MenuReward>]> {
++        (self.phase == Phase::CardReward
++            && !self.deck_pick_pending()
++            && self.run_state.pending_card_grants.is_empty()
++            && self.run_state.pending_potion_swaps.is_empty()
++            && self.card_reward_options.is_empty()
++            && self.card_reward_bundles.is_none()
++            && self.run_state.pending_card_selects.is_empty()
++            && self.run_state.relic_rewards.is_empty())
++        .then(|| self.reward_menus.last().map(Vec::as_slice))
++        .flatten()
++    }
++
++    pub(super) fn menu_actions(&self) -> Option<Vec<RunAction>> {
++        let rewards = self.reward_menu()?;
++        let mut actions = Vec::new();
++        for (slot, item) in rewards.iter().enumerate() {
++            let Some(item) = item else { continue };
++            match item {
++                MenuReward::Cards(cards) => {
++                    actions.extend((0..cards.options.len()).map(|idx| RunAction::ClaimReward {
++                        slot,
++                        idx: Some(idx),
++                    }));
++                    if self.run_state.owns_active_relic(crate::RelicId::PaelsWing) {
++                        actions.push(RunAction::SacrificeReward { slot });
++                    }
++                }
++                MenuReward::Potion(_)
++                    if self.run_state.potions.len() >= self.run_state.potion_belt_cap() => {}
++                _ => actions.push(RunAction::ClaimReward { slot, idx: None }),
++            }
++            actions.push(RunAction::SkipReward { slot });
++        }
++        actions.push(RunAction::LeaveRewards);
++        Some(actions)
++    }
++
++    pub(super) fn stage_extra_menu_rewards(&mut self, extra: &[Reward]) -> Vec<Vec<Card>> {
++        let mut special = Vec::new();
++        for item in extra {
++            match item {
++                Reward::Card(cards) if !cards.options.is_empty() => {
++                    special.push(
++                        cards
++                            .options
++                            .iter()
++                            .enumerate()
++                            .map(|(i, &id)| {
++                                let upgraded = cards.upgraded.get(i).copied().unwrap_or(false);
++                                let mut card = crate::build_card_for_version(
++                                    id,
++                                    upgraded,
++                                    self.run_state.game_version,
++                                )
++                                .unwrap_or_else(|| Card {
++                                    card_id: id,
++                                    upgraded,
++                                    ..Card::pod_defaults()
++                                });
++                                if let Some(ench) = cards.enchantments.get(i) {
++                                    card.enchantments = *ench;
++                                }
++                                card
++                            })
++                            .collect(),
++                    );
++                }
++                item => self.run_state.pending_rewards.push(item.clone()),
++            }
++        }
++        special
++    }
++
++    /// 已生成的房间奖励全部转入同一页。自定义奖励可嵌套，离开后回到原页。
++    pub(super) fn open_reward_menu(&mut self, combat_room: bool, special: Vec<Vec<Card>>) -> bool {
++        if !self.run_state.reward_menu_enabled {
++            return false;
++        }
++        let mut rows = Vec::new();
++        if combat_room {
++            rows.extend(
++                std::mem::take(&mut self.run_state.relic_rewards)
++                    .into_iter()
++                    .map(MenuReward::Relic),
++            );
++            rows.extend(
++                std::mem::take(&mut self.run_state.pending_swipe_returns)
++                    .into_iter()
++                    .map(|card| MenuReward::Special(vec![card])),
++            );
++            rows.extend(special.into_iter().map(MenuReward::Special));
++            if !self.card_reward_options.is_empty() {
++                let mut cards =
++                    CardReward::from_options(std::mem::take(&mut self.card_reward_options));
++                cards.upgraded = std::mem::take(&mut self.card_reward_upgraded);
++                cards.enchantments = std::mem::take(&mut self.card_reward_enchantments);
++                rows.push(MenuReward::Cards(cards));
++            }
++        }
++        for reward in std::mem::take(&mut self.run_state.pending_rewards) {
++            match reward {
++                Reward::Gold { amount } => self.run_state.gain_gold(amount),
++                Reward::Relic(relic) => rows.push(MenuReward::Relic(relic)),
++                Reward::Potion(potion) => {
++                    let kind = potion.potion_kind.or_else(|| {
++                        self.callbacks
++                            .roll_potion_reward_kind
++                            .and_then(|roll| roll(&mut self.run_state))
++                    });
++                    if let Some(kind) = kind {
++                        if potion.direct {
++                            self.run_state.claim_direct_potion(kind);
++                        } else {
++                            rows.push(MenuReward::Potion(kind));
++                        }
++                    }
++                }
++                Reward::Card(mut cards) => {
++                    if cards.options.is_empty() {
++                        if let Some((room, roll)) =
++                            cards.for_room.zip(self.callbacks.roll_hook_card_reward)
++                        {
++                            cards = roll(&mut self.run_state, room);
++                        } else if let Some(roll) = self
++                            .callbacks
++                            .generate_noncombat_card_reward_options
++                            .or(self.callbacks.generate_card_reward_options)
++                        {
++                            cards.options = roll(&mut self.run_state);
++                            cards.upgraded =
++                                std::mem::take(&mut self.run_state.card_reward_upgraded_flags);
++                            cards.enchantments =
++                                std::mem::take(&mut self.run_state.card_reward_enchantments);
++                        }
++                    }
++                    if !cards.options.is_empty() {
++                        rows.push(MenuReward::Cards(cards));
++                    }
++                }
++                Reward::RemoveCard { count } => rows.push(MenuReward::Remove(count)),
++                other => self.run_state.pending_rewards.push(other),
++            }
++        }
++        if rows.is_empty() {
++            return false;
++        }
++        rows.sort_by_key(|item| match item {
++            MenuReward::Potion(_) => 2,
++            MenuReward::Relic(_) => 3,
++            MenuReward::Special(_) => 4,
++            MenuReward::Cards(_) => 5,
++            MenuReward::Remove(_) => 6,
++        });
++        self.reward_menus.push(rows.into_iter().map(Some).collect());
++        self.phase = Phase::CardReward;
++        true
++    }
++
++    pub(super) fn take_reward_menu_action(&mut self, action: RunAction) -> ActionResult {
++        if !self
++            .menu_actions()
++            .is_some_and(|actions| actions.contains(&action))
++        {
++            return ActionResult::InvalidForPhase;
++        }
++        let slot = match action {
++            RunAction::LeaveRewards => {
++                self.reward_menus.pop();
++                self.advance_after_card_reward();
++                return ActionResult::Advanced;
++            }
++            RunAction::ClaimReward { slot, .. }
++            | RunAction::SkipReward { slot }
++            | RunAction::SacrificeReward { slot } => slot,
++            _ => return ActionResult::InvalidForPhase,
++        };
++        let item = self.reward_menus.last_mut().unwrap()[slot].take().unwrap();
++        if matches!(action, RunAction::SkipReward { .. }) {
++            return ActionResult::Advanced;
++        }
++        let relics_before = self.run_state.relics.len();
++        match item {
++            MenuReward::Potion(kind) => {
++                self.run_state.claim_potion_reward(kind);
++            }
++            MenuReward::Relic(relic) => {
++                let idx = self.run_state.relic_rewards.len();
++                self.run_state.relic_rewards.push(relic);
++                self.run_state.accept_relic_reward(idx);
++            }
++            MenuReward::Special(cards) => {
++                self.run_state
++                    .add_cards_to_deck_with_hooks(cards, crate::relic_effects::AddSource::Reward);
++            }
++            MenuReward::Remove(count) => {
++                self.run_state.remove_cards_from_deck(count as usize);
++            }
++            MenuReward::Cards(cards) => {
++                self.card_reward_options = cards.options;
++                self.card_reward_upgraded = cards.upgraded;
++                self.card_reward_enchantments = cards.enchantments;
++                self.card_offer_can_skip = true;
++                self.card_offer_choose_screen = false;
++                match action {
++                    RunAction::ClaimReward { idx, .. } => {
++                        self.do_card_reward_pick(idx);
++                    }
++                    RunAction::SacrificeReward { .. } => {
++                        self.do_card_reward_sacrifice();
++                    }
++                    _ => unreachable!(),
++                }
++            }
++        }
++        // 同屏牌组听取新取得的遗物。当前内容层支持同屏蛋升级。
++        let eggs: Vec<_> = self
++            .run_state
++            .relics
++            .get(relics_before..)
++            .unwrap_or_default()
++            .iter()
++            .copied()
++            .filter(|id| {
++                matches!(
++                    id,
++                    crate::RelicId::MoltenEgg
++                        | crate::RelicId::FrozenEgg
++                        | crate::RelicId::ToxicEgg
++                )
++            })
++            .collect();
++        if !eggs.is_empty() {
++            let mut menus = std::mem::take(&mut self.reward_menus);
++            for menu in &mut menus {
++                for item in menu.iter_mut().flatten() {
++                    if let MenuReward::Cards(cards) = item {
++                        if let Some(upgraded) =
++                            self.eggs_over_slate(&eggs, &cards.options, &cards.upgraded)
++                        {
++                            cards.upgraded = upgraded;
++                        }
++                    }
++                }
++            }
++            self.reward_menus = menus;
++        }
++        self.advance_after_card_reward();
++        ActionResult::Advanced
++    }
++}
+diff --git a/sts2-rs/crates/sts2-py/src/ppo_agent.rs b/sts2-rs/crates/sts2-py/src/ppo_agent.rs
+index f175867..9129a82 100644
+--- a/sts2-rs/crates/sts2-py/src/ppo_agent.rs
++++ b/sts2-rs/crates/sts2-py/src/ppo_agent.rs
+@@ -16,5 +16,5 @@
+ use std::path::PathBuf;
+
+-use pyo3::exceptions::PyRuntimeError;
++use pyo3::exceptions::{PyRuntimeError, PyValueError};
+ use pyo3::prelude::*;
+ use pyo3::types::{PyDict, PyList};
+@@ -57,4 +57,12 @@ pub fn ppo_observe_json(
+ }
+
++// 自选奖励由调用方处理，PPO 只能评分旧动作词表。
++fn ensure_ppo_reward_compatible(rm: &PyRunManager) -> PyResult<()> {
++    if rm.inner.reward_menu().is_some() {
++        return Err(PyValueError::new_err("PPO 老师不能处理自选奖励；请先结算奖励页，或用 player_choices=False 建局"));
++    }
++    Ok(())
++}
++
+ /// Python-facing stepwise agent that plays the deployed
+ /// `MctsCombatPolicy<PpoPolicy>` on a live `RunManager`, mirroring
+@@ -134,4 +142,5 @@ impl PyPpoRunAgent {
+         // (or empty) action surface than the materialized one.
+         self.policy.prepare(&mut rm.inner);
++        ensure_ppo_reward_compatible(rm)?;
+         let actions = rm.inner.get_available_actions();
+         if actions.is_empty() {
+@@ -199,11 +208,12 @@ impl PyPpoRunAgent {
+     /// `Phase::RunOver`/an already-finished run/a single-option
+     /// decision (no inference needed).
+-    fn evaluate(&mut self, rm: &mut PyRunManager) -> Option<(Vec<f32>, f32, usize)> {
++    fn evaluate(&mut self, rm: &mut PyRunManager) -> PyResult<Option<(Vec<f32>, f32, usize)>> {
+         self.policy.prepare(&mut rm.inner);
++        ensure_ppo_reward_compatible(rm)?;
+         let actions = rm.inner.get_available_actions();
+         if actions.is_empty() {
+-            return None;
++            return Ok(None);
+         }
+-        self.policy.meta().evaluate(&rm.inner, &actions)
++        Ok(self.policy.meta().evaluate(&rm.inner, &actions))
+     }
+
+@@ -219,14 +229,18 @@ impl PyPpoRunAgent {
+         py: Python<'py>,
+         rm: &mut PyRunManager,
+-    ) -> Option<(Bound<'py, PyList>, Vec<f32>, f32, usize)> {
++    ) -> PyResult<Option<(Bound<'py, PyList>, Vec<f32>, f32, usize)>> {
+         self.policy.prepare(&mut rm.inner);
++        ensure_ppo_reward_compatible(rm)?;
+         let actions = rm.inner.get_available_actions();
+         if actions.is_empty() {
+-            return None;
++            return Ok(None);
+         }
+-        let (masked, probs, value, argmax) = self
++        let Some((masked, probs, value, argmax)) = self
+             .policy
+             .meta()
+-            .evaluate_with_actions(&rm.inner, &actions)?;
++            .evaluate_with_actions(&rm.inner, &actions)
++        else {
++            return Ok(None);
++        };
+         let list = PyList::empty(py);
+         for a in &masked {
+@@ -237,5 +251,5 @@ impl PyPpoRunAgent {
+             list.append(d).expect("append to fresh PyList");
+         }
+-        Some((list, probs, value, argmax))
++        Ok(Some((list, probs, value, argmax)))
+     }
+ }

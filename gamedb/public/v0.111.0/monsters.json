@@ -1,0 +1,4790 @@
+[
+  {
+    "id": "AEONGLASS",
+    "name": {
+      "eng": "Aeonglass",
+      "zhs": "永世沙漏"
+    },
+    "hp": {
+      "min": 512,
+      "max": null,
+      "min_ascension": 535,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "EBB",
+        "name": {
+          "eng": "Ebb",
+          "zhs": "消退"
+        }
+      },
+      {
+        "id": "EYE_LASERS",
+        "name": {
+          "eng": "Eye Lasers",
+          "zhs": "眼部激光"
+        }
+      },
+      {
+        "id": "INCREASING_INTENSITY",
+        "name": {
+          "eng": "Increasing Intensity",
+          "zhs": "加大力度"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "ARCHITECT",
+    "name": {
+      "eng": "The Architect",
+      "zhs": "建筑师"
+    },
+    "hp": {
+      "min": 9999,
+      "max": null,
+      "min_ascension": 9999,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "NOTHING",
+        "name": {
+          "eng": "Nothing",
+          "zhs": "无"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "ASSASSIN_RUBY_RAIDER",
+    "name": {
+      "eng": "Assassin Raider",
+      "zhs": "劫掠者刺客"
+    },
+    "hp": {
+      "min": 18,
+      "max": 23,
+      "min_ascension": 19,
+      "max_ascension": 24
+    },
+    "moves": [
+      {
+        "id": "KILLSHOT",
+        "name": {
+          "eng": "Killshot",
+          "zhs": "致命射击"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "AXEBOT",
+    "name": {
+      "eng": "Axebot",
+      "zhs": "巨斧机器人"
+    },
+    "hp": {
+      "min": 70,
+      "max": 78,
+      "min_ascension": 76,
+      "max_ascension": 86
+    },
+    "moves": [
+      {
+        "id": "BOOT_UP",
+        "name": {
+          "eng": "Boot Up",
+          "zhs": "启动"
+        }
+      },
+      {
+        "id": "ONE_TWO",
+        "name": {
+          "eng": "The One-Two",
+          "zhs": "两连击"
+        }
+      },
+      {
+        "id": "HAMMER_UPPERCUT",
+        "name": {
+          "eng": "Hammer Uppercut",
+          "zhs": "上勾锤击"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "AXE_RUBY_RAIDER",
+    "name": {
+      "eng": "Axe Raider",
+      "zhs": "劫掠者斧手"
+    },
+    "hp": {
+      "min": 20,
+      "max": 22,
+      "min_ascension": 21,
+      "max_ascension": 23
+    },
+    "moves": [
+      {
+        "id": "SWING_1",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "SWING_2",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "BIG_SWING",
+        "name": {
+          "eng": "Big Swing",
+          "zhs": "大力挥舞"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "BATTLE_FRIEND_V1",
+    "name": {
+      "eng": "Battle Friend V1.0",
+      "zhs": "战斗好伙伴V1.0"
+    },
+    "hp": {
+      "min": 75,
+      "max": null,
+      "min_ascension": 75,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "NOTHING",
+        "name": {
+          "eng": "Nothing",
+          "zhs": "无"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "BATTLE_FRIEND_V2",
+    "name": {
+      "eng": "Battle Friend V2.0",
+      "zhs": "战斗好伙伴V2.0"
+    },
+    "hp": {
+      "min": 150,
+      "max": null,
+      "min_ascension": 150,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "NOTHING",
+        "name": {
+          "eng": "Nothing",
+          "zhs": "无"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "BATTLE_FRIEND_V3",
+    "name": {
+      "eng": "Battle Friend V3.0",
+      "zhs": "战斗好伙伴V3.0"
+    },
+    "hp": {
+      "min": 300,
+      "max": null,
+      "min_ascension": 300,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "NOTHING",
+        "name": {
+          "eng": "Nothing",
+          "zhs": "无"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "BIG_DUMMY",
+    "name": {
+      "eng": "Big Dummy",
+      "zhs": "大型假人"
+    },
+    "hp": {
+      "min": 9999,
+      "max": null,
+      "min_ascension": 9999,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "NOTHING",
+        "name": {
+          "eng": "Nothing",
+          "zhs": "无"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "BOWLBUG_EGG",
+    "name": {
+      "eng": "Bowlbug (Egg)",
+      "zhs": "盛碗虫（卵）"
+    },
+    "hp": {
+      "min": 21,
+      "max": 22,
+      "min_ascension": 23,
+      "max_ascension": 24
+    },
+    "moves": [
+      {
+        "id": "BITE",
+        "name": {
+          "eng": "Bite",
+          "zhs": "啃咬"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "BOWLBUG_NECTAR",
+    "name": {
+      "eng": "Bowlbug (Nectar)",
+      "zhs": "盛碗虫（蜜）"
+    },
+    "hp": {
+      "min": 35,
+      "max": 38,
+      "min_ascension": 36,
+      "max_ascension": 39
+    },
+    "moves": [
+      {
+        "id": "BUFF",
+        "name": {
+          "eng": "Buff",
+          "zhs": "强化"
+        }
+      },
+      {
+        "id": "THRASH2",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "THRASH",
+        "name": {
+          "eng": "Thrash",
+          "zhs": "撕扯"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "BOWLBUG_ROCK",
+    "name": {
+      "eng": "Bowlbug (Rock)",
+      "zhs": "盛碗虫（石）"
+    },
+    "hp": {
+      "min": 45,
+      "max": 48,
+      "min_ascension": 46,
+      "max_ascension": 49
+    },
+    "moves": [
+      {
+        "id": "DIZZY",
+        "name": {
+          "eng": "Dizzy",
+          "zhs": "昏头转向"
+        }
+      },
+      {
+        "id": "POST_HEADBUTT",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "HEADBUTT",
+        "name": {
+          "eng": "Headbutt",
+          "zhs": "头槌"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "BOWLBUG_SILK",
+    "name": {
+      "eng": "Bowlbug (Silk)",
+      "zhs": "盛碗虫（丝）"
+    },
+    "hp": {
+      "min": 40,
+      "max": 43,
+      "min_ascension": 41,
+      "max_ascension": 44
+    },
+    "moves": [
+      {
+        "id": "THRASH",
+        "name": {
+          "eng": "Thrash",
+          "zhs": "撕扯"
+        }
+      },
+      {
+        "id": "TOXIC_SPIT",
+        "name": {
+          "eng": "Toxic Spit",
+          "zhs": "毒性喷吐"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "BRUTE_RUBY_RAIDER",
+    "name": {
+      "eng": "Brute Raider",
+      "zhs": "劫掠者暴徒"
+    },
+    "hp": {
+      "min": 30,
+      "max": 33,
+      "min_ascension": 31,
+      "max_ascension": 34
+    },
+    "moves": [
+      {
+        "id": "BEAT",
+        "name": {
+          "eng": "Beat",
+          "zhs": "殴打"
+        }
+      },
+      {
+        "id": "ROAR",
+        "name": {
+          "eng": "Roar",
+          "zhs": "怒吼"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "BYGONE_EFFIGY",
+    "name": {
+      "eng": "Bygone Effigy",
+      "zhs": "旧日雕像"
+    },
+    "hp": {
+      "min": 127,
+      "max": null,
+      "min_ascension": 132,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "SLEEP",
+        "name": {
+          "eng": "Sleep",
+          "zhs": "沉睡"
+        }
+      },
+      {
+        "id": "WAKE",
+        "name": {
+          "eng": "Wake",
+          "zhs": "苏醒"
+        }
+      },
+      {
+        "id": "SLEEP_MOVE_2",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "SLASHES",
+        "name": {
+          "eng": "Slashes",
+          "zhs": "斩击"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "BYRDONIS",
+    "name": {
+      "eng": "Byrdonis",
+      "zhs": "多尼斯异鸟"
+    },
+    "hp": {
+      "min": 81,
+      "max": 84,
+      "min_ascension": 90,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "SWOOP",
+        "name": {
+          "eng": "Swoop",
+          "zhs": "飞扑"
+        }
+      },
+      {
+        "id": "PECK",
+        "name": {
+          "eng": "Peck",
+          "zhs": "啄击"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "BYRDPIP",
+    "name": {
+      "eng": "Byrdpip",
+      "zhs": "异鸟宝宝"
+    },
+    "hp": {
+      "min": 9999,
+      "max": null,
+      "min_ascension": 9999,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "NOTHING",
+        "name": {
+          "eng": "Nothing",
+          "zhs": "无"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "CALCIFIED_CULTIST",
+    "name": {
+      "eng": "Calcified Cultist",
+      "zhs": "钙化邪教徒"
+    },
+    "hp": {
+      "min": 38,
+      "max": 41,
+      "min_ascension": 39,
+      "max_ascension": 42
+    },
+    "moves": [
+      {
+        "id": "INCANTATION",
+        "name": {
+          "eng": "Incantation",
+          "zhs": "念咒"
+        }
+      },
+      {
+        "id": "DARK_STRIKE",
+        "name": {
+          "eng": "Dark Strike",
+          "zhs": "黑暗打击"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "CEREMONIAL_BEAST",
+    "name": {
+      "eng": "Ceremonial Beast",
+      "zhs": "仪式兽"
+    },
+    "hp": {
+      "min": 252,
+      "max": null,
+      "min_ascension": 262,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "PLOW",
+        "name": {
+          "eng": "Plow",
+          "zhs": "横冲直撞"
+        }
+      },
+      {
+        "id": "STAMP",
+        "name": {
+          "eng": "Stamp",
+          "zhs": "跺地"
+        }
+      },
+      {
+        "id": "STUN",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "BEAST_CRY",
+        "name": {
+          "eng": "Beast Cry",
+          "zhs": "野兽咆哮"
+        }
+      },
+      {
+        "id": "STOMP",
+        "name": {
+          "eng": "Stomp",
+          "zhs": "踩踏"
+        }
+      },
+      {
+        "id": "CRUSH",
+        "name": {
+          "eng": "Crush",
+          "zhs": "碾碎"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "CHOMPER",
+    "name": {
+      "eng": "Chomper",
+      "zhs": "啃咬机"
+    },
+    "hp": {
+      "min": 60,
+      "max": 64,
+      "min_ascension": 63,
+      "max_ascension": 67
+    },
+    "moves": [
+      {
+        "id": "CLAMP",
+        "name": {
+          "eng": "Clamp",
+          "zhs": "猛夹"
+        }
+      },
+      {
+        "id": "SCREECH",
+        "name": {
+          "eng": "Screech",
+          "zhs": "尖锐鸣叫"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "CORPSE_SLUG",
+    "name": {
+      "eng": "Corpse Slug",
+      "zhs": "噬尸蛞蝓"
+    },
+    "hp": {
+      "min": 25,
+      "max": 27,
+      "min_ascension": 27,
+      "max_ascension": 29
+    },
+    "moves": [
+      {
+        "id": "WHIP_SLAP",
+        "name": {
+          "eng": "Whip Slap",
+          "zhs": "鞭打"
+        }
+      },
+      {
+        "id": "GLOMP",
+        "name": {
+          "eng": "Glomp",
+          "zhs": "扑上"
+        }
+      },
+      {
+        "id": "GOOP",
+        "name": {
+          "eng": "Goop",
+          "zhs": "黏液"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "CROSSBOW_RUBY_RAIDER",
+    "name": {
+      "eng": "Crossbow Raider",
+      "zhs": "劫掠者弩手"
+    },
+    "hp": {
+      "min": 18,
+      "max": 21,
+      "min_ascension": 19,
+      "max_ascension": 22
+    },
+    "moves": [
+      {
+        "id": "RELOAD",
+        "name": {
+          "eng": "Reload",
+          "zhs": "装填"
+        }
+      },
+      {
+        "id": "FIRE",
+        "name": {
+          "eng": "Fire!",
+          "zhs": "射击！"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "CRUSHER",
+    "name": {
+      "eng": "Crusher",
+      "zhs": "碾碎爪"
+    },
+    "hp": {
+      "min": 209,
+      "max": null,
+      "min_ascension": 219,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "THRASH",
+        "name": {
+          "eng": "Thrash",
+          "zhs": "撕扯"
+        }
+      },
+      {
+        "id": "ENLARGING_STRIKE",
+        "name": {
+          "eng": "Enlarging Strike",
+          "zhs": "巨化打击"
+        }
+      },
+      {
+        "id": "BUG_STING",
+        "name": {
+          "eng": "Bug Sting",
+          "zhs": "虫蛰"
+        }
+      },
+      {
+        "id": "ADAPT",
+        "name": {
+          "eng": "Adapt",
+          "zhs": "适应"
+        }
+      },
+      {
+        "id": "GUARDED_STRIKE",
+        "name": {
+          "eng": "Guarded Strike",
+          "zhs": "戒备打击"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "CUBEX_CONSTRUCT",
+    "name": {
+      "eng": "Cubex Construct",
+      "zhs": "方柱构装体"
+    },
+    "hp": {
+      "min": 65,
+      "max": null,
+      "min_ascension": 70,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "CHARGE_UP",
+        "name": {
+          "eng": "Charge Up",
+          "zhs": "蓄能"
+        }
+      },
+      {
+        "id": "REPEATER_BLAST",
+        "name": {
+          "eng": "Repeater Blast",
+          "zhs": "重复轰击"
+        }
+      },
+      {
+        "id": "REPEATER_BLAST_MOVE_2",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "EXPEL",
+        "name": {
+          "eng": "Expel",
+          "zhs": "排出"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "DAMP_CULTIST",
+    "name": {
+      "eng": "Damp Cultist",
+      "zhs": "潮湿邪教徒"
+    },
+    "hp": {
+      "min": 51,
+      "max": 53,
+      "min_ascension": 52,
+      "max_ascension": 54
+    },
+    "moves": [
+      {
+        "id": "INCANTATION",
+        "name": {
+          "eng": "Incantation",
+          "zhs": "念咒"
+        }
+      },
+      {
+        "id": "DARK_STRIKE",
+        "name": {
+          "eng": "Dark Strike",
+          "zhs": "黑暗打击"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "DECIMILLIPEDE_SEGMENT_BACK",
+    "name": {
+      "eng": "Decimillipede",
+      "zhs": "残杀千足虫"
+    },
+    "hp": {
+      "min": 40,
+      "max": 46,
+      "min_ascension": 46,
+      "max_ascension": 52
+    },
+    "moves": [
+      {
+        "id": "WRITHE",
+        "name": {
+          "eng": "Writhe",
+          "zhs": "扭动"
+        }
+      },
+      {
+        "id": "BULK",
+        "name": {
+          "eng": "Bulk",
+          "zhs": "胀大"
+        }
+      },
+      {
+        "id": "CONSTRICT",
+        "name": {
+          "eng": "Constrict",
+          "zhs": "紧缠"
+        }
+      },
+      {
+        "id": "DEAD",
+        "name": {
+          "eng": "Dead",
+          "zhs": "死亡"
+        }
+      },
+      {
+        "id": "REATTACH",
+        "name": {
+          "eng": "Reattach",
+          "zhs": "接续"
+        }
+      },
+      {
+        "id": "RAND",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "DECIMILLIPEDE_SEGMENT_FRONT",
+    "name": {
+      "eng": "Decimillipede",
+      "zhs": "残杀千足虫"
+    },
+    "hp": {
+      "min": 40,
+      "max": 46,
+      "min_ascension": 46,
+      "max_ascension": 52
+    },
+    "moves": [
+      {
+        "id": "WRITHE",
+        "name": {
+          "eng": "Writhe",
+          "zhs": "扭动"
+        }
+      },
+      {
+        "id": "BULK",
+        "name": {
+          "eng": "Bulk",
+          "zhs": "胀大"
+        }
+      },
+      {
+        "id": "CONSTRICT",
+        "name": {
+          "eng": "Constrict",
+          "zhs": "紧缠"
+        }
+      },
+      {
+        "id": "DEAD",
+        "name": {
+          "eng": "Dead",
+          "zhs": "死亡"
+        }
+      },
+      {
+        "id": "REATTACH",
+        "name": {
+          "eng": "Reattach",
+          "zhs": "接续"
+        }
+      },
+      {
+        "id": "RAND",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "DECIMILLIPEDE_SEGMENT_MIDDLE",
+    "name": {
+      "eng": "Decimillipede",
+      "zhs": "残杀千足虫"
+    },
+    "hp": {
+      "min": 40,
+      "max": 46,
+      "min_ascension": 46,
+      "max_ascension": 52
+    },
+    "moves": [
+      {
+        "id": "WRITHE",
+        "name": {
+          "eng": "Writhe",
+          "zhs": "扭动"
+        }
+      },
+      {
+        "id": "BULK",
+        "name": {
+          "eng": "Bulk",
+          "zhs": "胀大"
+        }
+      },
+      {
+        "id": "CONSTRICT",
+        "name": {
+          "eng": "Constrict",
+          "zhs": "紧缠"
+        }
+      },
+      {
+        "id": "DEAD",
+        "name": {
+          "eng": "Dead",
+          "zhs": "死亡"
+        }
+      },
+      {
+        "id": "REATTACH",
+        "name": {
+          "eng": "Reattach",
+          "zhs": "接续"
+        }
+      },
+      {
+        "id": "RAND",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "DEPRECATED_MONSTER",
+    "name": {
+      "eng": "Deprecated Monster",
+      "zhs": "已弃用怪物"
+    },
+    "hp": {
+      "min": 0,
+      "max": null,
+      "min_ascension": 0,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "STUB",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "DEVOTED_SCULPTOR",
+    "name": {
+      "eng": "Devoted Sculptor",
+      "zhs": "虔诚雕刻师"
+    },
+    "hp": {
+      "min": 162,
+      "max": null,
+      "min_ascension": 172,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "FORBIDDEN_INCANTATION",
+        "name": {
+          "eng": "Forbidden Incantation",
+          "zhs": "禁忌唱诵"
+        }
+      },
+      {
+        "id": "SAVAGE",
+        "name": {
+          "eng": "Savage",
+          "zhs": "猛烈攻击"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "ENTOMANCER",
+    "name": {
+      "eng": "Entomancer",
+      "zhs": "蜂群术士"
+    },
+    "hp": {
+      "min": 145,
+      "max": null,
+      "min_ascension": 165,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "PHEROMONE_SPIT",
+        "name": {
+          "eng": "Pheromone Spit",
+          "zhs": "喷射信息素"
+        }
+      },
+      {
+        "id": "BEES",
+        "name": {
+          "eng": "Beeeees!",
+          "zhs": "蜜——蜂——！"
+        }
+      },
+      {
+        "id": "SPEAR",
+        "name": {
+          "eng": "Spear!",
+          "zhs": "矛击！"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "EXOSKELETON",
+    "name": {
+      "eng": "Exoskeleton",
+      "zhs": "外骨骼虫"
+    },
+    "hp": {
+      "min": 24,
+      "max": 28,
+      "min_ascension": 26,
+      "max_ascension": 30
+    },
+    "moves": [
+      {
+        "id": "INIT",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "RAND",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "SKITTER",
+        "name": {
+          "eng": "Skitter",
+          "zhs": "忙乱"
+        }
+      },
+      {
+        "id": "MANDIBLES",
+        "name": {
+          "eng": "Mandibles",
+          "zhs": "啃食"
+        }
+      },
+      {
+        "id": "ENRAGE",
+        "name": {
+          "eng": "Enrage",
+          "zhs": "激怒"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "EYE_WITH_TEETH",
+    "name": {
+      "eng": "Eye with Teeth",
+      "zhs": "利齿之眼"
+    },
+    "hp": {
+      "min": 6,
+      "max": null,
+      "min_ascension": 6,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "DISTRACT",
+        "name": {
+          "eng": "Distract",
+          "zhs": "牵制"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "FABRICATOR",
+    "name": {
+      "eng": "Fabricator",
+      "zhs": "组装师"
+    },
+    "hp": {
+      "min": 150,
+      "max": null,
+      "min_ascension": 155,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "FABRICATE",
+        "name": {
+          "eng": "Fabricate",
+          "zhs": "组装"
+        }
+      },
+      {
+        "id": "FABRICATING_STRIKE",
+        "name": {
+          "eng": "Fabricating Strike",
+          "zhs": "组装打击"
+        }
+      },
+      {
+        "id": "DISINTEGRATE",
+        "name": {
+          "eng": "Disintegrate",
+          "zhs": "瓦解"
+        }
+      },
+      {
+        "id": "fabricateBranch",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "RAND",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "FAKE_MERCHANT_MONSTER",
+    "name": {
+      "eng": "The Merchant???",
+      "zhs": "商人？？？"
+    },
+    "hp": {
+      "min": 165,
+      "max": null,
+      "min_ascension": 175,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "SWIPE",
+        "name": {
+          "eng": "Swipe",
+          "zhs": "顺走"
+        }
+      },
+      {
+        "id": "SPEW_COINS",
+        "name": {
+          "eng": "Spew Coins",
+          "zhs": "喷吐硬币"
+        }
+      },
+      {
+        "id": "THROW_RELIC",
+        "name": {
+          "eng": "Throw Relic",
+          "zhs": "投掷遗物"
+        }
+      },
+      {
+        "id": "ENRAGE",
+        "name": {
+          "eng": "Enrage",
+          "zhs": "激怒"
+        }
+      },
+      {
+        "id": "RAND",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "RAND_ATTACK",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "FAT_GREMLIN",
+    "name": {
+      "eng": "Fat Gremlin",
+      "zhs": "胖地精"
+    },
+    "hp": {
+      "min": 13,
+      "max": 17,
+      "min_ascension": 14,
+      "max_ascension": 18
+    },
+    "moves": [
+      {
+        "id": "SPAWNED",
+        "name": {
+          "eng": "Wake Up",
+          "zhs": "醒来"
+        }
+      },
+      {
+        "id": "FLEE",
+        "name": {
+          "eng": "Flee",
+          "zhs": "逃跑"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "FLAIL_KNIGHT",
+    "name": {
+      "eng": "Flail Knight",
+      "zhs": "连枷骑士"
+    },
+    "hp": {
+      "min": 101,
+      "max": null,
+      "min_ascension": 108,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "WAR_CHANT",
+        "name": {
+          "eng": "War Chant",
+          "zhs": "战争吟唱"
+        }
+      },
+      {
+        "id": "FLAIL",
+        "name": {
+          "eng": "Flail",
+          "zhs": "连枷"
+        }
+      },
+      {
+        "id": "RAM",
+        "name": {
+          "eng": "Ram",
+          "zhs": "撞击"
+        }
+      },
+      {
+        "id": "RAND",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "FLYCONID",
+    "name": {
+      "eng": "Flyconid",
+      "zhs": "飞蝇菌子"
+    },
+    "hp": {
+      "min": 47,
+      "max": 49,
+      "min_ascension": 51,
+      "max_ascension": 53
+    },
+    "moves": [
+      {
+        "id": "VULNERABLE_SPORES",
+        "name": {
+          "eng": "Vulnerable Spores",
+          "zhs": "易伤孢子"
+        }
+      },
+      {
+        "id": "FRAIL_SPORES",
+        "name": {
+          "eng": "Frail Spores",
+          "zhs": "脆弱孢子"
+        }
+      },
+      {
+        "id": "SMASH",
+        "name": {
+          "eng": "Smash",
+          "zhs": "猛砸"
+        }
+      },
+      {
+        "id": "RAND",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "INITIAL",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "FOGMOG",
+    "name": {
+      "eng": "Fogmog",
+      "zhs": "雾菇"
+    },
+    "hp": {
+      "min": 74,
+      "max": null,
+      "min_ascension": 78,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "ILLUSION",
+        "name": {
+          "eng": "Illusory Spores",
+          "zhs": "虚幻孢子"
+        }
+      },
+      {
+        "id": "SWIPE",
+        "name": {
+          "eng": "Thwack",
+          "zhs": "重击"
+        }
+      },
+      {
+        "id": "SWIPE_RANDOM",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "BRANCH",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "HEADBUTT",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "FOSSIL_STALKER",
+    "name": {
+      "eng": "Fossil Stalker",
+      "zhs": "化石追踪者"
+    },
+    "hp": {
+      "min": 51,
+      "max": 53,
+      "min_ascension": 54,
+      "max_ascension": 56
+    },
+    "moves": [
+      {
+        "id": "RAND",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "TACKLE",
+        "name": {
+          "eng": "Tackle",
+          "zhs": "冲撞"
+        }
+      },
+      {
+        "id": "LATCH",
+        "name": {
+          "eng": "Latch",
+          "zhs": "缠上"
+        }
+      },
+      {
+        "id": "LASH",
+        "name": {
+          "eng": "Lash",
+          "zhs": "甩动"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "FROG_KNIGHT",
+    "name": {
+      "eng": "Frog Knight",
+      "zhs": "青蛙骑士"
+    },
+    "hp": {
+      "min": 191,
+      "max": null,
+      "min_ascension": 199,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "HALF_HEALTH",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "FOR_THE_QUEEN",
+        "name": {
+          "eng": "For the Queen",
+          "zhs": "为了女王"
+        }
+      },
+      {
+        "id": "STRIKE_DOWN_EVIL",
+        "name": {
+          "eng": "Strike Down Evil",
+          "zhs": "惩恶一击"
+        }
+      },
+      {
+        "id": "TONGUE_LASH",
+        "name": {
+          "eng": "Tongue Lash",
+          "zhs": "吐舌"
+        }
+      },
+      {
+        "id": "BEETLE_CHARGE",
+        "name": {
+          "eng": "Beetle Charge",
+          "zhs": "甲虫冲锋"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "FUZZY_WURM_CRAWLER",
+    "name": {
+      "eng": "Fuzzy Wurm Crawler",
+      "zhs": "毛绒伏地虫"
+    },
+    "hp": {
+      "min": 55,
+      "max": 57,
+      "min_ascension": 58,
+      "max_ascension": 59
+    },
+    "moves": [
+      {
+        "id": "FIRST_ACID_GOOP",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "ACID_GOOP",
+        "name": {
+          "eng": "Acid Goop",
+          "zhs": "酸液黏球"
+        }
+      },
+      {
+        "id": "INHALE",
+        "name": {
+          "eng": "Inhale",
+          "zhs": "吸入"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "GAS_BOMB",
+    "name": {
+      "eng": "Gas Bomb",
+      "zhs": "气态炸弹"
+    },
+    "hp": {
+      "min": 7,
+      "max": null,
+      "min_ascension": 8,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "EXPLODE",
+        "name": {
+          "eng": "Explode",
+          "zhs": "爆炸"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "GLOBE_HEAD",
+    "name": {
+      "eng": "Globe Head",
+      "zhs": "电球头"
+    },
+    "hp": {
+      "min": 148,
+      "max": null,
+      "min_ascension": 158,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "SHOCKING_SLAP",
+        "name": {
+          "eng": "Shocking Slap",
+          "zhs": "电击掌"
+        }
+      },
+      {
+        "id": "THUNDER_STRIKE",
+        "name": {
+          "eng": "Channel Lightning",
+          "zhs": "生成闪电"
+        }
+      },
+      {
+        "id": "GALVANIC_BURST",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "GREMLIN_MERC",
+    "name": {
+      "eng": "Gremlin Merc",
+      "zhs": "地精佣兵"
+    },
+    "hp": {
+      "min": 47,
+      "max": 49,
+      "min_ascension": 51,
+      "max_ascension": 53
+    },
+    "moves": [
+      {
+        "id": "GIMME",
+        "name": {
+          "eng": "Gimme",
+          "zhs": "拿来"
+        }
+      },
+      {
+        "id": "DOUBLE_SMASH",
+        "name": {
+          "eng": "Double Smash",
+          "zhs": "双重猛击"
+        }
+      },
+      {
+        "id": "HEHE",
+        "name": {
+          "eng": "Hehe",
+          "zhs": "嘿嘿"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "GUARDBOT",
+    "name": {
+      "eng": "Guardbot",
+      "zhs": "守护机器人"
+    },
+    "hp": {
+      "min": 16,
+      "max": 20,
+      "min_ascension": 17,
+      "max_ascension": 21
+    },
+    "moves": [
+      {
+        "id": "GUARD",
+        "name": {
+          "eng": "Guard",
+          "zhs": "守护"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "HAUNTED_SHIP",
+    "name": {
+      "eng": "Haunted Ship",
+      "zhs": "幽灵船"
+    },
+    "hp": {
+      "min": 63,
+      "max": null,
+      "min_ascension": 67,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "SWIPE",
+        "name": {
+          "eng": "Swipe",
+          "zhs": "扫击"
+        }
+      },
+      {
+        "id": "STOMP",
+        "name": {
+          "eng": "Stomp",
+          "zhs": "践踏"
+        }
+      },
+      {
+        "id": "HAUNT",
+        "name": {
+          "eng": "Haunt",
+          "zhs": "纠缠"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "HUNTER_KILLER",
+    "name": {
+      "eng": "Hunter Killer",
+      "zhs": "猎人杀手"
+    },
+    "hp": {
+      "min": 121,
+      "max": null,
+      "min_ascension": 126,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "TENDERIZING_GOOP",
+        "name": {
+          "eng": "Tenderizing Goop",
+          "zhs": "嫩化黏液"
+        }
+      },
+      {
+        "id": "BITE",
+        "name": {
+          "eng": "Bite",
+          "zhs": "啃咬"
+        }
+      },
+      {
+        "id": "PUNCTURE",
+        "name": {
+          "eng": "Puncture",
+          "zhs": "刺穿"
+        }
+      },
+      {
+        "id": "RAND",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "INFESTED_PRISM",
+    "name": {
+      "eng": "Infested Prism",
+      "zhs": "感染棱柱"
+    },
+    "hp": {
+      "min": 161,
+      "max": null,
+      "min_ascension": 171,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "JAB",
+        "name": {
+          "eng": "Jab",
+          "zhs": "刺击"
+        }
+      },
+      {
+        "id": "RADIATE",
+        "name": {
+          "eng": "Radiate",
+          "zhs": "辐射"
+        }
+      },
+      {
+        "id": "WHIRLWIND",
+        "name": {
+          "eng": "Whirlwind",
+          "zhs": "旋风"
+        }
+      },
+      {
+        "id": "PULSATE",
+        "name": {
+          "eng": "Pulsate",
+          "zhs": "脉动"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "INKLET",
+    "name": {
+      "eng": "Inklet",
+      "zhs": "墨宝"
+    },
+    "hp": {
+      "min": 11,
+      "max": 17,
+      "min_ascension": 12,
+      "max_ascension": 18
+    },
+    "moves": [
+      {
+        "id": "JAB",
+        "name": {
+          "eng": "Jab",
+          "zhs": "刺击"
+        }
+      },
+      {
+        "id": "PIERCING_GAZE",
+        "name": {
+          "eng": "Piercing Gaze",
+          "zhs": "锐利凝视"
+        }
+      },
+      {
+        "id": "WHIRLWIND",
+        "name": {
+          "eng": "Whirlwind",
+          "zhs": "旋风"
+        }
+      },
+      {
+        "id": "RAND",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "KIN_FOLLOWER",
+    "name": {
+      "eng": "Kin Follower",
+      "zhs": "同族信徒"
+    },
+    "hp": {
+      "min": 58,
+      "max": 59,
+      "min_ascension": 62,
+      "max_ascension": 63
+    },
+    "moves": [
+      {
+        "id": "QUICK_SLASH",
+        "name": {
+          "eng": "Quick Slash",
+          "zhs": "快斩"
+        }
+      },
+      {
+        "id": "BOOMERANG",
+        "name": {
+          "eng": "Boomerang",
+          "zhs": "回旋镖"
+        }
+      },
+      {
+        "id": "POWER_DANCE",
+        "name": {
+          "eng": "Power Dance",
+          "zhs": "力量之舞"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "KIN_PRIEST",
+    "name": {
+      "eng": "Kin Priest",
+      "zhs": "同族神官"
+    },
+    "hp": {
+      "min": 190,
+      "max": null,
+      "min_ascension": 199,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "ORB_OF_FRAILTY",
+        "name": {
+          "eng": "Orb of Frailty",
+          "zhs": "脆弱法球"
+        }
+      },
+      {
+        "id": "ORB_OF_WEAKNESS",
+        "name": {
+          "eng": "Orb of Weakness",
+          "zhs": "虚弱法球"
+        }
+      },
+      {
+        "id": "BEAM",
+        "name": {
+          "eng": "Soul Beam",
+          "zhs": "灵魂光束"
+        }
+      },
+      {
+        "id": "RITUAL",
+        "name": {
+          "eng": "Dark Ritual",
+          "zhs": "黑暗仪式"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "KNOWLEDGE_DEMON",
+    "name": {
+      "eng": "Knowledge Demon",
+      "zhs": "知识恶魔"
+    },
+    "hp": {
+      "min": 379,
+      "max": null,
+      "min_ascension": 399,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "CurseOfKnowledgeBranch",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "CURSE_OF_KNOWLEDGE",
+        "name": {
+          "eng": "Curse of Knowledge",
+          "zhs": "知识的诅咒"
+        }
+      },
+      {
+        "id": "SLAP",
+        "name": {
+          "eng": "Slap",
+          "zhs": "抽打"
+        }
+      },
+      {
+        "id": "PONDER",
+        "name": {
+          "eng": "Ponder",
+          "zhs": "思考"
+        }
+      },
+      {
+        "id": "KNOWLEDGE_OVERWHELMING",
+        "name": {
+          "eng": "Knowledge Overwhelming",
+          "zhs": "知识过载"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "LAGAVULIN_MATRIARCH",
+    "name": {
+      "eng": "Lagavulin Matriarch",
+      "zhs": "乐加维林族母"
+    },
+    "hp": {
+      "min": 222,
+      "max": null,
+      "min_ascension": 233,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "SLEEP_BRANCH",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "SLEEP",
+        "name": {
+          "eng": "Sleep",
+          "zhs": "沉睡"
+        }
+      },
+      {
+        "id": "SLASH",
+        "name": {
+          "eng": "Slash",
+          "zhs": "斩击"
+        }
+      },
+      {
+        "id": "SLASH2",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "SOUL_SIPHON",
+        "name": {
+          "eng": "Soul Siphon",
+          "zhs": "灵魂汲取"
+        }
+      },
+      {
+        "id": "DISEMBOWEL",
+        "name": {
+          "eng": "Disembowel",
+          "zhs": "开膛破肚"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "LEAF_SLIME_M",
+    "name": {
+      "eng": "Leaf Slime (M)",
+      "zhs": "树叶史莱姆（中）"
+    },
+    "hp": {
+      "min": 32,
+      "max": 35,
+      "min_ascension": 33,
+      "max_ascension": 36
+    },
+    "moves": [
+      {
+        "id": "CLUMP_SHOT",
+        "name": {
+          "eng": "Clump Shot",
+          "zhs": "团块射击"
+        }
+      },
+      {
+        "id": "STICKY_SHOT",
+        "name": {
+          "eng": "Sticky Shot",
+          "zhs": "黏糊射击"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "LEAF_SLIME_S",
+    "name": {
+      "eng": "Leaf Slime (S)",
+      "zhs": "树叶史莱姆（小）"
+    },
+    "hp": {
+      "min": 11,
+      "max": 15,
+      "min_ascension": 12,
+      "max_ascension": 16
+    },
+    "moves": [
+      {
+        "id": "TACKLE",
+        "name": {
+          "eng": "Tackle",
+          "zhs": "冲撞"
+        }
+      },
+      {
+        "id": "GOOP",
+        "name": {
+          "eng": "Goop",
+          "zhs": "黏液"
+        }
+      },
+      {
+        "id": "RAND",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "LIVING_FOG",
+    "name": {
+      "eng": "Living Fog",
+      "zhs": "活雾"
+    },
+    "hp": {
+      "min": 80,
+      "max": null,
+      "min_ascension": 82,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "ADVANCED_GAS",
+        "name": {
+          "eng": "Advanced Gas",
+          "zhs": "先进毒气"
+        }
+      },
+      {
+        "id": "SUPER_GAS_BLAST",
+        "name": {
+          "eng": "Super Gas Blast",
+          "zhs": "超级毒气爆炸"
+        }
+      },
+      {
+        "id": "BLOAT",
+        "name": {
+          "eng": "Bloat",
+          "zhs": "膨胀"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "LIVING_SHIELD",
+    "name": {
+      "eng": "Living Shield",
+      "zhs": "活体盾"
+    },
+    "hp": {
+      "min": 55,
+      "max": null,
+      "min_ascension": 65,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "SHIELD_SLAM",
+        "name": {
+          "eng": "Shield Slam",
+          "zhs": "盾击"
+        }
+      },
+      {
+        "id": "SMASH",
+        "name": {
+          "eng": "Smash",
+          "zhs": "砸击"
+        }
+      },
+      {
+        "id": "SHIELD_SLAM_BRANCH",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "LOUSE_PROGENITOR",
+    "name": {
+      "eng": "Louse Progenitor",
+      "zhs": "虱虫之祖"
+    },
+    "hp": {
+      "min": 134,
+      "max": 136,
+      "min_ascension": 138,
+      "max_ascension": 141
+    },
+    "moves": [
+      {
+        "id": "CURL_AND_GROW",
+        "name": {
+          "eng": "Curl and Grow",
+          "zhs": "蜷身成长"
+        }
+      },
+      {
+        "id": "WEB_CANNON",
+        "name": {
+          "eng": "Web Cannon",
+          "zhs": "吐网炮"
+        }
+      },
+      {
+        "id": "POUNCE",
+        "name": {
+          "eng": "Pounce",
+          "zhs": "猛扑"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "MAGI_KNIGHT",
+    "name": {
+      "eng": "Magi Knight",
+      "zhs": "魔法骑士"
+    },
+    "hp": {
+      "min": 82,
+      "max": null,
+      "min_ascension": 89,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "POWER_SHIELD",
+        "name": {
+          "eng": "Power Shield",
+          "zhs": "强力护盾"
+        }
+      },
+      {
+        "id": "DAMPEN",
+        "name": {
+          "eng": "Dampen",
+          "zhs": "抑制"
+        }
+      },
+      {
+        "id": "RAM",
+        "name": {
+          "eng": "Ram",
+          "zhs": "撞击"
+        }
+      },
+      {
+        "id": "PREP",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "MAGIC_BOMB",
+        "name": {
+          "eng": "Magic Bomb",
+          "zhs": "魔法炸弹"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "MAWLER",
+    "name": {
+      "eng": "Mawler",
+      "zhs": "蛮兽"
+    },
+    "hp": {
+      "min": 72,
+      "max": null,
+      "min_ascension": 76,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "RIP_AND_TEAR",
+        "name": {
+          "eng": "Rip and Tear",
+          "zhs": "狂乱撕扯"
+        }
+      },
+      {
+        "id": "ROAR",
+        "name": {
+          "eng": "Roar",
+          "zhs": "怒吼"
+        }
+      },
+      {
+        "id": "CLAW",
+        "name": {
+          "eng": "Claw",
+          "zhs": "爪击"
+        }
+      },
+      {
+        "id": "RAND",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "MECHA_KNIGHT",
+    "name": {
+      "eng": "Mecha Knight",
+      "zhs": "机甲骑士"
+    },
+    "hp": {
+      "min": 300,
+      "max": null,
+      "min_ascension": 320,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "CHARGE",
+        "name": {
+          "eng": "Charge",
+          "zhs": "冲锋"
+        }
+      },
+      {
+        "id": "HEAVY_CLEAVE",
+        "name": {
+          "eng": "Heavy Cleave",
+          "zhs": "重斩"
+        }
+      },
+      {
+        "id": "WINDUP",
+        "name": {
+          "eng": "Windup",
+          "zhs": "举起蓄力"
+        }
+      },
+      {
+        "id": "FLAMETHROWER",
+        "name": {
+          "eng": "Flamethrower",
+          "zhs": "喷火器"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "MOCK_ARTIFACT_MONSTER",
+    "name": {
+      "eng": "Big Dummy",
+      "zhs": "大型假人"
+    },
+    "hp": {
+      "min": 9999,
+      "max": null,
+      "min_ascension": 9999,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "NOTHING",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "MOCK_ATTACK_AND_SUMMON_MINION_MONSTER",
+    "name": {
+      "eng": "Attack and Summon Minion Monster",
+      "zhs": "攻击并召唤爪牙怪物"
+    },
+    "hp": {
+      "min": 10,
+      "max": null,
+      "min_ascension": 10,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "ATTACK_AND_SUMMON_MINION",
+        "name": {
+          "eng": "Attack and Summon Minion",
+          "zhs": "攻击并召唤爪牙"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "MOCK_ATTACK_MONSTER",
+    "name": {
+      "eng": "Attack Monster",
+      "zhs": "攻击怪物"
+    },
+    "hp": {
+      "min": 9999,
+      "max": null,
+      "min_ascension": 9999,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "ATTACK",
+        "name": {
+          "eng": "Attack",
+          "zhs": "攻击"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "MOCK_INTANGIBLE_MONSTER",
+    "name": {
+      "eng": "Big Dummy",
+      "zhs": "大型假人"
+    },
+    "hp": {
+      "min": 9999,
+      "max": null,
+      "min_ascension": 9999,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "INTANGIBLE",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "NOTHING",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "MOCK_PLATING_MONSTER",
+    "name": {
+      "eng": "Big Dummy",
+      "zhs": "大型假人"
+    },
+    "hp": {
+      "min": 9999,
+      "max": null,
+      "min_ascension": 9999,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "NOTHING",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "MOCK_REATTACH_MONSTER",
+    "name": {
+      "eng": "Big Dummy",
+      "zhs": "大型假人"
+    },
+    "hp": {
+      "min": 1,
+      "max": null,
+      "min_ascension": 1,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "NOTHING",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "REATTACH",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "DEAD",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "MULTI_ATTACK_MOVE_MONSTER",
+    "name": {
+      "eng": "Big Dummy",
+      "zhs": "大型假人"
+    },
+    "hp": {
+      "min": 999,
+      "max": null,
+      "min_ascension": 999,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "POKE",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "MYSTERIOUS_KNIGHT",
+    "name": {
+      "eng": "Mysterious Knight",
+      "zhs": "神秘骑士"
+    },
+    "hp": {
+      "min": 101,
+      "max": null,
+      "min_ascension": 108,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "WAR_CHANT",
+        "name": {
+          "eng": "War Chant",
+          "zhs": "战争吟唱"
+        }
+      },
+      {
+        "id": "FLAIL",
+        "name": {
+          "eng": "Flail",
+          "zhs": "连枷"
+        }
+      },
+      {
+        "id": "RAM",
+        "name": {
+          "eng": "Ram",
+          "zhs": "撞击"
+        }
+      },
+      {
+        "id": "RAND",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "MYTE",
+    "name": {
+      "eng": "Myte",
+      "zhs": "异螨"
+    },
+    "hp": {
+      "min": 61,
+      "max": 67,
+      "min_ascension": 64,
+      "max_ascension": 69
+    },
+    "moves": [
+      {
+        "id": "TOXIC",
+        "name": {
+          "eng": "Toxic Cornucopia",
+          "zhs": "浓毒"
+        }
+      },
+      {
+        "id": "BITE",
+        "name": {
+          "eng": "Bite",
+          "zhs": "啃咬"
+        }
+      },
+      {
+        "id": "SUCK",
+        "name": {
+          "eng": "Suck",
+          "zhs": "吸吮"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "NIBBIT",
+    "name": {
+      "eng": "Nibbit",
+      "zhs": "小啃兽"
+    },
+    "hp": {
+      "min": 42,
+      "max": 46,
+      "min_ascension": 44,
+      "max_ascension": 48
+    },
+    "moves": [
+      {
+        "id": "INIT",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "BUTT",
+        "name": {
+          "eng": "Butt",
+          "zhs": "顶撞"
+        }
+      },
+      {
+        "id": "SLICE",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "HISS",
+        "name": {
+          "eng": "Hiss",
+          "zhs": "哈气"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "NOISEBOT",
+    "name": {
+      "eng": "Noisebot",
+      "zhs": "噪音机器人"
+    },
+    "hp": {
+      "min": 18,
+      "max": 23,
+      "min_ascension": 19,
+      "max_ascension": 24
+    },
+    "moves": [
+      {
+        "id": "NOISE",
+        "name": {
+          "eng": "Noise",
+          "zhs": "噪音"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "ONE_HP_MONSTER",
+    "name": {
+      "eng": "Big Dummy",
+      "zhs": "大型假人"
+    },
+    "hp": {
+      "min": 1,
+      "max": null,
+      "min_ascension": 1,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "NOTHING",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "OSTY",
+    "name": {
+      "eng": "Osty",
+      "zhs": "奥斯提"
+    },
+    "hp": {
+      "min": 1,
+      "max": null,
+      "min_ascension": 1,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "NOTHING",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "OVICOPTER",
+    "name": {
+      "eng": "Ovicopter",
+      "zhs": "直飞产卵虫"
+    },
+    "hp": {
+      "min": 124,
+      "max": 130,
+      "min_ascension": 126,
+      "max_ascension": 132
+    },
+    "moves": [
+      {
+        "id": "NUTRITIONAL_PASTE",
+        "name": {
+          "eng": "Nutritional Paste",
+          "zhs": "高营养糊糊"
+        }
+      },
+      {
+        "id": "LAY_EGGS",
+        "name": {
+          "eng": "Lay Eggs",
+          "zhs": "产卵"
+        }
+      },
+      {
+        "id": "SMASH",
+        "name": {
+          "eng": "Smash",
+          "zhs": "猛砸"
+        }
+      },
+      {
+        "id": "TENDERIZER",
+        "name": {
+          "eng": "Tenderizer",
+          "zhs": "嫩化"
+        }
+      },
+      {
+        "id": "SUMMON_BRANCH_STATE",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "OWL_MAGISTRATE",
+    "name": {
+      "eng": "Owl Magistrate",
+      "zhs": "猫头鹰法官"
+    },
+    "hp": {
+      "min": 231,
+      "max": null,
+      "min_ascension": 247,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "MAGISTRATE_SCRUTINY",
+        "name": {
+          "eng": "Magistrate Scrutiny",
+          "zhs": "法官审查"
+        }
+      },
+      {
+        "id": "PECK_ASSAULT",
+        "name": {
+          "eng": "Peck Assault",
+          "zhs": "猛啄袭击"
+        }
+      },
+      {
+        "id": "JUDICIAL_FLIGHT",
+        "name": {
+          "eng": "Judicial Flight",
+          "zhs": "飞法行为"
+        }
+      },
+      {
+        "id": "VERDICT",
+        "name": {
+          "eng": "Verdict",
+          "zhs": "裁决"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "PAELS_LEGION",
+    "name": {
+      "eng": "Pael's Legion",
+      "zhs": "佩尔的士兵"
+    },
+    "hp": {
+      "min": 9999,
+      "max": null,
+      "min_ascension": 9999,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "NOTHING",
+        "name": {
+          "eng": "Nothing",
+          "zhs": "无"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "PARAFRIGHT",
+    "name": {
+      "eng": "Parafright",
+      "zhs": "寄生惧魔"
+    },
+    "hp": {
+      "min": 21,
+      "max": null,
+      "min_ascension": 21,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "SLAM",
+        "name": {
+          "eng": "Slam",
+          "zhs": "砸击"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "PHANTASMAL_GARDENER",
+    "name": {
+      "eng": "Phantasmal Gardener",
+      "zhs": "花园幽灵鳗"
+    },
+    "hp": {
+      "min": 26,
+      "max": 31,
+      "min_ascension": 27,
+      "max_ascension": 32
+    },
+    "moves": [
+      {
+        "id": "BITE",
+        "name": {
+          "eng": "Bite",
+          "zhs": "啃咬"
+        }
+      },
+      {
+        "id": "LASH",
+        "name": {
+          "eng": "Lash",
+          "zhs": "甩动"
+        }
+      },
+      {
+        "id": "ENLARGE",
+        "name": {
+          "eng": "Enlarge",
+          "zhs": "变大"
+        }
+      },
+      {
+        "id": "FLAIL",
+        "name": {
+          "eng": "Flail",
+          "zhs": "猛晃"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "PHROG_PARASITE",
+    "name": {
+      "eng": "Phrog Parasite",
+      "zhs": "异蛙寄生虫"
+    },
+    "hp": {
+      "min": 61,
+      "max": 64,
+      "min_ascension": 66,
+      "max_ascension": 68
+    },
+    "moves": [
+      {
+        "id": "INFECT",
+        "name": {
+          "eng": "Infect",
+          "zhs": "感染"
+        }
+      },
+      {
+        "id": "LASH",
+        "name": {
+          "eng": "Lash",
+          "zhs": "甩动"
+        }
+      },
+      {
+        "id": "RAND",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "PUNCH_CONSTRUCT",
+    "name": {
+      "eng": "Punch Construct",
+      "zhs": "拳击构装体"
+    },
+    "hp": {
+      "min": 55,
+      "max": null,
+      "min_ascension": 60,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "READY",
+        "name": {
+          "eng": "READY",
+          "zhs": "准备就绪"
+        }
+      },
+      {
+        "id": "FAST_PUNCH",
+        "name": {
+          "eng": "Fast Punch",
+          "zhs": "快速拳"
+        }
+      },
+      {
+        "id": "STRONG_PUNCH",
+        "name": {
+          "eng": "Strong Punch",
+          "zhs": "强力拳"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "QUEEN",
+    "name": {
+      "eng": "Queen",
+      "zhs": "女王"
+    },
+    "hp": {
+      "min": 400,
+      "max": null,
+      "min_ascension": 419,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "PUPPET_STRINGS",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "YOU_ARE_MINE",
+        "name": {
+          "eng": "You Are Mine",
+          "zhs": "你是我的了"
+        }
+      },
+      {
+        "id": "BURN_BRIGHT_FOR_ME",
+        "name": {
+          "eng": "Burn Bright for Me",
+          "zhs": "为我尽力燃烧吧"
+        }
+      },
+      {
+        "id": "BURN_BRIGHT_FOR_ME_BRANCH",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "YOURE_MINE_NOW_BRANCH",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "OFF_WITH_YOUR_HEAD",
+        "name": {
+          "eng": "Off with Your Head",
+          "zhs": "将头砍下"
+        }
+      },
+      {
+        "id": "EXECUTION",
+        "name": {
+          "eng": "Execution",
+          "zhs": "处决"
+        }
+      },
+      {
+        "id": "ENRAGE",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "ROCKET",
+    "name": {
+      "eng": "Rocket",
+      "zhs": "火箭"
+    },
+    "hp": {
+      "min": 199,
+      "max": null,
+      "min_ascension": 209,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "TARGETING_RETICLE",
+        "name": {
+          "eng": "Targeting Reticle",
+          "zhs": "瞄准十字"
+        }
+      },
+      {
+        "id": "PRECISION_BEAM",
+        "name": {
+          "eng": "Precision Beam",
+          "zhs": "精准光束"
+        }
+      },
+      {
+        "id": "CHARGE_UP",
+        "name": {
+          "eng": "Charge Up",
+          "zhs": "蓄能"
+        }
+      },
+      {
+        "id": "LASER",
+        "name": {
+          "eng": "Laser",
+          "zhs": "激光"
+        }
+      },
+      {
+        "id": "RECHARGE",
+        "name": {
+          "eng": "Recharge",
+          "zhs": "重新充能"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "SCROLL_OF_BITING",
+    "name": {
+      "eng": "Scroll of Biting",
+      "zhs": "咬人卷轴"
+    },
+    "hp": {
+      "min": 30,
+      "max": 37,
+      "min_ascension": 33,
+      "max_ascension": 39
+    },
+    "moves": [
+      {
+        "id": "CHOMP",
+        "name": {
+          "eng": "Chomp",
+          "zhs": "大啃"
+        }
+      },
+      {
+        "id": "CHEW",
+        "name": {
+          "eng": "Chew",
+          "zhs": "咀嚼"
+        }
+      },
+      {
+        "id": "MORE_TEETH",
+        "name": {
+          "eng": "More Teeth",
+          "zhs": "更多牙齿"
+        }
+      },
+      {
+        "id": "rand",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "SEAPUNK",
+    "name": {
+      "eng": "Seapunk",
+      "zhs": "海洋混混"
+    },
+    "hp": {
+      "min": 44,
+      "max": 46,
+      "min_ascension": 47,
+      "max_ascension": 49
+    },
+    "moves": [
+      {
+        "id": "SEA_KICK",
+        "name": {
+          "eng": "Sea Kick",
+          "zhs": "海洋踢"
+        }
+      },
+      {
+        "id": "SPINNING_KICK",
+        "name": {
+          "eng": "Spinning Kick",
+          "zhs": "回旋踢"
+        }
+      },
+      {
+        "id": "BUBBLE_BURP",
+        "name": {
+          "eng": "Bubble Burp",
+          "zhs": "吐泡泡"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "SEWER_CLAM",
+    "name": {
+      "eng": "Sewer Clam",
+      "zhs": "下水道蚌"
+    },
+    "hp": {
+      "min": 56,
+      "max": null,
+      "min_ascension": 58,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "PRESSURIZE",
+        "name": {
+          "eng": "Pressurize",
+          "zhs": "增压"
+        }
+      },
+      {
+        "id": "JET",
+        "name": {
+          "eng": "Jet",
+          "zhs": "喷射"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "SHRINKER_BEETLE",
+    "name": {
+      "eng": "Shrinker Beetle",
+      "zhs": "缩小甲虫"
+    },
+    "hp": {
+      "min": 38,
+      "max": 40,
+      "min_ascension": 40,
+      "max_ascension": 42
+    },
+    "moves": [
+      {
+        "id": "SHRINKER",
+        "name": {
+          "eng": "Shrinker",
+          "zhs": "缩小"
+        }
+      },
+      {
+        "id": "CHOMP",
+        "name": {
+          "eng": "Chomp",
+          "zhs": "大啃"
+        }
+      },
+      {
+        "id": "STOMP",
+        "name": {
+          "eng": "Stomp",
+          "zhs": "践踏"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "SINGLE_ATTACK_MOVE_MONSTER",
+    "name": {
+      "eng": "Big Dummy",
+      "zhs": "大型假人"
+    },
+    "hp": {
+      "min": 999,
+      "max": null,
+      "min_ascension": 999,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "POKE",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "SKULKING_COLONY",
+    "name": {
+      "eng": "Skulking Colony",
+      "zhs": "鬼祟珊瑚群"
+    },
+    "hp": {
+      "min": 75,
+      "max": null,
+      "min_ascension": 80,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "ZOOM",
+        "name": {
+          "eng": "Zoom",
+          "zhs": "猛冲"
+        }
+      },
+      {
+        "id": "ZOOM_MOVE_2",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "INERTIA",
+        "name": {
+          "eng": "Inertia",
+          "zhs": "惯性"
+        }
+      },
+      {
+        "id": "PIERCING_STABS",
+        "name": {
+          "eng": "Piercing Stabs",
+          "zhs": "穿刺戳击"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "SLIMED_BERSERKER",
+    "name": {
+      "eng": "Slimed Berserker",
+      "zhs": "史莱姆狂战士"
+    },
+    "hp": {
+      "min": 261,
+      "max": null,
+      "min_ascension": 281,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "VOMIT_ICHOR",
+        "name": {
+          "eng": "Vomit Ichor",
+          "zhs": "喷吐脓水"
+        }
+      },
+      {
+        "id": "SMOTHER",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "LEECHING_HUG",
+        "name": {
+          "eng": "Leeching Hug",
+          "zhs": "汲取之拥"
+        }
+      },
+      {
+        "id": "FURIOUS_PUMMELING",
+        "name": {
+          "eng": "Furious Pummeling",
+          "zhs": "狂怒连击"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "SLITHERING_STRANGLER",
+    "name": {
+      "eng": "Slithering Strangler",
+      "zhs": "蛇行扼杀者"
+    },
+    "hp": {
+      "min": 53,
+      "max": 55,
+      "min_ascension": 54,
+      "max_ascension": 56
+    },
+    "moves": [
+      {
+        "id": "rand",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "THWACK",
+        "name": {
+          "eng": "Thwack",
+          "zhs": "重击"
+        }
+      },
+      {
+        "id": "CONSTRICT",
+        "name": {
+          "eng": "Constrict",
+          "zhs": "缠身"
+        }
+      },
+      {
+        "id": "LASH",
+        "name": {
+          "eng": "Lash",
+          "zhs": "甩动"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "SLUDGE_SPINNER",
+    "name": {
+      "eng": "Sludge Spinner",
+      "zhs": "淤泥旋螺"
+    },
+    "hp": {
+      "min": 37,
+      "max": 39,
+      "min_ascension": 41,
+      "max_ascension": 42
+    },
+    "moves": [
+      {
+        "id": "RAND",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "OIL_SPRAY",
+        "name": {
+          "eng": "Oil Spray",
+          "zhs": "喷油"
+        }
+      },
+      {
+        "id": "SLAM",
+        "name": {
+          "eng": "Slam",
+          "zhs": "砸击"
+        }
+      },
+      {
+        "id": "RAGE",
+        "name": {
+          "eng": "Rage",
+          "zhs": "狂怒"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "SLUMBERING_BEETLE",
+    "name": {
+      "eng": "Slumbering Beetle",
+      "zhs": "熟睡甲虫"
+    },
+    "hp": {
+      "min": 86,
+      "max": null,
+      "min_ascension": 89,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "SNORE",
+        "name": {
+          "eng": "Snore",
+          "zhs": "打鼾"
+        }
+      },
+      {
+        "id": "SNORE_NEXT",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "ROLL_OUT",
+        "name": {
+          "eng": "Roll Out",
+          "zhs": "出击"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "SNAPPING_JAXFRUIT",
+    "name": {
+      "eng": "Snapping Jaxfruit",
+      "zhs": "闪光贾克斯果"
+    },
+    "hp": {
+      "min": 31,
+      "max": 33,
+      "min_ascension": 34,
+      "max_ascension": 36
+    },
+    "moves": [
+      {
+        "id": "ENERGY_ORB",
+        "name": {
+          "eng": "Energy Orb",
+          "zhs": "能量球"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "SNEAKY_GREMLIN",
+    "name": {
+      "eng": "Sneaky Gremlin",
+      "zhs": "卑鄙地精"
+    },
+    "hp": {
+      "min": 10,
+      "max": 14,
+      "min_ascension": 11,
+      "max_ascension": 15
+    },
+    "moves": [
+      {
+        "id": "SPAWNED",
+        "name": {
+          "eng": "Wake Up",
+          "zhs": "醒来"
+        }
+      },
+      {
+        "id": "TACKLE",
+        "name": {
+          "eng": "Tackle",
+          "zhs": "冲撞"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "SOUL_FYSH",
+    "name": {
+      "eng": "Soul Fysh",
+      "zhs": "灵魂异鱼"
+    },
+    "hp": {
+      "min": 211,
+      "max": null,
+      "min_ascension": 221,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "BECKON",
+        "name": {
+          "eng": "Beckon",
+          "zhs": "呼唤"
+        }
+      },
+      {
+        "id": "DE_GAS",
+        "name": {
+          "eng": "De-Gas",
+          "zhs": "排气"
+        }
+      },
+      {
+        "id": "GAZE",
+        "name": {
+          "eng": "Gaze",
+          "zhs": "凝视"
+        }
+      },
+      {
+        "id": "SCREAM",
+        "name": {
+          "eng": "Scream",
+          "zhs": "尖叫"
+        }
+      },
+      {
+        "id": "FADE",
+        "name": {
+          "eng": "Fade",
+          "zhs": "消逝"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "SOUL_NEXUS",
+    "name": {
+      "eng": "Soul Nexus",
+      "zhs": "灵魂枢纽"
+    },
+    "hp": {
+      "min": 234,
+      "max": null,
+      "min_ascension": 254,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "SOUL_BURN",
+        "name": {
+          "eng": "Soul Burn",
+          "zhs": "灵魂灼烧"
+        }
+      },
+      {
+        "id": "MAELSTROM",
+        "name": {
+          "eng": "Maelstrom",
+          "zhs": "大漩涡"
+        }
+      },
+      {
+        "id": "DRAIN_LIFE",
+        "name": {
+          "eng": "Drain Life",
+          "zhs": "汲取生命"
+        }
+      },
+      {
+        "id": "RAND",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "SPECTRAL_KNIGHT",
+    "name": {
+      "eng": "Spectral Knight",
+      "zhs": "幽灵骑士"
+    },
+    "hp": {
+      "min": 93,
+      "max": null,
+      "min_ascension": 97,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "HEX",
+        "name": {
+          "eng": "Hex",
+          "zhs": "恶咒"
+        }
+      },
+      {
+        "id": "SOUL_SLASH",
+        "name": {
+          "eng": "Soul Slash",
+          "zhs": "灵魂斩击"
+        }
+      },
+      {
+        "id": "SOUL_FLAME",
+        "name": {
+          "eng": "Soul Flame",
+          "zhs": "灵魂火焰"
+        }
+      },
+      {
+        "id": "RAND",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "SPINY_TOAD",
+    "name": {
+      "eng": "Spiny Toad",
+      "zhs": "棘刺蟾蜍"
+    },
+    "hp": {
+      "min": 116,
+      "max": 119,
+      "min_ascension": 121,
+      "max_ascension": 124
+    },
+    "moves": [
+      {
+        "id": "PROTRUDING_SPIKES",
+        "name": {
+          "eng": "Protruding Spikes",
+          "zhs": "伸出尖刺"
+        }
+      },
+      {
+        "id": "SPIKE_EXPLOSION",
+        "name": {
+          "eng": "Spike Explosion",
+          "zhs": "尖刺爆破"
+        }
+      },
+      {
+        "id": "TONGUE_LASH",
+        "name": {
+          "eng": "Tongue Lash",
+          "zhs": "吐舌"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "STABBOT",
+    "name": {
+      "eng": "Stabbot",
+      "zhs": "戳刺机器人"
+    },
+    "hp": {
+      "min": 18,
+      "max": 23,
+      "min_ascension": 19,
+      "max_ascension": 24
+    },
+    "moves": [
+      {
+        "id": "STAB",
+        "name": {
+          "eng": "Stab",
+          "zhs": "戳刺"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "TEN_HP_MONSTER",
+    "name": {
+      "eng": "Big Dummy",
+      "zhs": "大型假人"
+    },
+    "hp": {
+      "min": 10,
+      "max": null,
+      "min_ascension": 10,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "NOTHING",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "TERROR_EEL",
+    "name": {
+      "eng": "Terror Eel",
+      "zhs": "骇鳗"
+    },
+    "hp": {
+      "min": 140,
+      "max": null,
+      "min_ascension": 150,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "CRASH",
+        "name": {
+          "eng": "Crash",
+          "zhs": "撞击"
+        }
+      },
+      {
+        "id": "THRASH",
+        "name": {
+          "eng": "Thrash",
+          "zhs": "撕扯"
+        }
+      },
+      {
+        "id": "STUN",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "TERROR",
+        "name": {
+          "eng": "Terrorize",
+          "zhs": "恐吓"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "TEST_SUBJECT",
+    "name": {
+      "eng": "Test Subject #C{Count}",
+      "zhs": "实验体 #C{Count}"
+    },
+    "hp": {
+      "min": 100,
+      "max": null,
+      "min_ascension": 111,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "RESPAWN",
+        "name": {
+          "eng": "Respawn",
+          "zhs": "重生"
+        }
+      },
+      {
+        "id": "BITE",
+        "name": {
+          "eng": "Bite",
+          "zhs": "噬咬"
+        }
+      },
+      {
+        "id": "SKULL_BASH",
+        "name": {
+          "eng": "Skull Bash",
+          "zhs": "颅骨重击"
+        }
+      },
+      {
+        "id": "MULTI_CLAW",
+        "name": {
+          "eng": "Multi-Claw",
+          "zhs": "多次爪击"
+        }
+      },
+      {
+        "id": "PHASE3_LACERATE",
+        "name": {
+          "eng": "Lacerate",
+          "zhs": "撕碎"
+        }
+      },
+      {
+        "id": "BIG_POUNCE",
+        "name": {
+          "eng": "Big Pounce",
+          "zhs": "大力猛扑"
+        }
+      },
+      {
+        "id": "BURNING_GROWL",
+        "name": {
+          "eng": "Burning Growl",
+          "zhs": "燃烧之吼"
+        }
+      },
+      {
+        "id": "REVIVE_BRANCH",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "THE_ADVERSARY_MK_ONE",
+    "name": {
+      "eng": "The Adversary Mk 1",
+      "zhs": "对手1型"
+    },
+    "hp": {
+      "min": 100,
+      "max": null,
+      "min_ascension": 100,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "SMASH",
+        "name": {
+          "eng": "Smash",
+          "zhs": "砸击"
+        }
+      },
+      {
+        "id": "BEAM",
+        "name": {
+          "eng": "Beam",
+          "zhs": "光束"
+        }
+      },
+      {
+        "id": "BARRAGE",
+        "name": {
+          "eng": "Barrage",
+          "zhs": "弹幕"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "THE_ADVERSARY_MK_THREE",
+    "name": {
+      "eng": "The Adversary Mk 3",
+      "zhs": "对手3型"
+    },
+    "hp": {
+      "min": 300,
+      "max": null,
+      "min_ascension": 300,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "CRASH",
+        "name": {
+          "eng": "Crash",
+          "zhs": "冲击"
+        }
+      },
+      {
+        "id": "FLAME_BEAM",
+        "name": {
+          "eng": "Flame Beam",
+          "zhs": "火焰光束"
+        }
+      },
+      {
+        "id": "BARRAGE",
+        "name": {
+          "eng": "Barrage",
+          "zhs": "弹幕"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "THE_ADVERSARY_MK_TWO",
+    "name": {
+      "eng": "The Adversary Mk 2",
+      "zhs": "对手2型"
+    },
+    "hp": {
+      "min": 200,
+      "max": null,
+      "min_ascension": 200,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "BASH",
+        "name": {
+          "eng": "Bash",
+          "zhs": "猛击"
+        }
+      },
+      {
+        "id": "FLAME_BEAM",
+        "name": {
+          "eng": "Flame Beam",
+          "zhs": "火焰光束"
+        }
+      },
+      {
+        "id": "BARRAGE",
+        "name": {
+          "eng": "Barrage",
+          "zhs": "弹幕"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "THE_FORGOTTEN",
+    "name": {
+      "eng": "The Forgotten",
+      "zhs": "遗忘之物"
+    },
+    "hp": {
+      "min": 106,
+      "max": null,
+      "min_ascension": 111,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "MIASMA",
+        "name": {
+          "eng": "Miasma",
+          "zhs": "瘴气"
+        }
+      },
+      {
+        "id": "DREAD",
+        "name": {
+          "eng": "Dread",
+          "zhs": "恐惧"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "THE_INSATIABLE",
+    "name": {
+      "eng": "The Insatiable",
+      "zhs": "无厌沙虫"
+    },
+    "hp": {
+      "min": 321,
+      "max": null,
+      "min_ascension": 341,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "LIQUIFY_GROUND",
+        "name": {
+          "eng": "Liquify Ground",
+          "zhs": "液化地面"
+        }
+      },
+      {
+        "id": "LUNGING_BITE",
+        "name": {
+          "eng": "Lunging Bite",
+          "zhs": "前扑啃咬"
+        }
+      },
+      {
+        "id": "THRASH",
+        "name": {
+          "eng": "Thrash",
+          "zhs": "撕扯"
+        }
+      },
+      {
+        "id": "THRASH_MOVE_2",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "SALIVATE",
+        "name": {
+          "eng": "Salivate",
+          "zhs": "分泌唾液"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "THE_LOST",
+    "name": {
+      "eng": "The Lost",
+      "zhs": "失落之物"
+    },
+    "hp": {
+      "min": 93,
+      "max": null,
+      "min_ascension": 99,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "DEBILITATING_SMOG",
+        "name": {
+          "eng": "Debilitating Smog",
+          "zhs": "致残雾霾"
+        }
+      },
+      {
+        "id": "EYE_LASERS",
+        "name": {
+          "eng": "Eye Lasers",
+          "zhs": "眼部激光"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "THE_OBSCURA",
+    "name": {
+      "eng": "The Obscura",
+      "zhs": "胧光怪"
+    },
+    "hp": {
+      "min": 123,
+      "max": null,
+      "min_ascension": 129,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "ILLUSION",
+        "name": {
+          "eng": "Illusion",
+          "zhs": "幻象"
+        }
+      },
+      {
+        "id": "PIERCING_GAZE",
+        "name": {
+          "eng": "Piercing Gaze",
+          "zhs": "锐利凝视"
+        }
+      },
+      {
+        "id": "SAIL",
+        "name": {
+          "eng": "Sail",
+          "zhs": "起航"
+        }
+      },
+      {
+        "id": "HARDENING_STRIKE",
+        "name": {
+          "eng": "Hardening Strike",
+          "zhs": "硬化攻击"
+        }
+      },
+      {
+        "id": "RAND",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "THIEVING_HOPPER",
+    "name": {
+      "eng": "Thieving Hopper",
+      "zhs": "偷窃草蜢"
+    },
+    "hp": {
+      "min": 79,
+      "max": null,
+      "min_ascension": 84,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "THIEVERY",
+        "name": {
+          "eng": "Thievery",
+          "zhs": "偷盗"
+        }
+      },
+      {
+        "id": "NAB",
+        "name": {
+          "eng": "Nab",
+          "zhs": "抢夺"
+        }
+      },
+      {
+        "id": "HAT_TRICK",
+        "name": {
+          "eng": "Hat Trick",
+          "zhs": "帽子戏法"
+        }
+      },
+      {
+        "id": "FLUTTER",
+        "name": {
+          "eng": "Flutter",
+          "zhs": "振翅"
+        }
+      },
+      {
+        "id": "ESCAPE",
+        "name": {
+          "eng": "Escape",
+          "zhs": "逃跑"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "TOADPOLE",
+    "name": {
+      "eng": "Toadpole",
+      "zhs": "蟾蜍蝌蚪"
+    },
+    "hp": {
+      "min": 21,
+      "max": 25,
+      "min_ascension": 22,
+      "max_ascension": 26
+    },
+    "moves": [
+      {
+        "id": "INIT",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "SPIKEN",
+        "name": {
+          "eng": "Spiken",
+          "zhs": "带刺"
+        }
+      },
+      {
+        "id": "SPIKE_SPIT",
+        "name": {
+          "eng": "Spike Spit",
+          "zhs": "吐刺"
+        }
+      },
+      {
+        "id": "WHIRL",
+        "name": {
+          "eng": "Whirl",
+          "zhs": "旋转"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "TORCH_HEAD_AMALGAM",
+    "name": {
+      "eng": "Torch Head Amalgam",
+      "zhs": "火炬头聚合体"
+    },
+    "hp": {
+      "min": 199,
+      "max": null,
+      "min_ascension": 211,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "STRONG_TACKLE",
+        "name": {
+          "eng": "Strong Tackle",
+          "zhs": "强力冲撞"
+        }
+      },
+      {
+        "id": "TACKLE_2",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "BEAM",
+        "name": {
+          "eng": "Beam",
+          "zhs": "光束"
+        }
+      },
+      {
+        "id": "TACKLE_3",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "TACKLE_4",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "TOUGH_EGG",
+    "name": {
+      "eng": "Tough Egg",
+      "zhs": "结实的卵"
+    },
+    "hp": {
+      "min": 14,
+      "max": 18,
+      "min_ascension": 15,
+      "max_ascension": 19
+    },
+    "moves": [
+      {
+        "id": "HATCH",
+        "name": {
+          "eng": "Hatch",
+          "zhs": "孵化"
+        }
+      },
+      {
+        "id": "NIBBLE",
+        "name": {
+          "eng": "Nibble",
+          "zhs": "啃咬"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "TRACKER_RUBY_RAIDER",
+    "name": {
+      "eng": "Tracker Raider",
+      "zhs": "劫掠者追踪手"
+    },
+    "hp": {
+      "min": 21,
+      "max": 25,
+      "min_ascension": 22,
+      "max_ascension": 26
+    },
+    "moves": [
+      {
+        "id": "TRACK",
+        "name": {
+          "eng": "Track",
+          "zhs": "追踪"
+        }
+      },
+      {
+        "id": "HOUNDS",
+        "name": {
+          "eng": "Unleash the Hounds",
+          "zhs": "放狗"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "TUNNELER",
+    "name": {
+      "eng": "Tunneler",
+      "zhs": "地道虫"
+    },
+    "hp": {
+      "min": 87,
+      "max": null,
+      "min_ascension": 92,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "BITE",
+        "name": {
+          "eng": "Bite",
+          "zhs": "啃咬"
+        }
+      },
+      {
+        "id": "BURROW",
+        "name": {
+          "eng": "Burrow",
+          "zhs": "钻洞"
+        }
+      },
+      {
+        "id": "BELOW",
+        "name": {
+          "eng": "Attack from Below",
+          "zhs": "下方攻击"
+        }
+      },
+      {
+        "id": "DIZZY",
+        "name": {
+          "eng": "Dizzy",
+          "zhs": "昏头转向"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "TURRET_OPERATOR",
+    "name": {
+      "eng": "Turret Operator",
+      "zhs": "高塔炮手"
+    },
+    "hp": {
+      "min": 41,
+      "max": null,
+      "min_ascension": 51,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "UNLOAD",
+        "name": {
+          "eng": "Unload!",
+          "zhs": "弹雨！"
+        }
+      },
+      {
+        "id": "UNLOAD_MOVE_2",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "RELOAD",
+        "name": {
+          "eng": "Reload",
+          "zhs": "装弹"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "TWIG_SLIME_M",
+    "name": {
+      "eng": "Twig Slime (M)",
+      "zhs": "树枝史莱姆（中）"
+    },
+    "hp": {
+      "min": 26,
+      "max": 28,
+      "min_ascension": 27,
+      "max_ascension": 29
+    },
+    "moves": [
+      {
+        "id": "POKEY_POUNCE",
+        "name": {
+          "eng": "Pokey Pounce",
+          "zhs": "戳刺扑击"
+        }
+      },
+      {
+        "id": "STICKY_SHOT",
+        "name": {
+          "eng": "Sticky Shot",
+          "zhs": "黏糊射击"
+        }
+      },
+      {
+        "id": "RAND",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "TWIG_SLIME_S",
+    "name": {
+      "eng": "Twig Slime (S)",
+      "zhs": "树枝史莱姆（小）"
+    },
+    "hp": {
+      "min": 7,
+      "max": 11,
+      "min_ascension": 8,
+      "max_ascension": 12
+    },
+    "moves": [
+      {
+        "id": "TACKLE",
+        "name": {
+          "eng": "Tackle",
+          "zhs": "冲撞"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "TWO_TAILED_RAT",
+    "name": {
+      "eng": "Two-Tailed Rat",
+      "zhs": "双尾鼠"
+    },
+    "hp": {
+      "min": 17,
+      "max": 21,
+      "min_ascension": 18,
+      "max_ascension": 22
+    },
+    "moves": [
+      {
+        "id": "RAND",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      },
+      {
+        "id": "SCRATCH",
+        "name": {
+          "eng": "Scratch",
+          "zhs": "抓挠"
+        }
+      },
+      {
+        "id": "DISEASE_BITE",
+        "name": {
+          "eng": "Disease Bite",
+          "zhs": "疾病啃咬"
+        }
+      },
+      {
+        "id": "SCREECH",
+        "name": {
+          "eng": "Screech",
+          "zhs": "尖声嘶吼"
+        }
+      },
+      {
+        "id": "CALL_FOR_BACKUP",
+        "name": {
+          "eng": "Call for Backup",
+          "zhs": "呼唤后援"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "VANTOM",
+    "name": {
+      "eng": "Vantom",
+      "zhs": "墨影幻灵"
+    },
+    "hp": {
+      "min": 173,
+      "max": null,
+      "min_ascension": 183,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "INK_BLOT",
+        "name": {
+          "eng": "Ink Blot",
+          "zhs": "墨迹"
+        }
+      },
+      {
+        "id": "INKY_LANCE",
+        "name": {
+          "eng": "Inky Lance",
+          "zhs": "墨水长枪"
+        }
+      },
+      {
+        "id": "DISMEMBER",
+        "name": {
+          "eng": "Dismember",
+          "zhs": "肢解"
+        }
+      },
+      {
+        "id": "PREPARE",
+        "name": {
+          "eng": "Prepare",
+          "zhs": "准备"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "VINE_SHAMBLER",
+    "name": {
+      "eng": "Vine Shambler",
+      "zhs": "藤蔓蹒跚者"
+    },
+    "hp": {
+      "min": 61,
+      "max": null,
+      "min_ascension": 64,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "GRASPING_VINES",
+        "name": {
+          "eng": "Grasping Vines",
+          "zhs": "紧绕藤蔓"
+        }
+      },
+      {
+        "id": "SWIPE",
+        "name": {
+          "eng": "Swipe",
+          "zhs": "挥击"
+        }
+      },
+      {
+        "id": "CHOMP",
+        "name": {
+          "eng": "Chomp",
+          "zhs": "大啃"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "WATERFALL_GIANT",
+    "name": {
+      "eng": "Waterfall Giant",
+      "zhs": "瀑布巨兽"
+    },
+    "hp": {
+      "min": 240,
+      "max": null,
+      "min_ascension": 250,
+      "max_ascension": null
+    },
+    "moves": [
+      {
+        "id": "PRESSURIZE",
+        "name": {
+          "eng": "Pressurize",
+          "zhs": "增压"
+        }
+      },
+      {
+        "id": "STOMP",
+        "name": {
+          "eng": "Stomp",
+          "zhs": "践踏"
+        }
+      },
+      {
+        "id": "RAM",
+        "name": {
+          "eng": "Ram",
+          "zhs": "撞击"
+        }
+      },
+      {
+        "id": "SIPHON",
+        "name": {
+          "eng": "Siphon",
+          "zhs": "虹吸"
+        }
+      },
+      {
+        "id": "PRESSURE_GUN",
+        "name": {
+          "eng": "Pressure Gun",
+          "zhs": "压力炮"
+        }
+      },
+      {
+        "id": "PRESSURE_UP",
+        "name": {
+          "eng": "Pressure Up",
+          "zhs": "增压"
+        }
+      },
+      {
+        "id": "EXPLODE",
+        "name": {
+          "eng": "Explode",
+          "zhs": "爆炸"
+        }
+      },
+      {
+        "id": "ABOUT_TO_BLOW",
+        "name": {
+          "eng": "About to Blow",
+          "zhs": "即将爆发"
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "WRIGGLER",
+    "name": {
+      "eng": "Wriggler",
+      "zhs": "扭动虫"
+    },
+    "hp": {
+      "min": 17,
+      "max": 21,
+      "min_ascension": 18,
+      "max_ascension": 22
+    },
+    "moves": [
+      {
+        "id": "SPAWNED",
+        "name": {
+          "eng": "Spawned",
+          "zhs": "生成"
+        }
+      },
+      {
+        "id": "NASTY_BITE",
+        "name": {
+          "eng": "Nasty Bite",
+          "zhs": "污秽啃咬"
+        }
+      },
+      {
+        "id": "WRIGGLE",
+        "name": {
+          "eng": "Wriggle",
+          "zhs": "扭动"
+        }
+      },
+      {
+        "id": "INIT",
+        "name": {
+          "eng": "",
+          "zhs": ""
+        }
+      }
+    ],
+    "innate_powers": null
+  },
+  {
+    "id": "ZAPBOT",
+    "name": {
+      "eng": "Zapbot",
+      "zhs": "电击机器人"
+    },
+    "hp": {
+      "min": 18,
+      "max": 23,
+      "min_ascension": 19,
+      "max_ascension": 24
+    },
+    "moves": [
+      {
+        "id": "ZAP",
+        "name": {
+          "eng": "Zap",
+          "zhs": "电击"
+        }
+      }
+    ],
+    "innate_powers": null
+  }
+]
