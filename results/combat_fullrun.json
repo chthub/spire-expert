@@ -1,0 +1,37 @@
+{
+ "schema": "spire-expert-numeric-tables-v1",
+ "source_file": "LV4_final.md",
+ "date": "2026-12-05",
+ "note": "300 seeds (100 per ascension), round 2 model outside combat. The network-fights arm reproduces the official evaluation on the same seeds (240 vs 234 wins, 14 flips). The rollout arm uses 8 proposals x 4 sampled worlds and was run at Ascension 10 only.",
+ "tables": [
+  {
+   "name": "whole_run_wins_by_combat_player",
+   "columns": [
+    "who_fights",
+    "A0",
+    "A5",
+    "A10"
+   ],
+   "rows": [
+    [
+     "AlphaDefect network",
+     "93/100",
+     "92/100",
+     "55/100"
+    ],
+    [
+     "The model",
+     "33/100",
+     "22/100",
+     "1/100"
+    ],
+    [
+     "Model proposes, program simulates",
+     "not run",
+     "not run",
+     "6/100"
+    ]
+   ]
+  }
+ ]
+}

@@ -12,7 +12,7 @@ A model does not pick this up just by being capable. Hand the same pages and too
 
 The transfer is not finished, and we know where the rest is. Going from 75M to 320M tokens of data was the biggest step. A third round with correction data looks like a tie on our 600 whole-run seeds, but a larger test that plays only the first act shows it helped: at Ascension 10, 81.6% of round 2's runs survive act 1, 86.9% of round 3's, and 94.1% of the teacher's. Three quarters of the runs the model loses and the teacher does not are lost in that first act. Part of that gap is our own doing: in our setup the model commits to a route once per act and cannot change it, while the teacher decides again at every fork.
 
-Two things did not transfer. One is combat: when the model plays its own fights it almost never wins at Ascension 10 (3%). The other is reasons. It chooses about as well as the teacher, but ask why and you get memorized boilerplate. The skill went into the model and not into what it can say.
+Two things did not transfer. One is combat: when the model plays its own fights it almost never wins at Ascension 10 (1%). The other is reasons. It chooses about as well as the teacher, but ask why and you get memorized boilerplate. The skill went into the model and not into what it can say.
 
 The repository has the code, the tool and page definitions, the evaluation environment, and a content database limited to functional information. You need your own copy of the game. Datasets and weights are not included in this release.
 
@@ -133,11 +133,11 @@ The trouble is that a run strings two or three dozen fights together, and health
 
 | Who fights | A0 | A5 | A10 |
 |---|---|---|---|
-| AlphaDefect network | 92/100 | 91/100 | 51/100 |
-| The model | 32/100 | 21/100 | 3/100 |
-| Model proposes, program simulates | 54/100 | 47/100 | 3/100 |
+| AlphaDefect network | 93/100 | 92/100 | 55/100 |
+| The model | 33/100 | 22/100 | 1/100 |
+| Model proposes, program simulates | not run | not run | 6/100 |
 
-The last two rows were measured with an earlier integration that had a flaw: if state conversion failed partway through a fight, the rest of that fight was handed back to the network. So those rows are, if anything, generous to the model. A new integration is underway and we'll rerun them.
+In the last row the model proposes eight lines of play each turn and the program plays each one forward in four sampled worlds before choosing. That costs ten to thirty-five minutes a run, so we ran it only at Ascension 10. It lifts 1 win to 6, which on 100 seeds is not a significant difference (p = 0.06).
 
 We tried two other things in combat and neither helped. One was turning on the model's reasoning mode so it would think before playing. We read 60 of its reasoning traces and 32 contained a calculation error; the win rate didn't move. The other was having the program inject an extra candidate that drinks a potion this turn. That gave a small bump that wasn't significant.
 

@@ -164,7 +164,7 @@ Whole runs on 600 fixed seeds. The language model makes all out-of-combat decisi
 | Round 3 (no gain over round 2; round 2 is the final model) | 186/200 | 186/200 | 101/200 |
 | AlphaDefect | 195/200 | 196/200 | 136/200 |
 
-When the model also plays its own fights, the Ascension 10 win rate falls to 3%. That number, the GPT comparison and everything else are discussed in [the report](docs/REPORT.md). Every figure is traceable to a source table in `results/`.
+When the model also plays its own fights, the Ascension 10 win rate falls to 1%. That number, the GPT comparison and everything else are discussed in [the report](docs/REPORT.md). Every figure is traceable to a source table in `results/`.
 
 ## Layout
 

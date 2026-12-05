@@ -56,9 +56,9 @@
    "date_status": "Explicit per-table evaluation date; null means absent from archived source."
   },
   {
-   "path": "results/combat_fullrun_legacy.json",
+   "path": "results/combat_fullrun.json",
    "schema": "spire-expert-numeric-tables-v1",
-   "source_file": "COMBAT_LLM.md",
+   "source_file": "LV4_final.md",
    "source_sha256": "c3d47685f3f81f38d965fed5b4b3809b46bf5aeadaa38e52b336fae63dab34ea",
    "tables": 1,
    "date": "2026-12-01",
