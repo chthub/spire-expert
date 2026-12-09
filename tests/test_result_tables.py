@@ -1,4 +1,5 @@
 """数字表溯源、空单元格和GPT配对汇总回归。"""
+import hashlib
 import json
 import math
 from pathlib import Path
@@ -42,9 +43,23 @@ def test_all_results_have_numeric_sources():
     assert {Path(item['path']).name for item in index['files']} == {
         'unified_v1.json', 'unified_v2.json', 'unified_v25.json',
         'unified_v3.json', 'gpt_a10_50.json', 'gpt_400.json',
+        'act1_eval.json', 'combat_fullrun.json', 'gpt_lookup_share.json',
+        'unified_v4.json', 'unified_v5.json', 'late_evaluations.json', 'late_sources.json',
+        'late_training.json',
     }
+    manifest = json.loads((ROOT/'results/late_sources.json').read_text())
     for item in index['files']:
         doc = json.loads((ROOT/item['path']).read_text())
+        if 'sha256' in item:
+            assert hashlib.sha256((ROOT/item['path']).read_bytes()).hexdigest() == item['sha256']
+        if doc['schema'] == 'spire-expert-source-manifest-v2':
+            assert doc['groups']
+            for number, group in enumerate(doc['groups']):
+                assert group['id'] == number and group['files'] >= 1
+                assert not Path(group['root']).is_absolute()
+                assert len(group['sha256']) == 64
+                assert all(pointer.startswith('/') for pointer in group['json_pointers'])
+            continue
         assert len(doc['tables']) == item['tables']
         if doc['schema'] == 'spire-expert-gpt-sweep-v1':
             assert doc['games'] == 400
@@ -57,10 +72,27 @@ def test_all_results_have_numeric_sources():
                 assert table['win_ratio'] == f"{table['wins']}/50"
                 assert table['evaluation']['date'] == '2026-12-03'
             continue
-        assert doc['source_sha256'] == item['source_sha256']
+        if 'source_sha256' in item and 'source_sha256' in doc:
+            assert doc['source_sha256'] == item['source_sha256']
+        elif 'source_sha256' in item:
+            assert Path(item['path']).name in {'combat_fullrun.json', 'act1_eval.json'}
+            assert all(isinstance(row, list) for t in doc['tables'] for row in t['rows'])
+        allowed = {doc['source_file']}
+        if isinstance(doc.get('provenance'), list):
+            allowed.update(p['file'] for p in doc['provenance'])
         for table in doc['tables']:
             for row in table['rows']:
+                if isinstance(row, list):
+                    # 既有简表没有逐单元格结构，保留其原格式。
+                    assert len(row) == len(table['columns'])
+                    assert doc['source_file']
+                    continue
                 for cell in row['cells']:
                     for number in cell['numbers']:
-                        assert number['source']['file'] == doc['source_file']
-                        assert number['source']['table'] == table['title']
+                        source = number['source']
+                        if 'input_group' in source:
+                            assert source['manifest'] == 'results/late_sources.json'
+                            assert 0 <= source['input_group'] < len(manifest['groups'])
+                        else:
+                            assert source['file'] in allowed
+                            assert source['table'] == table['title']

@@ -55,7 +55,13 @@ def check(documents, directory) -> CheckResult:
     index = evidence(directory)
     rows: list[NumberRow] = []
     for file in map(Path, documents):
+        in_code = False
         for line, text in enumerate(file.read_text().splitlines(), 1):
+            if text.lstrip().startswith('```'):
+                in_code = not in_code
+                continue
+            if in_code:  # example pages and commands, not reported results
+                continue
             for key, match in tokens(text):
                 rows.append(NumberRow(file=str(file), line=line, number=match.group(), kind=key[0], evidence=index.get(key, [])))
     return CheckResult(checked=len(rows), matched=sum(bool(r['evidence']) for r in rows), unmatched=[r for r in rows if not r['evidence']], numbers=rows, match_scope='Exact numeric equality; candidates retain table/row JSON pointers. Check the surrounding prose for semantic agreement.')

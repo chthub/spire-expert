@@ -11,12 +11,12 @@ The question behind it: a small RL network already plays this game well. How muc
 | Who makes the out-of-combat decisions | Wins |
 |---|---|
 | GPT-6.2, no training (best of six settings across two models) | 6/50 |
-| Qwen3.8-27B after our round 2 fine-tune | 24/50 |
+| Qwen3.8-27B after our round 5 fine-tune | 23/50 |
 | AlphaDefect, the RL agent our model learned from | 36/50 |
 
 ![Share of runs won at each difficulty](docs/figures/win_rates.png)
 
-Fine-tuning closes most of the gap to the RL network. What remains is concentrated in the first act, and part of it comes from our own setup, in which the model picks its route once per act and cannot change it. The full write-up is in [docs/REPORT.md](docs/REPORT.md). It includes the parts that did not go well.
+Fine-tuning closes most of the gap to the RL network. Letting the model choose its route at every fork, from round 4 on, closed most of what was left in the first act; over whole runs the gap did not shrink. The full write-up is in [docs/REPORT.md](docs/REPORT.md). It includes the parts that did not go well.
 
 > This is an unofficial fan project, not affiliated with or endorsed by Mega Crit. No game files are distributed here. You need to own the game.
 
@@ -25,7 +25,7 @@ Fine-tuning closes most of the gap to the RL network. What remains is concentrat
 - **Benchmark a model.** Point the driver at any OpenAI-compatible, OpenAI Responses or Anthropic Messages endpoint and run the fixed seed list. You get per-run results, token usage and a summary table.
 - **Let an agent play over MCP.** Start the server and connect your agent. It gets eight tools and nothing else.
 - **Watch what happened.** Every run can be exported to a browsable page showing each screen the model saw, what it called and what came back.
-- **Reproduce or extend the training.** The data builders, training entry points and evaluation scripts are here. The datasets and fine-tuned weights are not part of this release, so this path currently means regenerating the data yourself.
+- **Reproduce or extend the training.** The data builders, training entry points and evaluation scripts for rounds 1 to 3 are here; those for rounds 4 and 5 are not in this release yet. The datasets and fine-tuned weights are not part of this release, so this path currently means regenerating the data yourself.
 
 ## What you need
 
@@ -34,7 +34,7 @@ Fine-tuning closes most of the gap to the RL network. What remains is concentrat
 | Run the offline tests | Python 3.13 and `uv`. Nothing else |
 | Play a run with a random script, no model | Slay the Spire 2 v0.111.0 from Steam, .NET 9 SDK, a checkout of AlphaDefect at the pinned commit |
 | Play a run with a model or agent | The above, plus AlphaDefect's published network weights (they play the fights) and CPU PyTorch |
-| Train | GPUs. We used eight for 17 hours per round. See [docs/UNIFIED_TRAINING.md](docs/UNIFIED_TRAINING.md) |
+| Train | GPUs. We used eight; round 2 took 17 hours. See [docs/UNIFIED_TRAINING.md](docs/UNIFIED_TRAINING.md) |
 
 Game play itself runs on CPU. Everything was verified on Linux only.
 
@@ -161,7 +161,9 @@ Whole runs on 600 fixed seeds. The language model makes all out-of-combat decisi
 | Before out-of-combat training (300 seeds) | 4/100 | 4/100 | 0/100 |
 | Round 1 | 166/200 | 147/200 | 43/200 |
 | Round 2 | 188/200 | 187/200 | 99/200 |
-| Round 3 (no gain over round 2; round 2 is the final model) | 186/200 | 186/200 | 101/200 |
+| Round 3 | 186/200 | 186/200 | 101/200 |
+| Round 4 (route chosen at every fork; a data mistake, see the report) | 184/200 | 173/200 | 82/200 |
+| Round 5 (round 4 fixed; the final model) | 188/200 | 187/200 | 101/200 |
 | AlphaDefect | 195/200 | 196/200 | 136/200 |
 
 When the model also plays its own fights, the Ascension 10 win rate falls to 1%. That number, the GPT comparison and everything else are discussed in [the report](docs/REPORT.md). Every figure is traceable to a source table in `results/`.

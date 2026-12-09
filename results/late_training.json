@@ -1,0 +1,3157 @@
+{
+  "schema": "spire-expert-numeric-tables-v1",
+  "source_file": "冻结训练清单汇总",
+  "source_sha256": null,
+  "provenance": [
+    {
+      "file": "training-manifests/unified_v4_r5/manifest.json",
+      "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d"
+    },
+    {
+      "file": "training-manifests/unified_v5/manifest.json",
+      "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8"
+    }
+  ],
+  "tables": [
+    {
+      "title": "unified_v4_r5/冻结训练规模",
+      "columns": [
+        "指标",
+        "值"
+      ],
+      "evaluation": {
+        "name": "冻结训练规模",
+        "date": null,
+        "denominators": "序列数量与监督权重；逐行给出指标名。"
+      },
+      "rows": [
+        {
+          "cells": [
+            {
+              "raw": "/total_unique_training_rows",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "107471",
+              "numbers": [
+                {
+                  "value": 107471,
+                  "literal": "107471",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/total_unique_training_rows",
+                    "line": 386,
+                    "column": 33
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/total_unique_training_rows",
+                "line": 386,
+                "column": 33
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/total_training_sequence_exposures",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "107471",
+              "numbers": [
+                {
+                  "value": 107471,
+                  "literal": "107471",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/total_training_sequence_exposures",
+                    "line": 388,
+                    "column": 40
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/total_training_sequence_exposures",
+                "line": 388,
+                "column": 40
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/actual_optimizer_steps_planned",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "5150",
+              "numbers": [
+                {
+                  "value": 5150,
+                  "literal": "5150",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/actual_optimizer_steps_planned",
+                    "line": 393,
+                    "column": 37
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/actual_optimizer_steps_planned",
+                "line": 393,
+                "column": 37
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/unique_qualified_general_replay",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "8192",
+              "numbers": [
+                {
+                  "value": 8192,
+                  "literal": "8192",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/unique_qualified_general_replay",
+                    "line": 339,
+                    "column": 38
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/unique_qualified_general_replay",
+                "line": 339,
+                "column": 38
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/instruction_language_counts/zh",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "4311",
+              "numbers": [
+                {
+                  "value": 4311,
+                  "literal": "4311",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/instruction_language_counts/zh",
+                    "line": 404,
+                    "column": 11
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/instruction_language_counts/zh",
+                "line": 404,
+                "column": 11
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/instruction_language_counts/en",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "3881",
+              "numbers": [
+                {
+                  "value": 3881,
+                  "literal": "3881",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/instruction_language_counts/en",
+                    "line": 405,
+                    "column": 11
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/instruction_language_counts/en",
+                "line": 405,
+                "column": 11
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/sampling_instruction_language_counts/zh",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "5108",
+              "numbers": [
+                {
+                  "value": 5108,
+                  "literal": "5108",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/sampling_instruction_language_counts/zh",
+                    "line": 400,
+                    "column": 11
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/sampling_instruction_language_counts/zh",
+                "line": 400,
+                "column": 11
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/sampling_instruction_language_counts/en",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "4566",
+              "numbers": [
+                {
+                  "value": 4566,
+                  "literal": "4566",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/sampling_instruction_language_counts/en",
+                    "line": 401,
+                    "column": 11
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/sampling_instruction_language_counts/en",
+                "line": 401,
+                "column": 11
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/first_act_routes",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "8000",
+              "numbers": [
+                {
+                  "value": 8000,
+                  "literal": "8000",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/first_act_routes",
+                    "line": 238,
+                    "column": 23
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/first_act_routes",
+                "line": 238,
+                "column": 23
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/low_hp_qualified_all",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "1243",
+              "numbers": [
+                {
+                  "value": 1243,
+                  "literal": "1243",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/low_hp_qualified_all",
+                    "line": 239,
+                    "column": 27
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/low_hp_qualified_all",
+                "line": 239,
+                "column": 27
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/act1_shops_accepted",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "3512",
+              "numbers": [
+                {
+                  "value": 3512,
+                  "literal": "3512",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/act1_shops_accepted",
+                    "line": 237,
+                    "column": 26
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/act1_shops_accepted",
+                "line": 237,
+                "column": 26
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/general_weighted_supervision_share",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "0.3",
+              "numbers": [
+                {
+                  "value": 0.3,
+                  "literal": "0.3",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/general_weighted_supervision_share",
+                    "line": 422,
+                    "column": 41
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/general_weighted_supervision_share",
+                "line": 422,
+                "column": 41
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/专项~1当步选路",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/专项~1当步选路",
+                    "line": 408,
+                    "column": 16
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/专项~1当步选路",
+                    "line": 408,
+                    "column": 16
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/专项~1当步选路",
+                "line": 408,
+                "column": 16
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/专项~1整店",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/专项~1整店",
+                    "line": 409,
+                    "column": 14
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/专项~1整店",
+                    "line": 409,
+                    "column": 14
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/专项~1整店",
+                "line": 409,
+                "column": 14
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/专项~1定向读图",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/专项~1定向读图",
+                    "line": 410,
+                    "column": 16
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/专项~1定向读图",
+                    "line": 410,
+                    "column": 16
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/专项~1定向读图",
+                "line": 410,
+                "column": 16
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/回放~1局内~1R2",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1R2",
+                    "line": 411,
+                    "column": 17
+                  }
+                },
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1R2",
+                    "line": 411,
+                    "column": 17
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1R2",
+                    "line": 411,
+                    "column": 17
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/回放~1局内~1R2",
+                "line": 411,
+                "column": 17
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/回放~1局外读页",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局外读页",
+                    "line": 412,
+                    "column": 16
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局外读页",
+                    "line": 412,
+                    "column": 16
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/回放~1局外读页",
+                "line": 412,
+                "column": 16
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/回放~1读图",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1读图",
+                    "line": 413,
+                    "column": 14
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1读图",
+                    "line": 413,
+                    "column": 14
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/回放~1读图",
+                "line": 413,
+                "column": 14
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/回放~1局外",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局外",
+                    "line": 414,
+                    "column": 14
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局外",
+                    "line": 414,
+                    "column": 14
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/回放~1局外",
+                "line": 414,
+                "column": 14
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/回放~1局内~1后果 v2",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1后果 v2",
+                    "line": 415,
+                    "column": 20
+                  }
+                },
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1后果 v2",
+                    "line": 415,
+                    "column": 20
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1后果 v2",
+                    "line": 415,
+                    "column": 20
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/回放~1局内~1后果 v2",
+                "line": 415,
+                "column": 20
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/回放~1规则知识",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1规则知识",
+                    "line": 416,
+                    "column": 16
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1规则知识",
+                    "line": 416,
+                    "column": 16
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/回放~1规则知识",
+                "line": 416,
+                "column": 16
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/回放~1局内~1工具",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1工具",
+                    "line": 417,
+                    "column": 17
+                  }
+                },
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1工具",
+                    "line": 417,
+                    "column": 17
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1工具",
+                    "line": 417,
+                    "column": 17
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/回放~1局内~1工具",
+                "line": 417,
+                "column": 17
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/回放~1局内~1读页 v1",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1读页 v1",
+                    "line": 418,
+                    "column": 20
+                  }
+                },
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1读页 v1",
+                    "line": 418,
+                    "column": 20
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1读页 v1",
+                    "line": 418,
+                    "column": 20
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/回放~1局内~1读页 v1",
+                "line": 418,
+                "column": 20
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/通用回放",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "0.11541079893142277",
+              "numbers": [
+                {
+                  "value": 0.11541079893142277,
+                  "literal": "0.11541079893142277",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/通用回放",
+                    "line": 419,
+                    "column": 13
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/通用回放",
+                "line": 419,
+                "column": 13
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/domain_rows",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "99279",
+              "numbers": [
+                {
+                  "value": 99279,
+                  "literal": "99279",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/domain_rows",
+                    "line": 230,
+                    "column": 18
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/domain_rows",
+                "line": 230,
+                "column": 18
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/general_supervised_tokens",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "9902620",
+              "numbers": [
+                {
+                  "value": 9902620,
+                  "literal": "9902620",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/general_supervised_tokens",
+                    "line": 398,
+                    "column": 32
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/general_supervised_tokens",
+                "line": 398,
+                "column": 32
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "routes.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "16000",
+              "numbers": [
+                {
+                  "value": 16000,
+                  "literal": "16000",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/train_files/0/rows",
+                    "line": 9,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/train_files/0/rows",
+                "line": 9,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "act1-shops.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "3512",
+              "numbers": [
+                {
+                  "value": 3512,
+                  "literal": "3512",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/train_files/1/rows",
+                    "line": 20,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/train_files/1/rows",
+                "line": 20,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "targeted-maps.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "6000",
+              "numbers": [
+                {
+                  "value": 6000,
+                  "literal": "6000",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/train_files/2/rows",
+                    "line": 31,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/train_files/2/rows",
+                "line": 31,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "局内-R2.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "1120",
+              "numbers": [
+                {
+                  "value": 1120,
+                  "literal": "1120",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/train_files/3/rows",
+                    "line": 42,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/train_files/3/rows",
+                "line": 42,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "局外读页.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "3672",
+              "numbers": [
+                {
+                  "value": 3672,
+                  "literal": "3672",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/train_files/4/rows",
+                    "line": 51,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/train_files/4/rows",
+                "line": 51,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "读图.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "5601",
+              "numbers": [
+                {
+                  "value": 5601,
+                  "literal": "5601",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/train_files/5/rows",
+                    "line": 60,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/train_files/5/rows",
+                "line": 60,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "局外.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "24046",
+              "numbers": [
+                {
+                  "value": 24046,
+                  "literal": "24046",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/train_files/6/rows",
+                    "line": 69,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/train_files/6/rows",
+                "line": 69,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "局内-后果 v2.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "1593",
+              "numbers": [
+                {
+                  "value": 1593,
+                  "literal": "1593",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/train_files/7/rows",
+                    "line": 78,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/train_files/7/rows",
+                "line": 78,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "规则知识.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "35150",
+              "numbers": [
+                {
+                  "value": 35150,
+                  "literal": "35150",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/train_files/8/rows",
+                    "line": 87,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/train_files/8/rows",
+                "line": 87,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "局内-工具.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "1187",
+              "numbers": [
+                {
+                  "value": 1187,
+                  "literal": "1187",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/train_files/9/rows",
+                    "line": 96,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/train_files/9/rows",
+                "line": 96,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "局内-读页 v1.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "1398",
+              "numbers": [
+                {
+                  "value": 1398,
+                  "literal": "1398",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/train_files/10/rows",
+                    "line": 105,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/train_files/10/rows",
+                "line": 105,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "train_files行数合计",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "99279",
+              "numbers": [
+                {
+                  "value": 99279,
+                  "literal": "99279",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/train_files",
+                    "line": 5,
+                    "column": 18
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/train_files",
+                "line": 5,
+                "column": 18
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "通用监督份额（占全部加权监督）",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "30.0%",
+              "numbers": [
+                {
+                  "value": 30.0,
+                  "literal": "30.0",
+                  "source": {
+                    "file": "training-manifests/unified_v4_r5/manifest.json",
+                    "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                    "table": "unified_v4_r5/冻结训练规模",
+                    "json_pointer": "/general_weighted_supervision_share",
+                    "line": 422,
+                    "column": 41
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v4_r5/manifest.json",
+                "sha256": "329f2b13a4459822632e4bbb45b195746dbf38ce72c781376fd6af68d0bf5a4d",
+                "table": "unified_v4_r5/冻结训练规模",
+                "json_pointer": "/general_weighted_supervision_share",
+                "line": 422,
+                "column": 41
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "unified_v5/冻结训练规模",
+      "columns": [
+        "指标",
+        "值"
+      ],
+      "evaluation": {
+        "name": "冻结训练规模",
+        "date": null,
+        "denominators": "序列数量与监督权重；逐行给出指标名。"
+      },
+      "rows": [
+        {
+          "cells": [
+            {
+              "raw": "/total_unique_training_rows",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "106390",
+              "numbers": [
+                {
+                  "value": 106390,
+                  "literal": "106390",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/total_unique_training_rows",
+                    "line": 400,
+                    "column": 33
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/total_unique_training_rows",
+                "line": 400,
+                "column": 33
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/total_training_sequence_exposures",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "106390",
+              "numbers": [
+                {
+                  "value": 106390,
+                  "literal": "106390",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/total_training_sequence_exposures",
+                    "line": 402,
+                    "column": 40
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/total_training_sequence_exposures",
+                "line": 402,
+                "column": 40
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/actual_optimizer_steps_planned",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "5162",
+              "numbers": [
+                {
+                  "value": 5162,
+                  "literal": "5162",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/actual_optimizer_steps_planned",
+                    "line": 407,
+                    "column": 37
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/actual_optimizer_steps_planned",
+                "line": 407,
+                "column": 37
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/unique_qualified_general_replay",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "8192",
+              "numbers": [
+                {
+                  "value": 8192,
+                  "literal": "8192",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/unique_qualified_general_replay",
+                    "line": 346,
+                    "column": 38
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/unique_qualified_general_replay",
+                "line": 346,
+                "column": 38
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/instruction_language_counts/zh",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "4311",
+              "numbers": [
+                {
+                  "value": 4311,
+                  "literal": "4311",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/instruction_language_counts/zh",
+                    "line": 418,
+                    "column": 11
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/instruction_language_counts/zh",
+                "line": 418,
+                "column": 11
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/instruction_language_counts/en",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "3881",
+              "numbers": [
+                {
+                  "value": 3881,
+                  "literal": "3881",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/instruction_language_counts/en",
+                    "line": 419,
+                    "column": 11
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/instruction_language_counts/en",
+                "line": 419,
+                "column": 11
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/sampling_instruction_language_counts/zh",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "5108",
+              "numbers": [
+                {
+                  "value": 5108,
+                  "literal": "5108",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/sampling_instruction_language_counts/zh",
+                    "line": 414,
+                    "column": 11
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/sampling_instruction_language_counts/zh",
+                "line": 414,
+                "column": 11
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/sampling_instruction_language_counts/en",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "4566",
+              "numbers": [
+                {
+                  "value": 4566,
+                  "literal": "4566",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/sampling_instruction_language_counts/en",
+                    "line": 415,
+                    "column": 11
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/sampling_instruction_language_counts/en",
+                "line": 415,
+                "column": 11
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/first_act_routes",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "8000",
+              "numbers": [
+                {
+                  "value": 8000,
+                  "literal": "8000",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/first_act_routes",
+                    "line": 238,
+                    "column": 23
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/first_act_routes",
+                "line": 238,
+                "column": 23
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/low_hp_qualified_all",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "1243",
+              "numbers": [
+                {
+                  "value": 1243,
+                  "literal": "1243",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/low_hp_qualified_all",
+                    "line": 239,
+                    "column": 27
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/low_hp_qualified_all",
+                "line": 239,
+                "column": 27
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/act1_shops_accepted",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "3512",
+              "numbers": [
+                {
+                  "value": 3512,
+                  "literal": "3512",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/act1_shops_accepted",
+                    "line": 237,
+                    "column": 26
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/act1_shops_accepted",
+                "line": 237,
+                "column": 26
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/general_weighted_supervision_share",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "0.3",
+              "numbers": [
+                {
+                  "value": 0.3,
+                  "literal": "0.3",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/general_weighted_supervision_share",
+                    "line": 436,
+                    "column": 41
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/general_weighted_supervision_share",
+                "line": 436,
+                "column": 41
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/专项~1当步选路",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/专项~1当步选路",
+                    "line": 422,
+                    "column": 16
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/专项~1当步选路",
+                    "line": 422,
+                    "column": 16
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/专项~1当步选路",
+                "line": 422,
+                "column": 16
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/专项~1整店",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/专项~1整店",
+                    "line": 423,
+                    "column": 14
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/专项~1整店",
+                    "line": 423,
+                    "column": 14
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/专项~1整店",
+                "line": 423,
+                "column": 14
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/专项~1定向读图",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/专项~1定向读图",
+                    "line": 424,
+                    "column": 16
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/专项~1定向读图",
+                    "line": 424,
+                    "column": 16
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/专项~1定向读图",
+                "line": 424,
+                "column": 16
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/回放~1局内~1R2",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1R2",
+                    "line": 425,
+                    "column": 17
+                  }
+                },
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1R2",
+                    "line": 425,
+                    "column": 17
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1R2",
+                    "line": 425,
+                    "column": 17
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/回放~1局内~1R2",
+                "line": 425,
+                "column": 17
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/回放~1局外读页",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局外读页",
+                    "line": 426,
+                    "column": 16
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局外读页",
+                    "line": 426,
+                    "column": 16
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/回放~1局外读页",
+                "line": 426,
+                "column": 16
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/回放~1读图",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1读图",
+                    "line": 427,
+                    "column": 14
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1读图",
+                    "line": 427,
+                    "column": 14
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/回放~1读图",
+                "line": 427,
+                "column": 14
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/回放~1局外",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局外",
+                    "line": 428,
+                    "column": 14
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局外",
+                    "line": 428,
+                    "column": 14
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/回放~1局外",
+                "line": 428,
+                "column": 14
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/回放~1局内~1后果 v2",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1后果 v2",
+                    "line": 429,
+                    "column": 20
+                  }
+                },
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1后果 v2",
+                    "line": 429,
+                    "column": 20
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1后果 v2",
+                    "line": 429,
+                    "column": 20
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/回放~1局内~1后果 v2",
+                "line": 429,
+                "column": 20
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/回放~1规则知识",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1规则知识",
+                    "line": 430,
+                    "column": 16
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1规则知识",
+                    "line": 430,
+                    "column": 16
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/回放~1规则知识",
+                "line": 430,
+                "column": 16
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/回放~1局内~1工具",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1工具",
+                    "line": 431,
+                    "column": 17
+                  }
+                },
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1工具",
+                    "line": 431,
+                    "column": 17
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1工具",
+                    "line": 431,
+                    "column": 17
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/回放~1局内~1工具",
+                "line": 431,
+                "column": 17
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/回放~1局内~1读页 v1",
+              "numbers": [
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1读页 v1",
+                    "line": 432,
+                    "column": 20
+                  }
+                },
+                {
+                  "value": 1,
+                  "literal": "1",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1读页 v1",
+                    "line": 432,
+                    "column": 20
+                  }
+                }
+              ],
+              "ratios": []
+            },
+            {
+              "raw": "1.0",
+              "numbers": [
+                {
+                  "value": 1.0,
+                  "literal": "1.0",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/回放~1局内~1读页 v1",
+                    "line": 432,
+                    "column": 20
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/回放~1局内~1读页 v1",
+                "line": 432,
+                "column": 20
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/source_loss_weights/通用回放",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "0.12427421083655493",
+              "numbers": [
+                {
+                  "value": 0.12427421083655493,
+                  "literal": "0.12427421083655493",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/source_loss_weights/通用回放",
+                    "line": 433,
+                    "column": 13
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/source_loss_weights/通用回放",
+                "line": 433,
+                "column": 13
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/domain_rows",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "99279",
+              "numbers": [
+                {
+                  "value": 99279,
+                  "literal": "99279",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/domain_rows",
+                    "line": 230,
+                    "column": 18
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/domain_rows",
+                "line": 230,
+                "column": 18
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "/general_supervised_tokens",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "9902620",
+              "numbers": [
+                {
+                  "value": 9902620,
+                  "literal": "9902620",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/general_supervised_tokens",
+                    "line": 412,
+                    "column": 32
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/general_supervised_tokens",
+                "line": 412,
+                "column": 32
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "routes.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "16000",
+              "numbers": [
+                {
+                  "value": 16000,
+                  "literal": "16000",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/train_files/0/rows",
+                    "line": 9,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/train_files/0/rows",
+                "line": 9,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "act1-shops.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "3512",
+              "numbers": [
+                {
+                  "value": 3512,
+                  "literal": "3512",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/train_files/1/rows",
+                    "line": 20,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/train_files/1/rows",
+                "line": 20,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "targeted-maps.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "6000",
+              "numbers": [
+                {
+                  "value": 6000,
+                  "literal": "6000",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/train_files/2/rows",
+                    "line": 31,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/train_files/2/rows",
+                "line": 31,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "局内-R2.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "1120",
+              "numbers": [
+                {
+                  "value": 1120,
+                  "literal": "1120",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/train_files/3/rows",
+                    "line": 42,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/train_files/3/rows",
+                "line": 42,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "局外读页.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "3672",
+              "numbers": [
+                {
+                  "value": 3672,
+                  "literal": "3672",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/train_files/4/rows",
+                    "line": 51,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/train_files/4/rows",
+                "line": 51,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "读图.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "5601",
+              "numbers": [
+                {
+                  "value": 5601,
+                  "literal": "5601",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/train_files/5/rows",
+                    "line": 60,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/train_files/5/rows",
+                "line": 60,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "局外.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "22965",
+              "numbers": [
+                {
+                  "value": 22965,
+                  "literal": "22965",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/train_files/6/rows",
+                    "line": 69,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/train_files/6/rows",
+                "line": 69,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "局内-后果 v2.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "1593",
+              "numbers": [
+                {
+                  "value": 1593,
+                  "literal": "1593",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/train_files/7/rows",
+                    "line": 78,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/train_files/7/rows",
+                "line": 78,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "规则知识.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "35150",
+              "numbers": [
+                {
+                  "value": 35150,
+                  "literal": "35150",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/train_files/8/rows",
+                    "line": 87,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/train_files/8/rows",
+                "line": 87,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "局内-工具.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "1187",
+              "numbers": [
+                {
+                  "value": 1187,
+                  "literal": "1187",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/train_files/9/rows",
+                    "line": 96,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/train_files/9/rows",
+                "line": 96,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "局内-读页 v1.jsonl/行数",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "1398",
+              "numbers": [
+                {
+                  "value": 1398,
+                  "literal": "1398",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/train_files/10/rows",
+                    "line": 105,
+                    "column": 15
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/train_files/10/rows",
+                "line": 105,
+                "column": 15
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "train_files行数合计",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "98198",
+              "numbers": [
+                {
+                  "value": 98198,
+                  "literal": "98198",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/train_files",
+                    "line": 5,
+                    "column": 18
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/train_files",
+                "line": 5,
+                "column": 18
+              }
+            }
+          ]
+        },
+        {
+          "cells": [
+            {
+              "raw": "通用监督份额（占全部加权监督）",
+              "numbers": [],
+              "ratios": []
+            },
+            {
+              "raw": "30.0%",
+              "numbers": [
+                {
+                  "value": 30.0,
+                  "literal": "30.0",
+                  "source": {
+                    "file": "training-manifests/unified_v5/manifest.json",
+                    "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                    "table": "unified_v5/冻结训练规模",
+                    "json_pointer": "/general_weighted_supervision_share",
+                    "line": 436,
+                    "column": 41
+                  }
+                }
+              ],
+              "ratios": [],
+              "source": {
+                "file": "training-manifests/unified_v5/manifest.json",
+                "sha256": "9b07880e189093051b65b847ae7eccf4bbf2e5d8e2e259db604121207867aad8",
+                "table": "unified_v5/冻结训练规模",
+                "json_pointer": "/general_weighted_supervision_share",
+                "line": 436,
+                "column": 41
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

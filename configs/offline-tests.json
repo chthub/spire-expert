@@ -10,6 +10,8 @@
   "test_input_metrics.py",
   "test_knowledge_constraints.py",
   "test_knowledge_exam_final_answer.py",
+  "test_late_results.py",
+  "test_late_training.py",
   "test_native_checkpoint.py",
   "test_native_closure.py",
   "test_native_entity_localization.py",
