@@ -116,6 +116,20 @@
       "sha256": "7a9f89b8f132318ea0c7765b77afd420f3245bddb8ed039f0ba5498c952665d2",
       "tables": 0,
       "date": null
+    },
+    {
+      "path": "results/transfer_gap.json",
+      "schema": "spire-expert-numeric-tables-v1",
+      "sha256": "cfd3be45ade18cf70e5f8c131ff8ff1d5ba8bb50b110e7e5f3e1b5ac6a114cb7",
+      "tables": 26,
+      "date": null
+    },
+    {
+      "path": "results/costs.json",
+      "schema": "spire-expert-numeric-tables-v1",
+      "sha256": "c2726c67901ba89d49c19471b18cd86a6595a84acf300ec1ef827672439b4542",
+      "tables": 31,
+      "date": null
     }
   ],
   "fullrun_600": {

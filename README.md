@@ -16,7 +16,13 @@ The question behind it: a small RL network already plays this game well. How muc
 
 ![Share of runs won at each difficulty](docs/figures/win_rates.png)
 
-Fine-tuning closes most of the gap to the RL network. Letting the model choose its route at every fork, from round 4 on, closed most of what was left in the first act; over whole runs the gap did not shrink. The full write-up is in [docs/REPORT.md](docs/REPORT.md). It includes the parts that did not go well.
+Fine-tuning closes most of the gap to the RL network. Letting the model choose its route at every fork, from round 4 on, closed most of what was left in the first act; over whole runs the gap did not shrink.
+
+We then measured where the remaining gap is, by forking the game wherever the model and the RL network would choose differently. Over 1,200 Ascension 10 runs the model wins 49.3% and the network 65.8%. The loss is spread evenly over the three acts, nearly half of it is at card rewards, and most of the places where the two differ cost nothing. A win at Ascension 10 costs the fine-tuned model about $0.08 of rented GPU time and an untrained GPT between $5 and $23; the RL network plays a whole run in half a minute on one CPU core.
+
+![Win rate lost per run by kind of decision, in each act](docs/figures/gap_by_decision.png)
+
+The full write-up is in [docs/REPORT.md](docs/REPORT.md). It includes the parts that did not go well.
 
 > This is an unofficial fan project, not affiliated with or endorsed by Mega Crit. No game files are distributed here. You need to own the game.
 

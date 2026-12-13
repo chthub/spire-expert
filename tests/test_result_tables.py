@@ -45,7 +45,7 @@ def test_all_results_have_numeric_sources():
         'unified_v3.json', 'gpt_a10_50.json', 'gpt_400.json',
         'act1_eval.json', 'combat_fullrun.json', 'gpt_lookup_share.json',
         'unified_v4.json', 'unified_v5.json', 'late_evaluations.json', 'late_sources.json',
-        'late_training.json',
+        'late_training.json', 'transfer_gap.json', 'costs.json',
     }
     manifest = json.loads((ROOT/'results/late_sources.json').read_text())
     for item in index['files']:
